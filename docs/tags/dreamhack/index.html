@@ -5,12 +5,12 @@
 <meta http-equiv="X-UA-Compatible" content="IE=edge">
 <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
 <meta name="robots" content="index, follow">
-<title>Dreamhack | Irina&#39;s CTF Writeups</title>
+<title>Dreamhack | irina&#39;s cybersec blog</title>
 <meta name="keywords" content="">
 <meta name="description" content="">
 <meta name="author" content="">
 <link rel="canonical" href="https://irinasusca.github.io/writeup-blog/tags/dreamhack/">
-<link crossorigin="anonymous" href="/writeup-blog/assets/css/stylesheet.0104eb9d8f72dfc23e72924f1f282ad928b9467519160af39d6ea2ca5ea692a4.css" integrity="sha256-AQTrnY9y38I&#43;cpJPHygq2Si5RnUZFgrznW6iyl6mkqQ=" rel="preload stylesheet" as="style">
+<link crossorigin="anonymous" href="/writeup-blog/assets/css/stylesheet.427b4a6be38b5b70a92e829707db877013f0f139cbf9aa539784836cf82725ef.css" integrity="sha256-QntKa&#43;OLW3CpLoKXB9uHcBPw8TnL&#43;apTl4SDbPgnJe8=" rel="preload stylesheet" as="style">
 <link rel="icon" href="https://irinasusca.github.io/writeup-blog/favicon.ico">
 <link rel="icon" type="image/png" sizes="16x16" href="https://irinasusca.github.io/writeup-blog/favicon-16x16.png">
 <link rel="icon" type="image/png" sizes="32x32" href="https://irinasusca.github.io/writeup-blog/favicon-32x32.png">
@@ -72,7 +72,7 @@
     }
 
 </script><meta property="og:url" content="https://irinasusca.github.io/writeup-blog/tags/dreamhack/">
-  <meta property="og:site_name" content="Irina&#39;s CTF Writeups">
+  <meta property="og:site_name" content="irina&#39;s cybersec blog">
   <meta property="og:title" content="Dreamhack">
   <meta property="og:locale" content="en-us">
   <meta property="og:type" content="website">
@@ -85,9 +85,9 @@
     <header class="header">
     <nav class="nav">
         <div class="logo">
-            <a href="https://irinasusca.github.io/writeup-blog/" accesskey="h" title="Irina&#39;s CTF Writeups (Alt + H)">
-                <img src="/writeup-blog/images/sakura.png" alt="" aria-label="logo"
-                     style="vertical-align:middle; margin-right:8px; display:inline-block;">Irina&#39;s CTF Writeups</a>
+            <a href="https://irinasusca.github.io/writeup-blog/" accesskey="h" title="irina&#39;s cybersec blog (Alt + H)">
+                <img src="/writeup-blog/images/art.png" alt="" aria-label="logo"
+                     style="vertical-align:middle; margin-right:8px; display:inline-block;">irina&#39;s cybersec blog</a>
             <div class="logo-switches">
                 <button id="theme-toggle" accesskey="t" title="(Alt + T)" aria-label="Toggle theme">
                     <svg id="moon" xmlns="http://www.w3.org/2000/svg" width="24" height="18" viewBox="0 0 24 24"
@@ -118,8 +118,13 @@
                 </a>
             </li>
             <li>
-                <a href="https://irinasusca.github.io/writeup-blog/posts/" title="Posts">
-                    <span>Posts</span>
+                <a href="https://irinasusca.github.io/writeup-blog/writeups/" title="CTF Writeups">
+                    <span>CTF Writeups</span>
+                </a>
+            </li>
+            <li>
+                <a href="https://irinasusca.github.io/writeup-blog/research/" title="Research">
+                    <span>Research</span>
                 </a>
             </li>
             <li>
@@ -137,7 +142,37 @@
   </h1>
 </header>
 
+<article class="post-entry tag-entry"
+  data-tags="dreamhack pwn "> 
+  <header class="entry-header">
+    <h2 class="entry-hint-parent">Dreamhack note Writeup
+    </h2>
+  </header>
+  <div class="entry-content">
+    <p>Challenge overview Classic note challenge 🗒️
+This was a very interesting heap challenge (at least for me!). The glibc version here was 2.35.
+Identifying the vulnerabilities We had these options:
+1 2 3 4 5 6 7 8 int menu() { puts(&#34;1. create&#34;); puts(&#34;2. read&#34;); puts(&#34;3. update&#34;); puts(&#34;4. delete&#34;); return printf(&#34;&gt; &#34;); } The vulnerability here is a UAF. The program’s using a ptr table to all the chunks, and free doesn’t clear it out afterwards:
+...</p>
+  </div>
+  <footer class="entry-footer"><span title='2026-05-25 00:00:00 +0000 UTC'>May 25, 2026</span>&nbsp;·&nbsp;<span>5 min</span></footer>
+  <a class="entry-link" aria-label="post link to Dreamhack note Writeup" href="https://irinasusca.github.io/writeup-blog/writeups/note-writeup/"></a>
+</article>
 
+<article class="post-entry tag-entry"
+  data-tags="dreamhack pwn "> 
+  <header class="entry-header">
+    <h2 class="entry-hint-parent">Dreamhack pwn_patch_1 Writeup
+    </h2>
+  </header>
+  <div class="entry-content">
+    <p>Challenge overview 이 문제는 주어진 바이너리에 존재하는 취약점을 패치하는 문제입니다. 바이너리를 패치한 후 base64 인코딩하여 서버에 제출하세요. 서버의 바이너리에 대한 모든 검증을 통과하면 flag가 출력됩니다. flag 파일의 내용을 워게임 사이트에 인증하면 점수를 획득할 수 있습니다. 플래그의 형식은 DH{…} 입니다.
+바이너리의 사이즈는 원본 바이너리와 동일해야 합니다. 패치된 바이너리는 원본 바이너리와 입출력 값이 동일해야 합니다. 할당, 해제, 보기만으로 비초기화 메모리가 누수되는 취약점은 검증 대상에 포함되지 않습니다. 취약점은 한 개가 아닐 수 있습니다.
+...</p>
+  </div>
+  <footer class="entry-footer"><span title='2026-05-25 00:00:00 +0000 UTC'>May 25, 2026</span>&nbsp;·&nbsp;<span>6 min</span></footer>
+  <a class="entry-link" aria-label="post link to Dreamhack pwn_patch_1 Writeup" href="https://irinasusca.github.io/writeup-blog/writeups/pwn_patch_1-writeup/"></a>
+</article>
 
 <article class="post-entry tag-entry"
   data-tags="dreamhack pwn "> 
@@ -151,8 +186,25 @@ We get a super long source file, so I’ll quickly explain what each input of ou
 There is a ptr in bss and a val in bss. Initially, all actions are executed to val, but sending “mystery” will switch and allow us to write into ptr. Here is my map:
 ...</p>
   </div>
-  <footer class="entry-footer"><span title='2026-05-24 00:00:00 +0000 UTC'>May 24, 2026</span>&nbsp;·&nbsp;<span>7 min</span></footer>
-  <a class="entry-link" aria-label="post link to Dreamhack Holymoly Writeup" href="https://irinasusca.github.io/writeup-blog/posts/holymoly-writeup/"></a>
+  <footer class="entry-footer"><span title='2026-05-24 00:00:00 +0000 UTC'>May 24, 2026</span>&nbsp;·&nbsp;<span>8 min</span></footer>
+  <a class="entry-link" aria-label="post link to Dreamhack Holymoly Writeup" href="https://irinasusca.github.io/writeup-blog/writeups/holymoly-writeup/"></a>
+</article>
+
+<article class="post-entry tag-entry"
+  data-tags="dreamhack pwn "> 
+  <header class="entry-header">
+    <h2 class="entry-hint-parent">Dreamhack simple fsb Writeup
+    </h2>
+  </header>
+  <div class="entry-content">
+    <p>Challenge overview Simple fsb chall! Can you read flag?
+Inputting 1 will write the contents of flag at offset 0x4060. Then, 2 is just a format string vuln.
+My idea for this was writing the bss address to the stack somewhere, and then dereferencing it via %s.
+Identifying the vulnerabilities The thing though, we only have 80 bytes of input for our format string. That means that just writing the full address of pie &#43; 0x4060 somewhere is impossible.
+...</p>
+  </div>
+  <footer class="entry-footer"><span title='2026-05-24 00:00:00 +0000 UTC'>May 24, 2026</span>&nbsp;·&nbsp;<span>3 min</span></footer>
+  <a class="entry-link" aria-label="post link to Dreamhack simple fsb Writeup" href="https://irinasusca.github.io/writeup-blog/writeups/fsb-writeup/"></a>
 </article>
 
 <article class="post-entry tag-entry"
@@ -164,11 +216,11 @@ There is a ptr in bss and a val in bss. Initially, all actions are executed to v
   <div class="entry-content">
     <p>Challenge overview Exploit Tech: Format String Bug에서 실습하는 문제입니다.
 We just need to overwrite this address to get a shell, and we have a format string vulnerability.
-while ( 1 ) { do { get_string(format, 32); printf(format); puts(&amp;byte_2009); } while ( changeme != 1337 ); system(&#34;/bin/sh&#34;); } Identifying the vulnerabilities PIE is enabled, so all we need to do is leak PIE and then we can use pwntools’ fmtstr_payload to overwrite &#43;0x401C to 1337.
+1 2 3 4 5 6 7 8 9 10 11 while ( 1 ) { do { get_string(format, 32); printf(format); puts(&amp;byte_2009); } while ( changeme != 1337 ); system(&#34;/bin/sh&#34;); } Identifying the vulnerabilities PIE is enabled, so all we need to do is leak PIE and then we can use pwntools’ fmtstr_payload to overwrite &#43;0x401C to 1337.
 ...</p>
   </div>
-  <footer class="entry-footer"><span title='2026-05-22 00:00:00 +0000 UTC'>May 22, 2026</span>&nbsp;·&nbsp;<span>1 min</span></footer>
-  <a class="entry-link" aria-label="post link to Dreamhack Format String Bug Writeup" href="https://irinasusca.github.io/writeup-blog/posts/fmtstr_bug-writeup/"></a>
+  <footer class="entry-footer"><span title='2026-05-22 00:00:00 +0000 UTC'>May 22, 2026</span>&nbsp;·&nbsp;<span>2 min</span></footer>
+  <a class="entry-link" aria-label="post link to Dreamhack Format String Bug Writeup" href="https://irinasusca.github.io/writeup-blog/writeups/fmtstr_bug-writeup/"></a>
 </article>
 
 <article class="post-entry tag-entry"
@@ -180,11 +232,11 @@ while ( 1 ) { do { get_string(format, 32); printf(format); puts(&amp;byte_2009);
   <div class="entry-content">
     <p>Challenge overview 이 문제는 서버에서 작동하고 있는 서비스(iofile_vtable)의 바이너리와 소스 코드가 주어집니다. 프로그램의 취약점을 찾고 익스플로잇해 get_shell 함수를 실행시키세요. 셸을 획득한 후, “flag” 파일을 읽어 워게임 사이트에 인증하면 점수를 획득할 수 있습니다. 플래그의 형식은 DH{…} 입니다.
 The environment is using Ubuntu 16.04 which clues at libc version 2.23. This libc version doesn’t flip out when _IO_FILE-&gt;vtable points to some random address.
-initialize(argc, argv, envp); printf(&#34;what is your name: &#34;); read(0, &amp;name, 8u); while ( 1 ) { while ( 1 ) { puts(&#34;1. print&#34;); puts(&#34;2. error&#34;); puts(&#34;3. read&#34;); puts(&#34;4. chance&#34;); printf(&#34;&gt; &#34;); __isoc99_scanf(&#34;%d&#34;, v3); if ( v3[0] != 2 ) break; fwrite(&#34;ERROR\n&#34;, 1u, 6u, stderr); } if ( v3[0] &gt; 2 ) { if ( v3[0] == 3 ) { fgetc(stdin); } else if ( v3[0] == 4 ) { printf(&#34;change: &#34;); read(0, &amp;stderr[1], 8u); } } else if ( v3[0] == 1 ) { puts(&#34;GOOD&#34;); } Identifying the vulnerabilities The challenge name is pretty intuitive, we need to overwrite the vtable in the _IO_FILE structure. We’re given a write right into stderr[1], which is the vtable. Our write, stderr, is the head of the _IO_list_all struct.
+1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30 31 32 33 initialize(argc, argv, envp); printf(&#34;what is your name: &#34;); read(0, &amp;name, 8u); while ( 1 ) { while ( 1 ) { puts(&#34;1. print&#34;); puts(&#34;2. error&#34;); puts(&#34;3. read&#34;); puts(&#34;4. chance&#34;); printf(&#34;&gt; &#34;); __isoc99_scanf(&#34;%d&#34;, v3); if ( v3[0] != 2 ) break; fwrite(&#34;ERROR\n&#34;, 1u, 6u, stderr); } if ( v3[0] &gt; 2 ) { if ( v3[0] == 3 ) { fgetc(stdin); } else if ( v3[0] == 4 ) { printf(&#34;change: &#34;); read(0, &amp;stderr[1], 8u); } } else if ( v3[0] == 1 ) { puts(&#34;GOOD&#34;); } Identifying the vulnerabilities The challenge name is pretty intuitive, we need to overwrite the vtable in the _IO_FILE structure. We’re given a write right into stderr[1], which is the vtable. Our write, stderr, is the head of the _IO_list_all struct.
 ...</p>
   </div>
   <footer class="entry-footer"><span title='2026-05-22 00:00:00 +0000 UTC'>May 22, 2026</span>&nbsp;·&nbsp;<span>3 min</span></footer>
-  <a class="entry-link" aria-label="post link to Dreamhack iofile_vtable Writeup" href="https://irinasusca.github.io/writeup-blog/posts/iofile_vtable-writeup/"></a>
+  <a class="entry-link" aria-label="post link to Dreamhack iofile_vtable Writeup" href="https://irinasusca.github.io/writeup-blog/writeups/iofile_vtable-writeup/"></a>
 </article>
 
 <article class="post-entry tag-entry"
@@ -196,11 +248,11 @@ initialize(argc, argv, envp); printf(&#34;what is your name: &#34;); read(0, &am
   <div class="entry-content">
     <p>Challenge overview 이 문제는 서버에서 작동하고 있는 서비스(string)의 바이너리와 소스 코드가 주어집니다. 프로그램의 취약점을 찾고 익스플로잇해 셸을 획득한 후, “flag” 파일을 읽으세요. “flag” 파일의 내용을 워게임 사이트에 인증하면 점수를 획득할 수 있습니다. 플래그의 형식은 DH{…} 입니다.
 We’re working on a 32-bit elf here, with a format string vulnerability.
-while ( 1 ) { puts(&#34;1. Input&#34;); puts(&#34;2. Print&#34;); puts(&#34;3. Exit&#34;); printf(&#34;&gt; &#34;); __isoc99_scanf(&#34;%d&#34;, &amp;v3); if ( v3 == 1 ) { input(s); } else if ( v3 == 2 ) { print(s); } } } What’s a little unusual is that instead of printf, warnx is being used:
+1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 while ( 1 ) { puts(&#34;1. Input&#34;); puts(&#34;2. Print&#34;); puts(&#34;3. Exit&#34;); printf(&#34;&gt; &#34;); __isoc99_scanf(&#34;%d&#34;, &amp;v3); if ( v3 == 1 ) { input(s); } else if ( v3 == 2 ) { print(s); } } } What’s a little unusual is that instead of printf, warnx is being used:
 ...</p>
   </div>
   <footer class="entry-footer"><span title='2026-05-22 00:00:00 +0000 UTC'>May 22, 2026</span>&nbsp;·&nbsp;<span>3 min</span></footer>
-  <a class="entry-link" aria-label="post link to Dreamhack string Writeup" href="https://irinasusca.github.io/writeup-blog/posts/string-writeup/"></a>
+  <a class="entry-link" aria-label="post link to Dreamhack string Writeup" href="https://irinasusca.github.io/writeup-blog/writeups/string-writeup/"></a>
 </article>
 
 <article class="post-entry tag-entry"
@@ -212,11 +264,11 @@ while ( 1 ) { puts(&#34;1. Input&#34;); puts(&#34;2. Print&#34;); puts(&#34;3. E
   <div class="entry-content">
     <p>Challenge overview 이 문제는 작동하고 있는 서비스(tcache_dup)의 바이너리와 소스코드가 주어집니다. Tcache dup 공격 기법을 이용한 익스플로잇을 작성하여 셸을 획득한 후, “flag” 파일을 읽으세요. “flag” 파일의 내용을 워게임 사이트에 인증하면 점수를 획득할 수 있습니다. 플래그의 형식은 DH{…} 입니다.
 This is just a classic tcache dup.
-puts(&#34;1. Create&#34;); puts(&#34;2. Delete&#34;); printf(&#34;&gt; &#34;); __isoc99_scanf(&#34;%d&#34;, &amp;v3); if ( v3 == 1 ) { create(v4&#43;&#43;); } else if ( v3 == 2 ) { delete(); } Identifying the vulnerabilities Not only that, we also have a get_shell function provided for us.
+1 2 3 4 5 6 7 8 9 10 11 12 puts(&#34;1. Create&#34;); puts(&#34;2. Delete&#34;); printf(&#34;&gt; &#34;); __isoc99_scanf(&#34;%d&#34;, &amp;v3); if ( v3 == 1 ) { create(v4&#43;&#43;); } else if ( v3 == 2 ) { delete(); } Identifying the vulnerabilities Not only that, we also have a get_shell function provided for us.
 ...</p>
   </div>
-  <footer class="entry-footer"><span title='2026-05-22 00:00:00 +0000 UTC'>May 22, 2026</span>&nbsp;·&nbsp;<span>2 min</span></footer>
-  <a class="entry-link" aria-label="post link to Dreamhack tcache_dup Writeup" href="https://irinasusca.github.io/writeup-blog/posts/tcachedup-writeup/"></a>
+  <footer class="entry-footer"><span title='2026-05-22 00:00:00 +0000 UTC'>May 22, 2026</span>&nbsp;·&nbsp;<span>3 min</span></footer>
+  <a class="entry-link" aria-label="post link to Dreamhack tcache_dup Writeup" href="https://irinasusca.github.io/writeup-blog/writeups/tcachedup-writeup/"></a>
 </article>
 
 <article class="post-entry tag-entry"
@@ -228,11 +280,11 @@ puts(&#34;1. Create&#34;); puts(&#34;2. Delete&#34;); printf(&#34;&gt; &#34;); _
   <div class="entry-content">
     <p>Challenge overview 이 문제는 서버에서 작동하고 있는 서비스(tcache_dup2)의 바이너리와 소스 코드가 주어집니다. 취약점을 익스플로잇해 셸을 획득한 후, “flag” 파일을 읽으세요. “flag” 파일의 내용을 워게임 사이트에 인증하면 점수를 획득할 수 있습니다. 플래그의 형식은 DH{…} 입니다.
 We have three options, create, modify and delete.
-puts(&#34;1. Create heap&#34;); puts(&#34;2. Modify heap&#34;); puts(&#34;3. Delete heap&#34;); printf(&#34;&gt; &#34;); The challenge uses a ptr table in the .bss. The delete function frees the chunks but doesn’t clear out the ptr table.
+1 2 3 4 puts(&#34;1. Create heap&#34;); puts(&#34;2. Modify heap&#34;); puts(&#34;3. Delete heap&#34;); printf(&#34;&gt; &#34;); The challenge uses a ptr table in the .bss. The delete function frees the chunks but doesn’t clear out the ptr table.
 ...</p>
   </div>
   <footer class="entry-footer"><span title='2026-05-22 00:00:00 +0000 UTC'>May 22, 2026</span>&nbsp;·&nbsp;<span>3 min</span></footer>
-  <a class="entry-link" aria-label="post link to Dreamhack tcache_dup2 Writeup" href="https://irinasusca.github.io/writeup-blog/posts/tcachedup2-writeup/"></a>
+  <a class="entry-link" aria-label="post link to Dreamhack tcache_dup2 Writeup" href="https://irinasusca.github.io/writeup-blog/writeups/tcachedup2-writeup/"></a>
 </article>
 
 <article class="post-entry tag-entry"
@@ -244,57 +296,11 @@ puts(&#34;1. Create heap&#34;); puts(&#34;2. Modify heap&#34;); puts(&#34;3. Del
   <div class="entry-content">
     <p>Challenge overview 드림이는 ARM 의 세계에 첫 발을 내밀었어요!
 I really don’t mind arm challenges, but this one truly was horrible, and it took me multiple hours.
-void vuln(void) { undefined1 auStack_100 [256]; printf(&#34;your name &gt; &#34;); read_input(&amp;name_pointer,0x20); printf(&#34;Hi! &#34;); printf(&amp;name_pointer); putchar(10); printf(&#34;Let me know your message!&#34;); printf(&#34;\n&gt; &#34;); read_input(auStack_100,0x200); return; } Identifying the vulnerabilities The vulnerability is simple, a clear buffer overflow, with a printf format string vulnerability as well.
+1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 void vuln(void) { undefined1 auStack_100 [256]; printf(&#34;your name &gt; &#34;); read_input(&amp;name_pointer,0x20); printf(&#34;Hi! &#34;); printf(&amp;name_pointer); putchar(10); printf(&#34;Let me know your message!&#34;); printf(&#34;\n&gt; &#34;); read_input(auStack_100,0x200); return; } Identifying the vulnerabilities The vulnerability is simple, a clear buffer overflow, with a printf format string vulnerability as well.
 ...</p>
   </div>
-  <footer class="entry-footer"><span title='2026-05-21 00:00:00 +0000 UTC'>May 21, 2026</span>&nbsp;·&nbsp;<span>4 min</span></footer>
-  <a class="entry-link" aria-label="post link to Dreamhack Leg2 Writeup" href="https://irinasusca.github.io/writeup-blog/posts/leg2-writeup/"></a>
-</article>
-
-<article class="post-entry tag-entry"
-  data-tags="dreamhack pwn "> 
-  <header class="entry-header">
-    <h2 class="entry-hint-parent">Dreamhack Find Candy Writeup
-    </h2>
-  </header>
-  <div class="entry-content">
-    <p>Challenge overview 어딘가에 사탕을 숨겨놓았어요 쉘코드로 사탕을 찾아주세요!
-flag 파일은 458바이트 크기 아스키아트입니다. 아스키아트 속에 DH{…} 형태의 플래그가 존재합니다. fd = open(&#34;./flag&#34;, 0); if ( fd == -1 ) { puts(&#34;open error&#34;); exit(1); } v3 = rand(); buf = mmap((void *)((unsigned int)(v3 &lt;&lt; 12) | 0x80000000000LL), 0x1000u, 3, 34, 0, 0); if ( buf == (void *)-1LL ) { puts(&#34;mmap error&#34;); exit(1); } if ( read(fd, buf, 0x500u) == -1 ) { puts(&#34;read error&#34;); exit(1); } close(fd); s = (char *)mmap((void *)0xBEEFDEAD000LL, 0x1000u, 7, 34, 0, 0); if ( s == (char *)-1LL ) { puts(&#34;mmap error&#34;); exit(1); } memset(s, &#39;\x90&#39;, 0x1000u); memcpy(s, &amp;stub, 0x30u); if ( mmap((void *)0xDEADBEEF000LL, 0x1000u, 3, 34, 0, 0) == (void *)-1LL ) { puts(&#34;mmap error&#34;); exit(1); } puts(&#34;find me :) &#34;); sleep(1u); printf(&#34;shellcode: &#34;); read(0, s &#43; 48, 0x3E8u); Sandbox(); return ((int (*)(void))s)(); Identifying the vulnerabilities seccomp-tools quickly tells us we can only use the write and arch_prctl syscalls.
-...</p>
-  </div>
-  <footer class="entry-footer"><span title='2026-05-20 00:00:00 +0000 UTC'>May 20, 2026</span>&nbsp;·&nbsp;<span>2 min</span></footer>
-  <a class="entry-link" aria-label="post link to Dreamhack Find Candy Writeup" href="https://irinasusca.github.io/writeup-blog/posts/findcandy-writeup/"></a>
-</article>
-
-<article class="post-entry tag-entry"
-  data-tags="dreamhack pwn "> 
-  <header class="entry-header">
-    <h2 class="entry-hint-parent">Dreamhack Secure Service Writeup
-    </h2>
-  </header>
-  <div class="entry-content">
-    <p>Challenge overview We made a nice “sandbox” program. feel free to attack our service :)
-__int64 bof() { puts(&#34;You chose to bof to attack my system.&#34;); printf(&#34;payload: &#34;); return __isoc99_scanf(&#34;%278s&#34;, &amp;g_buf); } int sandbox() { int result; // eax if ( prctl(38, 1, 0, 0, 0) == -1 ) exit(1); result = prctl(22, seccomp_mode, &amp;prog); if ( result == -1 ) exit(1); return result; } Identifying the vulnerabilities seccomp-tools crashed when I was trying to use it with this challenge. Pretty annoying.
-Anyways, the prctl(38, 1, 0, 0, 0) represents PR_SET_NO_NEW_PRIVS. The prctl(22, seccomp_mode, &amp;prog) is PR_SET_SECCOMP, which will do two things based on the seccomp_mode:
-...</p>
-  </div>
-  <footer class="entry-footer"><span title='2026-05-20 00:00:00 +0000 UTC'>May 20, 2026</span>&nbsp;·&nbsp;<span>2 min</span></footer>
-  <a class="entry-link" aria-label="post link to Dreamhack Secure Service Writeup" href="https://irinasusca.github.io/writeup-blog/posts/secureservice-writeup/"></a>
-</article>
-
-<article class="post-entry tag-entry"
-  data-tags="dreamhack pwn "> 
-  <header class="entry-header">
-    <h2 class="entry-hint-parent">Dreamhack xrop Writeup
-    </h2>
-  </header>
-  <div class="entry-content">
-    <p>Challenge overview General ROP, but input is xored?
-int __fastcall main(int argc, const char **argv, const char **envp) { int i; // [rsp&#43;8h] [rbp-28h] int v5; // [rsp&#43;Ch] [rbp-24h] char buf[24]; // [rsp&#43;10h] [rbp-20h] BYREF unsigned __int64 v7; // [rsp&#43;28h] [rbp-8h] v7 = __readfsqword(0x28u); setvbuf(stdin, 0, 2, 0); setvbuf(stdout, 0, 2, 0); setvbuf(stderr, 0, 2, 0); do { printf(&#34;Input: &#34;); v5 = read(0, buf, 0x100u); for ( i = 1; i &lt; v5; &#43;&#43;i ) buf[i - 1] ^= buf[i]; printf(&#34;You entered: %s\n&#34;, buf); } while ( strtok(buf, &#34;exit&#34;) ); return 0; } Identifying the vulnerabilities To bypass the input getting xor-ed, I made this helper function:
-...</p>
-  </div>
-  <footer class="entry-footer"><span title='2026-05-19 00:00:00 +0000 UTC'>May 19, 2026</span>&nbsp;·&nbsp;<span>4 min</span></footer>
-  <a class="entry-link" aria-label="post link to Dreamhack xrop Writeup" href="https://irinasusca.github.io/writeup-blog/posts/xrop-writeup/"></a>
+  <footer class="entry-footer"><span title='2026-05-21 00:00:00 +0000 UTC'>May 21, 2026</span>&nbsp;·&nbsp;<span>5 min</span></footer>
+  <a class="entry-link" aria-label="post link to Dreamhack Leg2 Writeup" href="https://irinasusca.github.io/writeup-blog/writeups/leg2-writeup/"></a>
 </article>
 <footer class="page-footer">
   <nav class="pagination">
@@ -305,7 +311,7 @@ int __fastcall main(int argc, const char **argv, const char **envp) { int i; // 
     </main>
     
 <footer class="footer">
-        <span>&copy; 2026 <a href="https://irinasusca.github.io/writeup-blog/">Irina&#39;s CTF Writeups</a></span> · 
+        <span>&copy; 2026 <a href="https://irinasusca.github.io/writeup-blog/">irina&#39;s cybersec blog</a></span> · 
 
     <span>
         Powered by
@@ -318,6 +324,7 @@ int __fastcall main(int argc, const char **argv, const char **envp) { int i; // 
         <path d="M12 6H0l6-6z" />
     </svg>
 </a>
+  <div id="asciify-bg" aria-hidden="true" data-clear=".page-header" data-fade="false" data-preset="constellation"></div><script type="module" src="/writeup-blog/js/asciify-bg.da2ba3b75520b2cbe5d622ed247ec71e77378a4b97d736decdf8c51dc614ff22.js" integrity="sha256-2iujt1Ugssvl1iLtJH7HHnc3ikuX1zbezfjFHcYU/yI="></script>
 
 <script>
     let menu = document.getElementById('menu');

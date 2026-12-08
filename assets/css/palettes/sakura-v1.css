@@ -1,0 +1,97 @@
+/* Sakura v1: the original palette, saved for comparison.
+   Files in this folder are NOT loaded by the site. To try one, paste its
+   LIGHT and DARK blocks over the ones in assets/css/extended/theme.css. */
+
+/* ---------------------------- ☀️ LIGHT ---------------------------- */
+:root {
+  /* page */
+  --bg:               #FFF7FA;   /* page background */
+  --header-bg:        rgba(255, 255, 255, 0.7); /* frosted navbar */
+
+  /* text */
+  --text:             #3A2A33;   /* body text */
+  --muted:            #7A6A73;   /* dates, meta, TOC links, nav links */
+  --heading:          #DB7F8E;   /* h1–h4 in posts and pages */
+  --link:             #DB7F8E;
+
+  /* main highlight colour (buttons, active states, focus rings, icons) */
+  --accent:           #DB7F8E;
+
+  /* cards, boxes, buttons */
+  --surface:          #FFFFFF;   /* post cards, pagination buttons */
+  --surface-2:        #FFE3EC;   /* the same, hovered */
+  --border:           rgba(0, 0, 0, 0.08);
+  --ring:             #DB7F8E;   /* card border on hover */
+  --card-shadow:      0 4px 20px rgba(0, 0, 0, 0.05);
+  --button-hover-bg:  #D8A3AA;   /* pagination / prev-next hovered */
+  --button-hover-text:#FFFFFF;
+
+  /* tag pills + filters */
+  --pill-bg:          #FFFFFF;
+  --pill-text:        #3A2A33;
+  --pill-active-bg:   #DB7F8E;   /* selected filter / hovered tag */
+  --pill-active-text: #FFFFFF;
+  --chip-bg:          color-mix(in srgb, var(--accent) 26%, var(--bg)); /* "contents", filter titles */
+  --chip-bg-hover:    color-mix(in srgb, var(--accent) 36%, var(--bg));
+  --chip-text:        #DB7F8E;
+
+  /* code */
+  --code-block-bg:    #2D1F2A;   /* ``` blocks; keep it dark: the syntax colours (Monokai) are made for a dark background */
+  --code-line-number: #A08C98;   /* line numbers in ``` blocks */
+  --code-divider:     rgba(0, 0, 0, 0.08);
+  --code-inline-bg:   rgba(229, 181, 201, 0.2); /* `inline code` */
+
+  /* text selection */
+  --selection-bg:     #DB7F8E;
+  --selection-text:   #FFFFFF;
+
+  /* animated ASCII background */
+  --ascii-ink:        #EBD5E1;
+}
+
+/* ---------------------------- 🌙 DARK ----------------------------- */
+:root[data-theme="dark"] {
+  /* page */
+  --bg:               #0E1238;
+  --header-bg:        rgba(0, 0, 0, 0.15);
+
+  /* text */
+  --text:             #E5D6DE;
+  --muted:            #A79AA7;
+  --heading:          #E5B5C9;
+  --link:             #E5B5C9;
+
+  /* main highlight colour */
+  --accent:           #E5B5C9;
+
+  /* cards, boxes, buttons */
+  --surface:          #3C3261;
+  --surface-2:        #4B3A6F;
+  --border:           rgba(255, 255, 255, 0.08);
+  --ring:             #E5B5C9;
+  --card-shadow:      0 4px 20px rgba(0, 0, 0, 0.05);
+  --button-hover-bg:  #4B3A6F;
+  --button-hover-text:#E5B5C9;
+
+  /* tag pills + filters */
+  --pill-bg:          #3C3261;
+  --pill-text:        #E5B5C9;
+  --pill-active-bg:   #79517A;
+  --pill-active-text: #FFFFFF;
+  --chip-bg:          color-mix(in srgb, var(--accent) 14%, var(--bg));
+  --chip-bg-hover:    color-mix(in srgb, var(--accent) 22%, var(--bg));
+  --chip-text:        #E5B5C9;
+
+  /* code */
+  --code-block-bg:    #2A2348;
+  --code-line-number: #A79AA7;
+  --code-divider:     rgba(255, 255, 255, 0.08);
+  --code-inline-bg:   rgba(229, 181, 201, 0.2);
+
+  /* text selection */
+  --selection-bg:     #F795A7;
+  --selection-text:   #1A1A2E;
+
+  /* animated ASCII background */
+  --ascii-ink:        #A675F0;
+}

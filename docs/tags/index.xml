@@ -1,32 +1,32 @@
 <?xml version="1.0" encoding="utf-8" standalone="yes"?>
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/">
   <channel>
-    <title>Tags on Irina&#39;s CTF Writeups</title>
+    <title>Tags on irina&#39;s cybersec blog</title>
     <link>https://irinasusca.github.io/writeup-blog/tags/</link>
-    <description>Recent content in Tags on Irina&#39;s CTF Writeups</description>
+    <description>Recent content in Tags on irina&#39;s cybersec blog</description>
     <generator>Hugo -- 0.146.0</generator>
     <language>en-us</language>
-    <lastBuildDate>Sun, 24 May 2026 00:00:00 +0000</lastBuildDate>
+    <lastBuildDate>Tue, 08 Dec 2026 00:00:00 +0000</lastBuildDate>
     <atom:link href="https://irinasusca.github.io/writeup-blog/tags/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>Materials</title>
+      <link>https://irinasusca.github.io/writeup-blog/tags/materials/</link>
+      <pubDate>Tue, 08 Dec 2026 00:00:00 +0000</pubDate>
+      <guid>https://irinasusca.github.io/writeup-blog/tags/materials/</guid>
+      <description></description>
+    </item>
     <item>
       <title>Dreamhack</title>
       <link>https://irinasusca.github.io/writeup-blog/tags/dreamhack/</link>
-      <pubDate>Sun, 24 May 2026 00:00:00 +0000</pubDate>
+      <pubDate>Mon, 25 May 2026 00:00:00 +0000</pubDate>
       <guid>https://irinasusca.github.io/writeup-blog/tags/dreamhack/</guid>
       <description></description>
     </item>
     <item>
       <title>Pwn</title>
       <link>https://irinasusca.github.io/writeup-blog/tags/pwn/</link>
-      <pubDate>Sun, 24 May 2026 00:00:00 +0000</pubDate>
+      <pubDate>Mon, 25 May 2026 00:00:00 +0000</pubDate>
       <guid>https://irinasusca.github.io/writeup-blog/tags/pwn/</guid>
-      <description></description>
-    </item>
-    <item>
-      <title>Materials</title>
-      <link>https://irinasusca.github.io/writeup-blog/tags/materials/</link>
-      <pubDate>Thu, 14 May 2026 00:00:00 +0000</pubDate>
-      <guid>https://irinasusca.github.io/writeup-blog/tags/materials/</guid>
       <description></description>
     </item>
     <item>

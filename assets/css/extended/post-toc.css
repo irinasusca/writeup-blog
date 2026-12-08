@@ -1,0 +1,113 @@
+/* =========================================================
+   📑 SIDE TABLE OF CONTENTS
+   Wide screens: fixed on the left. Smaller screens: a
+   collapsible "contents" box above the post.
+   ========================================================= */
+
+.ptoc { margin: 0 0 var(--gap, 24px); }
+
+/* no box: just the links (transparent, like the home filters) */
+.ptoc-box {
+  padding: 0;
+  border: 0;
+  background: transparent;
+}
+
+/* "contents" toggle: only used on smaller screens (same look as the filter titles) */
+.ptoc-title {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 5px 10px;
+  border-radius: var(--r-sm);
+  background: var(--chip-bg);
+  color: var(--chip-text);
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: .02em;
+  list-style: none;
+  cursor: pointer;
+  user-select: none;
+}
+
+.ptoc-title::-webkit-details-marker { display: none; }
+
+.ptoc-title::after {
+  content: "";
+  width: 7px;
+  height: 7px;
+  border-right: 2px solid currentColor;
+  border-bottom: 2px solid currentColor;
+  transform: rotate(45deg) translate(-2px, -2px);
+  transition: transform .2s ease;
+}
+
+.ptoc-box:not([open]) > .ptoc-title::after { transform: rotate(-45deg); }
+.ptoc-box[open] > .ptoc-title { margin-bottom: 8px; }
+
+.ptoc #TableOfContents { padding: 0 4px; }
+
+/* the list Hugo generates */
+.ptoc #TableOfContents ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.ptoc #TableOfContents ul ul {
+  margin: 2px 0 4px;
+  padding-left: 16px;
+}
+
+.ptoc #TableOfContents li { margin: 0; }
+
+.ptoc #TableOfContents a {
+  display: inline-block;
+  padding: 5px 0;
+  color: var(--muted);
+  font-size: 16px;
+  line-height: 1.4;
+  text-decoration: none;
+  box-shadow: none;
+  transition: color .15s ease;
+}
+
+.ptoc #TableOfContents ul ul a { font-size: 15px; }
+
+.ptoc #TableOfContents a:hover { color: var(--accent); opacity: 1; } /* no link fade */
+
+/* the section you're reading */
+.ptoc #TableOfContents a.is-active {
+  color: var(--text);
+  text-decoration: underline;
+  text-decoration-color: var(--accent);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 6px;
+}
+
+/* wide screens: float on the left, like the filters on the home page */
+@media (min-width: 1540px) {
+  .ptoc {
+    position: fixed;
+    top: 50%;
+    left: max(24px, calc(50vw - var(--main-width, 720px) / 2 - var(--gap, 24px) - 380px));
+    width: 340px;
+    margin: 0;
+    transform: translateY(-50%);
+    z-index: 5;
+  }
+
+  .ptoc-box {
+    max-height: calc(100vh - 160px);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    scrollbar-width: thin;
+  }
+
+  .ptoc-title { display: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ptoc #TableOfContents a,
+  .ptoc-title::after { transition: none; }
+}

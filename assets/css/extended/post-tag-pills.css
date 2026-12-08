@@ -1,0 +1,42 @@
+/* =========================================================
+   🏷️ POST TAG PILLS (under the date on a post)
+   ========================================================= */
+
+.post-tag-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 12px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.post-tag-pills li { margin: 0; }
+
+.post-tag-pill {
+  display: inline-block;
+  padding: 2px 10px;
+  border: 1px solid var(--border);
+  border-radius: var(--r-xs);
+  background: var(--pill-bg);
+  color: var(--pill-text) !important;
+  font-size: 13px;
+  line-height: 1.5;
+  text-decoration: none !important;
+  box-shadow: none !important;
+  transition: background .2s ease, color .2s ease, border-color .2s ease;
+}
+
+.post-tag-pill:hover {
+  background: var(--pill-active-bg);
+  border-color: var(--pill-active-bg);
+  color: var(--pill-active-text) !important;
+  opacity: 1;   /* links fade on hover elsewhere; pills change colour instead */
+}
+
+/* PaperMod's own tag list at the bottom (not used anymore) */
+.post-tags { display: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  .post-tag-pill { transition: none; }
+}

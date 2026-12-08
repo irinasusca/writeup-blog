@@ -1,0 +1,129 @@
+/* Sakura v2: contrast-tuned rose light mode + plum-chip dark mode.
+   Not loaded by the site. To try it, paste its LIGHT and DARK blocks over
+   the ones in assets/css/extended/theme.css. */
+
+/* ---------------------------- ☀️ LIGHT ---------------------------- */
+/* rose accents on a warm plum-tinted white */
+:root {
+  /* swatches */
+  --rose-600:  #AA405E;   /* deepest pink: text on pink tints */
+  --rose-500:  #B84D6A;   /* links, buttons, active pills (white text on it is readable) */
+  --rose-400:  #CC6780;   /* titles: the signature sakura pink */
+  --rose-200:  #F7C0CA;   /* selection */
+  --rose-100:  #FEE7EC;   /* tints: chips, inline code */
+  --rose-50:   #FEEAEF;   /* hovered cards */
+  --plum-900:  #3A2932;   /* text */
+  --plum-600:  #77666F;   /* secondary text */
+  --plum-400:  #8A7580;   /* line numbers */
+  --plum-200:  #EADBE1;   /* borders */
+  --plum-50:   #FEF8FB;   /* page */
+  --wine-900:  #2F202B;   /* code blocks */
+  --white:     #FFFFFF;
+
+  /* page */
+  --bg:               var(--plum-50);
+  --header-bg:        rgba(254, 248, 251, 0.75); /* --plum-50, frosted */
+
+  /* text */
+  --text:             var(--plum-900);
+  --muted:            var(--plum-600);   /* dates, meta, TOC links, nav links */
+  --heading:          var(--rose-400);   /* h1–h4 in posts and pages */
+  --link:             var(--rose-500);
+
+  /* main highlight colour (buttons, active states, focus rings, icons) */
+  --accent:           var(--rose-500);
+
+  /* cards, boxes, buttons */
+  --surface:          var(--white);      /* post cards, pagination buttons */
+  --surface-2:        var(--rose-50);    /* the same, hovered */
+  --border:           var(--plum-200);
+  --ring:             var(--rose-400);   /* card border on hover */
+  --card-shadow:      0 4px 20px rgba(58, 41, 50, 0.06);
+  --button-hover-bg:  var(--rose-500);   /* pagination / prev-next hovered */
+  --button-hover-text:var(--white);
+
+  /* tag pills + filters */
+  --pill-bg:          var(--white);
+  --pill-text:        var(--plum-900);
+  --pill-active-bg:   var(--rose-500);   /* selected filter / hovered tag */
+  --pill-active-text: var(--white);
+  --chip-bg:          var(--rose-100);   /* "contents", filter titles */
+  --chip-bg-hover:    #FFDCE3;
+  --chip-text:        var(--rose-600);
+
+  /* code */
+  --code-block-bg:    var(--wine-900);   /* ``` blocks; keep it dark: the syntax colours (Monokai) are made for a dark background */
+  --code-line-number: var(--plum-400);
+  --code-divider:     #47343F;           /* line between numbers and code */
+  --code-inline-bg:   var(--rose-100);   /* `inline code` */
+
+  /* text selection */
+  --selection-bg:     var(--rose-200);
+  --selection-text:   var(--plum-900);
+
+  /* animated ASCII background */
+  --ascii-ink:        #F0D8E2;
+}
+
+/* ---------------------------- 🌙 DARK ----------------------------- */
+/* pink accents on navy, with violet cards */
+:root[data-theme="dark"] {
+  /* swatches */
+  --pink-300:    #EBB6CC;   /* titles, links, accents */
+  --pink-400:    #F593A8;   /* selection */
+  --lilac-200:   #EADBE3;   /* text */
+  --lilac-400:   #BAACBC;   /* secondary text */
+  --lilac-600:   #7F7791;   /* line numbers */
+  --violet-600:  #473A6C;   /* hovered cards */
+  --violet-700:  #362D58;   /* cards, pills */
+  --violet-750:  #403D61;   /* borders */
+  --violet-800:  #252044;   /* code blocks */
+  --mauve-700:   #402846;   /* inline code, hovered chips */
+  --mauve-800:   #33223B;   /* chips */
+  --navy-900:    #0F1237;   /* page */
+  --ink-violet:  #9D71E0;   /* ASCII background */
+
+  /* page */
+  --bg:               var(--navy-900);
+  --header-bg:        rgba(15, 18, 55, 0.72); /* --navy-900, frosted */
+
+  /* text */
+  --text:             var(--lilac-200);
+  --muted:            var(--lilac-400);
+  --heading:          var(--pink-300);
+  --link:             var(--pink-300);
+
+  /* main highlight colour */
+  --accent:           var(--pink-300);
+
+  /* cards, boxes, buttons */
+  --surface:          var(--violet-700);
+  --surface-2:        var(--violet-600);
+  --border:           var(--violet-750);
+  --ring:             var(--pink-300);
+  --card-shadow:      0 4px 20px rgba(5, 6, 25, 0.35);
+  --button-hover-bg:  var(--violet-600);
+  --button-hover-text:var(--pink-300);
+
+  /* tag pills + filters */
+  --pill-bg:          var(--violet-700);
+  --pill-text:        var(--pink-300);
+  --pill-active-bg:   var(--pink-300);
+  --pill-active-text: var(--navy-900);
+  --chip-bg:          var(--mauve-800);
+  --chip-bg-hover:    var(--mauve-700);
+  --chip-text:        var(--pink-300);
+
+  /* code */
+  --code-block-bg:    var(--violet-800);
+  --code-line-number: var(--lilac-600);
+  --code-divider:     var(--violet-750);
+  --code-inline-bg:   var(--mauve-700);
+
+  /* text selection */
+  --selection-bg:     var(--pink-400);
+  --selection-text:   var(--navy-900);
+
+  /* animated ASCII background */
+  --ascii-ink:        var(--ink-violet);
+}

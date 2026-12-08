@@ -1,0 +1,25 @@
+{{- /*
+  Small tag pills under the date / reading time.
+  Each pill opens this section's list page with that tag already filtered.
+*/ -}}
+{{- with .Params.tags }}
+{{- $cfg        := site.Params.homeFilter | default (dict) -}}
+{{- $platforms  := $cfg.platforms  | default (slice "picoctf" "cyberedu" "dreamhack" "ctf") -}}
+{{- $categories := $cfg.categories | default (slice "pwn" "web" "rev" "misc" "forensics" "network" "crypto" "ml/ai") -}}
+{{- $labels     := merge (dict "picoctf" "pico" "ctf" "ctfs" "buffer-overflow" "bof" "format-string" "fmtstr") ($cfg.labels | default (dict)) -}}
+
+{{- $tags := slice }}{{ range . }}{{ $tags = $tags | append (lower .) }}{{ end -}}
+{{- /* the post's challenge type, used so topic links open under it */ -}}
+{{- $postCat := "" }}{{ range $tags }}{{ if and (eq $postCat "") (in $categories .) }}{{ $postCat = . }}{{ end }}{{ end -}}
+{{- $list := $.CurrentSection.RelPermalink -}}
+
+<ul class="post-tag-pills" aria-label="Tags">
+  {{- range $tags }}
+    {{- $q := "" -}}
+    {{- if in $platforms . }}{{ $q = printf "?c=&p=%s" (urlquery .) }}
+    {{- else if in $categories . }}{{ $q = printf "?c=%s" (urlquery .) }}
+    {{- else }}{{ $q = printf "?c=%s&t=%s" (urlquery $postCat) (urlquery .) }}{{ end }}
+  <li><a class="post-tag-pill" href="{{ $list }}{{ $q | safeURL }}">{{ index $labels . | default . }}</a></li>
+  {{- end }}
+</ul>
+{{- end }}

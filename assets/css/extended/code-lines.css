@@ -1,0 +1,45 @@
+/* =========================================================
+   🔢 CODE BLOCK LINE NUMBERS
+   Hugo renders numbered code as a two-column table:
+   numbers on the left, code on the right.
+   ========================================================= */
+
+/* the table shouldn't pick up normal table styling */
+.post-content .highlight table,
+.post-content .highlight tr,
+.post-content .highlight td {
+  margin: 0 !important;
+  border: 0 !important;
+  background: transparent !important;
+}
+
+.post-content .highlight table { width: 100%; }
+.post-content .highlight td    { padding: 0 !important; }
+
+/* number column: as narrow as possible, faint divider on the right */
+.post-content .highlight td:first-child {
+  width: 1%;
+  border-right: 1px solid var(--code-divider) !important;
+}
+
+.post-content .highlight td:first-child pre code span {
+  margin-right: 0 !important;
+  padding: 0 12px 0 2px !important;
+  color: var(--code-line-number) !important;
+}
+
+.post-content .highlight td pre {
+  padding-top: 0 !important;
+  padding-bottom: 0 !important;
+}
+
+.post-content .highlight td:last-child pre { padding-left: 14px !important; }
+
+/* PaperMod gives <code> its own background; inside the table it shows as a bar */
+.post-content .highlight td pre code {
+  padding: 0 !important;
+  background: transparent !important;
+}
+
+/* Hugo puts an inline background on the wrapper; let --code-block-bg show */
+.post-content .highlight > div { background: transparent !important; }

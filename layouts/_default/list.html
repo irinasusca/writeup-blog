@@ -31,9 +31,6 @@
 
 {{- end }}
 
-{{ if eq .Section "posts" }}
-  {{ partial "posts_tag_filter.html" . }}
-{{ end }}
 
 {{- if .Content }}
 <div class="post-content">
@@ -54,6 +51,16 @@
 
 {{- if and .IsHome site.Params.homeInfoParams (eq $paginator.PageNumber 1) }}
 {{- partial "home_info.html" . }}
+{{- end }}
+
+{{- /* filter panel: home (with category) and the writeups / research lists (without) */ -}}
+{{- $filter := or .IsHome (eq .Kind "section") }}
+{{- if $filter }}
+{{- $heading := cond .IsHome "Recent" "" }}
+<h2 class="hf-heading" id="hf-heading" data-default="{{ $heading }}">{{ $heading }}</h2>
+{{- partial "home_filter.html" (cond .IsHome (dict) (dict "fixedSection" .Section)) }}
+<div id="hf-results" hidden></div>
+<div id="hf-default">
 {{- end }}
 
 {{- $term := .Data.Term }}
@@ -120,6 +127,10 @@
     {{- end }}
   </nav>
 </footer>
+{{- end }}
+
+{{- if $filter }}
+</div>{{/* end #hf-default */}}
 {{- end }}
 
 {{- end }}{{/* end profileMode */}}

@@ -1,0 +1,235 @@
+/* =========================================================
+   🌸 SAKURA: layout and component styles
+   Colours and corner sizes live in theme.css.
+   ========================================================= */
+
+
+/* ---------- page ---------- */
+
+body { background: var(--bg) !important; }
+
+/* colour fades when switching light/dark */
+* { transition: background .25s ease, color .25s ease; }
+
+::selection {
+  background: var(--selection-bg);
+  color: var(--selection-text);
+}
+
+
+/* ---------- typography ---------- */
+
+h1, h2, h3 { color: var(--heading); }
+
+a       { color: var(--link); }
+a:hover { opacity: .85; }
+
+.post-meta { color: var(--muted); }
+
+
+/* ---------- header / navbar ---------- */
+
+.header {
+  backdrop-filter: blur(10px);
+  background: var(--header-bg);
+  border-bottom: 1px solid var(--border);
+}
+
+.nav {
+  max-width: 900px;
+  margin: 0 auto;
+  overflow: hidden;   /* no scrollbar flash when hovering links */
+}
+
+#menu { overflow: hidden; }
+
+.nav a {
+  position: relative;
+  color: var(--muted);
+  font-weight: 500;
+  text-decoration: none;
+}
+
+.nav a:hover { color: var(--accent); }
+
+/* logo: icon + site title */
+.logo a {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  text-decoration: none !important;
+}
+
+.logo img {
+  width: 32px;
+  height: 32px;
+  object-fit: contain;
+  flex-shrink: 0;
+}
+
+/* light/dark toggle in the accent colour */
+#theme-toggle,
+#theme-toggle svg       { color: var(--accent); }
+#theme-toggle:hover svg { opacity: .75; }
+
+
+/* ---------- home / list cards ---------- */
+
+.post-entry {
+  padding: 20px;
+  border: 1px solid var(--border);
+  border-radius: var(--r-lg);
+  background: var(--surface) !important;
+  box-shadow: var(--card-shadow);
+  transition: border-color .2s ease, box-shadow .2s ease;
+}
+
+/* hover: a 2px outline (border + 1px ring drawn by the shadow, so nothing shifts) */
+.post-entry:hover {
+  border-color: var(--ring);
+  box-shadow: var(--card-shadow), 0 0 0 1px var(--ring);
+}
+
+/* small press on click; moving instead of shrinking keeps the border crisp */
+.post-entry:active { transform: translateY(1px); }
+
+
+/* ---------- pagination / prev-next buttons ---------- */
+
+.pagination a,
+.post-nav a {
+  padding: 10px 16px;
+  border: 1px solid var(--border);
+  border-radius: var(--r-md);
+  background: var(--surface);
+  color: var(--accent);
+  text-decoration: none;
+  transition: all .2s ease;
+}
+
+.post-nav a span { color: var(--muted); }
+
+.pagination a:hover,
+.post-nav a:hover {
+  background: var(--button-hover-bg) !important;
+  border-color: var(--button-hover-bg);
+  color: var(--button-hover-text) !important;
+  transform: translateY(-1px);
+}
+
+/* inner text/icons follow the hover text colour */
+.pagination a:hover *,
+.post-nav a:hover * { color: var(--button-hover-text) !important; }
+
+
+/* ---------- post body (Medium-like reading size) ---------- */
+
+/* wider column on post pages (home and lists keep 720px) */
+.main:has(> .post-single) { --main-width: 800px; }
+
+.post-content {
+  margin: 0 auto;
+  padding: 0;
+  background: transparent !important;
+  font-size: 20px;
+  line-height: 1.75;
+}
+
+/* phones: a bit smaller so lines aren't too short */
+@media (max-width: 768px) {
+  .post-content { font-size: 18px; line-height: 1.7; }
+}
+
+.post-content > * { margin-bottom: 18px; }
+.post-content p   { color: var(--text); }
+
+.post-content h2,
+.post-content h3 { margin-top: 30px; }
+
+/* #### headings: same look as ### (PaperMod makes them tiny) */
+.post-content h4 {
+  margin-top: 30px;
+  font-size: 24px;
+  color: var(--heading);
+}
+
+
+/* ---------- code ---------- */
+
+/* ``` blocks (inside posts PaperMod sets the corners to --radius) */
+.highlight {
+  padding: 16px;
+  border: 1px solid var(--border);
+  border-radius: var(--r-md);
+  background: var(--code-block-bg) !important;
+  overflow-x: auto;
+}
+
+.highlight pre {
+  margin: 0;
+  padding: 0;
+  background: transparent !important;
+}
+
+/* `inline code` */
+.post-content code {
+  padding: 3px 6px;
+  border-radius: var(--r-xs);
+  background: var(--code-inline-bg);
+  font-size: .9em;
+}
+
+
+/* ---------- animated ASCII background ---------- */
+
+#asciify-bg {
+  position: fixed;
+  inset: 0;
+  z-index: -1;            /* behind all content */
+  pointer-events: none;   /* never blocks clicks or text selection */
+  opacity: 0;             /* JS reveals it once the renderer starts */
+  transition: opacity .4s ease;
+  will-change: opacity, filter;
+}
+
+/* after the fade-in, scrolling drives opacity directly */
+#asciify-bg.is-live { transition: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  #asciify-bg { transition: none; }
+}
+
+@media print {
+  #asciify-bg { display: none; }
+}
+
+
+/* ---------- Terminus titles ---------- */
+
+@font-face {
+  font-family: 'Terminus';
+  src: url('/writeup-blog/fonts/terminus-bold.woff') format('woff');
+  font-weight: 700;
+  font-display: swap;
+}
+
+/* header title, home page title, and the titles of the
+   CTF Writeups / Research / Search pages */
+.logo a,
+.home-info .entry-header h1,
+.page-header h1 {
+  font-family: 'Terminus', monospace;
+  font-weight: 700;
+  letter-spacing: .01em;
+}
+
+/* Terminus is a bitmap font: it's sharpest at 24 / 28 / 32px */
+.logo a                     { font-size: 28px; }
+.home-info .entry-header h1,
+.page-header h1             { font-size: 32px; }
+
+@media (max-width: 768px) {
+  .logo a                     { font-size: 22px; }
+  .home-info .entry-header h1,
+  .page-header h1             { font-size: 28px; }
+}

@@ -1,0 +1,523 @@
+<!DOCTYPE html>
+<html lang="en" dir="auto" data-theme="auto">
+
+<head><meta charset="utf-8">
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+<meta name="robots" content="index, follow">
+<title>ThreadPoolExecutor | irina&#39;s cybersec blog</title>
+<meta name="keywords" content="Materials">
+<meta name="description" content="Why
+I haven&rsquo;t seen many people talk about this somehow.
+Preface
+GIL
+Python&rsquo;s Global Interpretor Lock (GIL, it is like a mutex that only allows one thread to hold the control of the Python Interpretor, even in multi-threaded architecture with multiple CPU cores). It solves the problem of variable reference counts (when it reaches zero, the memory is released; this is an alternative to garbage collection), for memory management, which are susceptible to race conditions. Two threads can modify the value of references to a variable simultaneously, which is a big problem.">
+<meta name="author" content="">
+<link rel="canonical" href="https://irinasusca.github.io/writeup-blog/research/threadpoolexecutor/">
+<link crossorigin="anonymous" href="/writeup-blog/assets/css/stylesheet.427b4a6be38b5b70a92e829707db877013f0f139cbf9aa539784836cf82725ef.css" integrity="sha256-QntKa&#43;OLW3CpLoKXB9uHcBPw8TnL&#43;apTl4SDbPgnJe8=" rel="preload stylesheet" as="style">
+<link rel="icon" href="https://irinasusca.github.io/writeup-blog/favicon.ico">
+<link rel="icon" type="image/png" sizes="16x16" href="https://irinasusca.github.io/writeup-blog/favicon-16x16.png">
+<link rel="icon" type="image/png" sizes="32x32" href="https://irinasusca.github.io/writeup-blog/favicon-32x32.png">
+<link rel="apple-touch-icon" href="https://irinasusca.github.io/writeup-blog/apple-touch-icon.png">
+<link rel="mask-icon" href="https://irinasusca.github.io/writeup-blog/safari-pinned-tab.svg">
+<meta name="theme-color" content="#2e2e33">
+<meta name="msapplication-TileColor" content="#2e2e33">
+<link rel="alternate" hreflang="en" href="https://irinasusca.github.io/writeup-blog/research/threadpoolexecutor/">
+<noscript>
+    <style>
+        #theme-toggle,
+        .top-link {
+            display: none;
+        }
+
+    </style>
+    <style>
+        @media (prefers-color-scheme: dark) {
+            :root {
+                --theme: rgb(29, 30, 32);
+                --entry: rgb(46, 46, 51);
+                --primary: rgb(218, 218, 219);
+                --secondary: rgb(155, 156, 157);
+                --tertiary: rgb(65, 66, 68);
+                --content: rgb(196, 196, 197);
+                --code-block-bg: rgb(46, 46, 51);
+                --code-bg: rgb(55, 56, 62);
+                --border: rgb(51, 51, 51);
+                color-scheme: dark;
+            }
+
+            .list {
+                background: var(--theme);
+            }
+
+            .toc {
+                background: var(--entry);
+            }
+        }
+
+        @media (prefers-color-scheme: light) {
+            .list::-webkit-scrollbar-thumb {
+                border-color: var(--code-bg);
+            }
+        }
+
+    </style>
+</noscript>
+<script>
+    if (localStorage.getItem("pref-theme") === "dark") {
+        document.querySelector("html").dataset.theme = 'dark';
+    } else if (localStorage.getItem("pref-theme") === "light") {
+       document.querySelector("html").dataset.theme = 'light';
+    } else if (window.matchMedia('(prefers-color-scheme: dark)').matches) {
+        document.querySelector("html").dataset.theme = 'dark';
+    } else {
+        document.querySelector("html").dataset.theme = 'light';
+    }
+
+</script><meta property="og:url" content="https://irinasusca.github.io/writeup-blog/research/threadpoolexecutor/">
+  <meta property="og:site_name" content="irina&#39;s cybersec blog">
+  <meta property="og:title" content="ThreadPoolExecutor">
+  <meta property="og:description" content="Why I haven’t seen many people talk about this somehow.
+Preface GIL Python’s Global Interpretor Lock (GIL, it is like a mutex that only allows one thread to hold the control of the Python Interpretor, even in multi-threaded architecture with multiple CPU cores). It solves the problem of variable reference counts (when it reaches zero, the memory is released; this is an alternative to garbage collection), for memory management, which are susceptible to race conditions. Two threads can modify the value of references to a variable simultaneously, which is a big problem.">
+  <meta property="og:locale" content="en-us">
+  <meta property="og:type" content="article">
+    <meta property="article:section" content="research">
+    <meta property="article:published_time" content="2026-07-31T00:00:00+00:00">
+    <meta property="article:modified_time" content="2026-07-31T00:00:00+00:00">
+    <meta property="article:tag" content="Materials">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="ThreadPoolExecutor">
+<meta name="twitter:description" content="Why
+I haven&rsquo;t seen many people talk about this somehow.
+Preface
+GIL
+Python&rsquo;s Global Interpretor Lock (GIL, it is like a mutex that only allows one thread to hold the control of the Python Interpretor, even in multi-threaded architecture with multiple CPU cores). It solves the problem of variable reference counts (when it reaches zero, the memory is released; this is an alternative to garbage collection), for memory management, which are susceptible to race conditions. Two threads can modify the value of references to a variable simultaneously, which is a big problem.">
+
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position":  1 ,
+      "name": "Research \u0026 Materials",
+      "item": "https://irinasusca.github.io/writeup-blog/research/"
+    }, 
+    {
+      "@type": "ListItem",
+      "position":  2 ,
+      "name": "ThreadPoolExecutor",
+      "item": "https://irinasusca.github.io/writeup-blog/research/threadpoolexecutor/"
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "ThreadPoolExecutor",
+  "name": "ThreadPoolExecutor",
+  "description": "Why I haven\u0026rsquo;t seen many people talk about this somehow.\nPreface GIL Python\u0026rsquo;s Global Interpretor Lock (GIL, it is like a mutex that only allows one thread to hold the control of the Python Interpretor, even in multi-threaded architecture with multiple CPU cores). It solves the problem of variable reference counts (when it reaches zero, the memory is released; this is an alternative to garbage collection), for memory management, which are susceptible to race conditions. Two threads can modify the value of references to a variable simultaneously, which is a big problem.\n",
+  "keywords": [
+    "Materials"
+  ],
+  "articleBody": "Why I haven’t seen many people talk about this somehow.\nPreface GIL Python’s Global Interpretor Lock (GIL, it is like a mutex that only allows one thread to hold the control of the Python Interpretor, even in multi-threaded architecture with multiple CPU cores). It solves the problem of variable reference counts (when it reaches zero, the memory is released; this is an alternative to garbage collection), for memory management, which are susceptible to race conditions. Two threads can modify the value of references to a variable simultaneously, which is a big problem.\nAdding too many locks might cause deadlocks and other performance issues. The solution is only using ONE lock, the interpretor lock, the GIL; any execution of python bytecode requires said lock. But that means any CPU bound python program has to be single-threaded.\nPython exists since before threads, and the GIL solved a lot of CPython problems, the idea is it’s very important.\nThere are two types of programs that I’m going to cover, from multi-threading point of view:\nCPU-bound - push the CPU to the limit - hard maths\nI/O-bound - spend time waiting for I/O, they take time because they all have to wait for the previous I/O connection to finish.\nCPU-bound programs in python actually take less time when done single-threadedly, because the GIL won’t let you use two threads simultaneously.\nBut there’s a solution to this; there is a difference between multi-processing and multi-threading. The most popular way to go about this is to use a multi-processsing approach instead. Each process gets its own python interpretor and memory space, so GIL won’t interfere. This is the example from my source:\n1 2 3 4 5 6 7 8 9 10 11 12 13 from multiprocessing import ThreadPoolExecutor COUNT = 50000000 def countdown(n): while n\u003e0: n -= 1 if __name__ == '__main__': pool = Pool(processes=2) r1 = pool.apply_async(countdown, [COUNT//2]) r2 = pool.apply_async(countdown, [COUNT//2]) pool.close() pool.join() This won’t be half the time but still decently better.\nWhat is ThreadPoolExecutor It is a fixed-size pool of OS threads that pulls work items off an internal queue and executes them; it lives in concurrent.futures with ProcessPoolExecutor. They both extend the Executor base class, with its submit, map, shutdown methods. Because of the GIL, this doesn’t offer CPU parallellism for code, just concurrency for I/O-bound stuff. For CPU-bound stuff, you should switch to the other one.\nNow let’s get into how to actually use this thing.\nUsing ThreadPoolExecutor .submit(fn, *args, **kwargs) -\u003e Future This is the most basic function, returns immediately with a Future handle. Used like future = executor.submit(attempt, arg1, arg2, kwarg=1).\n.map(fn, *iterables...) -\u003e iterator Runs the function over a range, gives the results back in input order. Used like results = executor.map(requests.get, urls). So it doesn’t return in completion order, remember that.\nThe Future object is a placeholder for a result that may not have been assigned yet. You can call:\nfuture.result() - returns value/raises exception - blocks the calling thread\nfuture.done() - returns if it’s finished\nfuture.running()\nfuture.add_done_callback(fn) - it calls fn(future) when it completes\nMost of the time, you use it like this:\n1 2 3 4 5 6 7 8 9 from pwn import * from concurrent.futures import ThreadPoolExecutor def fun(): do_stuff() with ThreadPoolExecutor(max_workers = 20) as executor: futures = {executor.submit(fun) for _ in range(20)} Strategies There are multiple ways to wait on multiple futures’ results:\n.result() is the simplest, but if one of the tasks submitted is slow, you have to wait on it, even if others finished first.\n.as_completed(fs, timeout=None) streams results as they finish, in order of completion.\n…\nwait(fs, timout=None, return_when = ALL_COMPLETED) For this one, you need to import wait, FIRST_COMPLETED, FIRST_EXCEPTION, ALL_COMPLETED as well. Doing done, not_done = wait(futures, return_when=FIRST_COMPLETED) returns two sets.\nRaising an exception also counts as being ‘completed’, though. For it to be completed you need something like:\n1 2 3 def f(): while True: pass or p.interactive().\nAnd keep in mind, list.append and dict[key] = val are atomic thanks to GIL but not global vaiables for example.\nMy favorite Technically, for replenishing, the best solution is wait, with something like so:\n1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 def fn(): p = elf.process() if bad stuff: p.close() return \"BAD\" else: return p winner = None with ThreadPoolExecutor(max_workers = 100) as executor: futures = {executor.submit(fn) for _ in range(num)} while winner is None: done, futures = wait(futures, return_when = FIRST_COMPLETED) for f in done: result = f.result() if result == \"BAD\": futures.add(executor.submit(fn)) else: winner = result break winner.interactive() GIL\nOfficial Documentation\nSome blog\n",
+  "wordCount" : "779",
+  "inLanguage": "en",
+  "datePublished": "2026-07-31T00:00:00Z",
+  "dateModified": "2026-07-31T00:00:00Z",
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://irinasusca.github.io/writeup-blog/research/threadpoolexecutor/"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "irina's cybersec blog",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://irinasusca.github.io/writeup-blog/favicon.ico"
+    }
+  }
+}
+</script>
+</head>
+<body id="top">
+    <header class="header">
+    <nav class="nav">
+        <div class="logo">
+            <a href="https://irinasusca.github.io/writeup-blog/" accesskey="h" title="irina&#39;s cybersec blog (Alt + H)">
+                <img src="/writeup-blog/images/art.png" alt="" aria-label="logo"
+                     style="vertical-align:middle; margin-right:8px; display:inline-block;">irina&#39;s cybersec blog</a>
+            <div class="logo-switches">
+                <button id="theme-toggle" accesskey="t" title="(Alt + T)" aria-label="Toggle theme">
+                    <svg id="moon" xmlns="http://www.w3.org/2000/svg" width="24" height="18" viewBox="0 0 24 24"
+                        fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                        stroke-linejoin="round">
+                        <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+                    </svg>
+                    <svg id="sun" xmlns="http://www.w3.org/2000/svg" width="24" height="18" viewBox="0 0 24 24"
+                        fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                        stroke-linejoin="round">
+                        <circle cx="12" cy="12" r="5"></circle>
+                        <line x1="12" y1="1" x2="12" y2="3"></line>
+                        <line x1="12" y1="21" x2="12" y2="23"></line>
+                        <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+                        <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+                        <line x1="1" y1="12" x2="3" y2="12"></line>
+                        <line x1="21" y1="12" x2="23" y2="12"></line>
+                        <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+                        <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+                    </svg>
+                </button>
+            </div>
+        </div>
+        <ul id="menu">
+            <li>
+                <a href="https://irinasusca.github.io/writeup-blog/" title="Home">
+                    <span>Home</span>
+                </a>
+            </li>
+            <li>
+                <a href="https://irinasusca.github.io/writeup-blog/writeups/" title="CTF Writeups">
+                    <span>CTF Writeups</span>
+                </a>
+            </li>
+            <li>
+                <a href="https://irinasusca.github.io/writeup-blog/research/" title="Research">
+                    <span>Research</span>
+                </a>
+            </li>
+            <li>
+                <a href="https://irinasusca.github.io/writeup-blog/search/" title="Search (Alt &#43; /)" accesskey=/>
+                    <span>Search</span>
+                </a>
+            </li>
+        </ul>
+    </nav>
+</header>
+<main class="main">
+
+<article class="post-single">
+  <header class="post-header">
+    
+    <h1 class="post-title entry-hint-parent">
+      ThreadPoolExecutor
+    </h1>
+    <div class="post-meta"><span title='2026-07-31 00:00:00 +0000 UTC'>July 31, 2026</span>&nbsp;·&nbsp;<span>4 min</span>
+
+</div><ul class="post-tag-pills" aria-label="Tags">
+  <li><a class="post-tag-pill" href="/writeup-blog/research/?c=&amp;t=materials">materials</a></li>
+</ul>
+  </header> 
+<aside class="ptoc" id="post-toc" aria-label="Table of contents">
+  <details class="ptoc-box" open>
+    <summary class="ptoc-title">contents</summary>
+    <nav id="TableOfContents">
+  <ul>
+    <li><a href="#why">Why</a></li>
+    <li><a href="#preface">Preface</a>
+      <ul>
+        <li><a href="#gil">GIL</a></li>
+        <li><a href="#what-is-threadpoolexecutor">What is ThreadPoolExecutor</a></li>
+      </ul>
+    </li>
+    <li><a href="#using-threadpoolexecutor">Using ThreadPoolExecutor</a></li>
+    <li><a href="#strategies">Strategies</a></li>
+    <li><a href="#my-favorite">My favorite</a></li>
+  </ul>
+</nav>
+  </details>
+</aside>
+<script defer src="/writeup-blog/js/post-toc.89e8643d445d9d529a373a37484d062214af75939210e785c6475198a96b08f1.js"></script>
+  <div class="post-content"><h2 id="why">Why<a hidden class="anchor" aria-hidden="true" href="#why">#</a></h2>
+<p>I haven&rsquo;t seen many people talk about this somehow.</p>
+<h2 id="preface">Preface<a hidden class="anchor" aria-hidden="true" href="#preface">#</a></h2>
+<h3 id="gil">GIL<a hidden class="anchor" aria-hidden="true" href="#gil">#</a></h3>
+<p>Python&rsquo;s Global Interpretor Lock (GIL, it is like a mutex that only allows one thread to hold the control of the Python Interpretor, even in multi-threaded architecture with multiple CPU cores). It solves the problem of variable reference counts (when it reaches zero, the memory is released; this is an alternative to garbage collection), for memory management, which are susceptible to race conditions. Two threads can modify the value of references to a variable simultaneously, which is a big problem.</p>
+<p>Adding too many locks might cause deadlocks and other performance issues. The solution is only using ONE lock, the interpretor lock, the GIL; any execution of python bytecode requires said lock. But that means any CPU bound python program has to be single-threaded.</p>
+<p>Python exists since before threads, and the GIL solved a lot of CPython problems, the idea is it&rsquo;s very important.</p>
+<p>There are two types of programs that I&rsquo;m going to cover, from multi-threading point of view:</p>
+<ul>
+<li>
+<p>CPU-bound - push the CPU to the limit - hard maths</p>
+</li>
+<li>
+<p>I/O-bound - spend time waiting for I/O, they take time because they all have to wait for the previous I/O connection to finish.</p>
+</li>
+</ul>
+<p>CPU-bound programs in python actually take less time when done single-threadedly, because the GIL won&rsquo;t let you use two threads simultaneously.</p>
+<p>But there&rsquo;s a solution to this; there is a difference between multi-processing and multi-threading. The most popular way to go about this is to use a multi-processsing approach instead. Each process gets its own python interpretor and memory space, so GIL won&rsquo;t interfere. This is the example from my source:</p>
+<div class="highlight"><div style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;">
+<table style="border-spacing:0;padding:0;margin:0;border:0;"><tr><td style="vertical-align:top;padding:0;margin:0;border:0;">
+<pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 1
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 2
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 3
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 4
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 5
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 6
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 7
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 8
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 9
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">10
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">11
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">12
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">13
+</span></code></pre></td>
+<td style="vertical-align:top;padding:0;margin:0;border:0;;width:100%">
+<pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-python" data-lang="python"><span style="display:flex;"><span><span style="color:#f92672">from</span> multiprocessing <span style="color:#f92672">import</span> ThreadPoolExecutor
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>COUNT <span style="color:#f92672">=</span> <span style="color:#ae81ff">50000000</span>
+</span></span><span style="display:flex;"><span><span style="color:#66d9ef">def</span> <span style="color:#a6e22e">countdown</span>(n):
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">while</span> n<span style="color:#f92672">&gt;</span><span style="color:#ae81ff">0</span>:
+</span></span><span style="display:flex;"><span>        n <span style="color:#f92672">-=</span> <span style="color:#ae81ff">1</span>
+</span></span><span style="display:flex;"><span>        
+</span></span><span style="display:flex;"><span><span style="color:#66d9ef">if</span> __name__ <span style="color:#f92672">==</span> <span style="color:#e6db74">&#39;__main__&#39;</span>:
+</span></span><span style="display:flex;"><span>    pool <span style="color:#f92672">=</span> Pool(processes<span style="color:#f92672">=</span><span style="color:#ae81ff">2</span>)
+</span></span><span style="display:flex;"><span>    r1 <span style="color:#f92672">=</span> pool<span style="color:#f92672">.</span>apply_async(countdown, [COUNT<span style="color:#f92672">//</span><span style="color:#ae81ff">2</span>])
+</span></span><span style="display:flex;"><span>    r2 <span style="color:#f92672">=</span> pool<span style="color:#f92672">.</span>apply_async(countdown, [COUNT<span style="color:#f92672">//</span><span style="color:#ae81ff">2</span>])
+</span></span><span style="display:flex;"><span>    pool<span style="color:#f92672">.</span>close()
+</span></span><span style="display:flex;"><span>    pool<span style="color:#f92672">.</span>join()
+</span></span></code></pre></td></tr></table>
+</div>
+</div><p>This won&rsquo;t be half the time but still decently better.</p>
+<h3 id="what-is-threadpoolexecutor">What is ThreadPoolExecutor<a hidden class="anchor" aria-hidden="true" href="#what-is-threadpoolexecutor">#</a></h3>
+<p>It is a  fixed-size pool of OS threads that pulls work items off an internal queue and executes them; it lives in <code>concurrent.futures</code> with <code>ProcessPoolExecutor</code>. They both extend the <code>Executor</code> base class, with its <code>submit</code>, <code>map</code>, <code>shutdown</code> methods. Because of the GIL, this doesn&rsquo;t offer CPU parallellism for code, just concurrency for I/O-bound stuff. For CPU-bound stuff, you should switch to the other one.</p>
+<p>Now let&rsquo;s get into how to actually use this thing.</p>
+<h2 id="using-threadpoolexecutor">Using ThreadPoolExecutor<a hidden class="anchor" aria-hidden="true" href="#using-threadpoolexecutor">#</a></h2>
+<ol>
+<li><code>.submit(fn, *args, **kwargs) -&gt; Future</code></li>
+</ol>
+<p>This is the most basic function, returns immediately with a Future handle. Used like <code>future = executor.submit(attempt, arg1, arg2, kwarg=1)</code>.</p>
+<ol start="2">
+<li><code>.map(fn, *iterables...) -&gt; iterator</code></li>
+</ol>
+<p>Runs the function over a range, gives the results back in input order. Used like <code>results = executor.map(requests.get, urls)</code>. So it doesn&rsquo;t return in completion order, remember that.</p>
+<hr>
+<p>The <code>Future</code> object is a placeholder for a result that may not have been assigned yet. You can call:</p>
+<ul>
+<li>
+<p><code>future.result()</code> - returns value/raises exception - blocks the calling thread</p>
+</li>
+<li>
+<p><code>future.done()</code> - returns if it&rsquo;s finished</p>
+</li>
+<li>
+<p><code>future.running()</code></p>
+</li>
+<li>
+<p><code>future.add_done_callback(fn)</code> - it calls <code>fn(future)</code> when it completes</p>
+</li>
+</ul>
+<p>Most of the time, you use it like this:</p>
+<div class="highlight"><div style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;">
+<table style="border-spacing:0;padding:0;margin:0;border:0;"><tr><td style="vertical-align:top;padding:0;margin:0;border:0;">
+<pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">1
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">2
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">3
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">4
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">5
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">6
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">7
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">8
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">9
+</span></code></pre></td>
+<td style="vertical-align:top;padding:0;margin:0;border:0;;width:100%">
+<pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-python" data-lang="python"><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#f92672">from</span> pwn <span style="color:#f92672">import</span> <span style="color:#f92672">*</span>
+</span></span><span style="display:flex;"><span><span style="color:#f92672">from</span> concurrent.futures <span style="color:#f92672">import</span> ThreadPoolExecutor
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#66d9ef">def</span> <span style="color:#a6e22e">fun</span>():
+</span></span><span style="display:flex;"><span>    do_stuff()
+</span></span><span style="display:flex;"><span>    
+</span></span><span style="display:flex;"><span><span style="color:#66d9ef">with</span> ThreadPoolExecutor(max_workers <span style="color:#f92672">=</span> <span style="color:#ae81ff">20</span>) <span style="color:#66d9ef">as</span> executor:
+</span></span><span style="display:flex;"><span>    futures <span style="color:#f92672">=</span> {executor<span style="color:#f92672">.</span>submit(fun) <span style="color:#66d9ef">for</span> _ <span style="color:#f92672">in</span> range(<span style="color:#ae81ff">20</span>)}
+</span></span></code></pre></td></tr></table>
+</div>
+</div><h2 id="strategies">Strategies<a hidden class="anchor" aria-hidden="true" href="#strategies">#</a></h2>
+<p>There are multiple ways to wait on multiple futures&rsquo; results:</p>
+<ul>
+<li>
+<p><code>.result()</code> is the simplest, but if one of the tasks submitted is slow, you have to wait on it, even if others finished first.</p>
+</li>
+<li>
+<p><code>.as_completed(fs, timeout=None)</code> streams results as they finish, in order of completion.</p>
+</li>
+</ul>
+<p>&hellip;</p>
+<ul>
+<li><code>wait(fs, timout=None, return_when = ALL_COMPLETED)</code></li>
+</ul>
+<p>For this one, you need to import <code>wait, FIRST_COMPLETED, FIRST_EXCEPTION, ALL_COMPLETED</code> as well. Doing <code>done, not_done = wait(futures, return_when=FIRST_COMPLETED)</code> returns two sets.</p>
+<p>Raising an exception also counts as being &lsquo;completed&rsquo;, though. For it to be completed you need something like:</p>
+<div class="highlight"><div style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;">
+<table style="border-spacing:0;padding:0;margin:0;border:0;"><tr><td style="vertical-align:top;padding:0;margin:0;border:0;">
+<pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">1
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">2
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">3
+</span></code></pre></td>
+<td style="vertical-align:top;padding:0;margin:0;border:0;;width:100%">
+<pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-python" data-lang="python"><span style="display:flex;"><span><span style="color:#66d9ef">def</span> <span style="color:#a6e22e">f</span>():
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">while</span> <span style="color:#66d9ef">True</span>:
+</span></span><span style="display:flex;"><span>        <span style="color:#66d9ef">pass</span>
+</span></span></code></pre></td></tr></table>
+</div>
+</div><p>or <code>p.interactive()</code>.</p>
+<hr>
+<p>And keep in mind, <code>list.append</code> and <code>dict[key] = val</code> are atomic thanks to GIL but not global vaiables for example.</p>
+<h2 id="my-favorite">My favorite<a hidden class="anchor" aria-hidden="true" href="#my-favorite">#</a></h2>
+<p>Technically, for replenishing, the best solution is <code>wait</code>, with something like so:</p>
+<div class="highlight"><div style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;">
+<table style="border-spacing:0;padding:0;margin:0;border:0;"><tr><td style="vertical-align:top;padding:0;margin:0;border:0;">
+<pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 1
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 2
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 3
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 4
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 5
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 6
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 7
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 8
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 9
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">10
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">11
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">12
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">13
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">14
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">15
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">16
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">17
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">18
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">19
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">20
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">21
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">22
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">23
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">24
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">25
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">26
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">27
+</span></code></pre></td>
+<td style="vertical-align:top;padding:0;margin:0;border:0;;width:100%">
+<pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-python" data-lang="python"><span style="display:flex;"><span><span style="color:#66d9ef">def</span> <span style="color:#a6e22e">fn</span>():
+</span></span><span style="display:flex;"><span>    p <span style="color:#f92672">=</span> elf<span style="color:#f92672">.</span>process()
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">if</span> bad stuff:
+</span></span><span style="display:flex;"><span>        p<span style="color:#f92672">.</span>close()
+</span></span><span style="display:flex;"><span>        <span style="color:#66d9ef">return</span> <span style="color:#e6db74">&#34;BAD&#34;</span>
+</span></span><span style="display:flex;"><span>    
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">else</span>:
+</span></span><span style="display:flex;"><span>        <span style="color:#66d9ef">return</span> p
+</span></span><span style="display:flex;"><span>  
+</span></span><span style="display:flex;"><span>winner <span style="color:#f92672">=</span> <span style="color:#66d9ef">None</span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#66d9ef">with</span> ThreadPoolExecutor(max_workers <span style="color:#f92672">=</span> <span style="color:#ae81ff">100</span>) <span style="color:#66d9ef">as</span> executor:
+</span></span><span style="display:flex;"><span>    futures <span style="color:#f92672">=</span> {executor<span style="color:#f92672">.</span>submit(fn) <span style="color:#66d9ef">for</span> _ <span style="color:#f92672">in</span> range(num)}
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">while</span> winner <span style="color:#f92672">is</span> <span style="color:#66d9ef">None</span>:
+</span></span><span style="display:flex;"><span>        done, futures <span style="color:#f92672">=</span> wait(futures, return_when <span style="color:#f92672">=</span> FIRST_COMPLETED)
+</span></span><span style="display:flex;"><span>        
+</span></span><span style="display:flex;"><span>        <span style="color:#66d9ef">for</span> f <span style="color:#f92672">in</span> done:
+</span></span><span style="display:flex;"><span>            result <span style="color:#f92672">=</span> f<span style="color:#f92672">.</span>result()
+</span></span><span style="display:flex;"><span>            
+</span></span><span style="display:flex;"><span>            <span style="color:#66d9ef">if</span> result <span style="color:#f92672">==</span> <span style="color:#e6db74">&#34;BAD&#34;</span>:
+</span></span><span style="display:flex;"><span>                futures<span style="color:#f92672">.</span>add(executor<span style="color:#f92672">.</span>submit(fn))
+</span></span><span style="display:flex;"><span>            <span style="color:#66d9ef">else</span>:
+</span></span><span style="display:flex;"><span>                winner <span style="color:#f92672">=</span> result
+</span></span><span style="display:flex;"><span>                <span style="color:#66d9ef">break</span>
+</span></span><span style="display:flex;"><span>                
+</span></span><span style="display:flex;"><span>winner<span style="color:#f92672">.</span>interactive()
+</span></span></code></pre></td></tr></table>
+</div>
+</div><hr>
+<p><a href="https://realpython.com/python-gil/#what-problem-did-the-gil-solve-for-python">GIL</a></p>
+<p><a href="https://docs.python.org/3/library/concurrent.futures.html">Official Documentation</a></p>
+<p><a href="https://blog.wahab2.com/python-threadpoolexecutor-use-cases-for-parallel-processing-3d5c90fd5634">Some blog</a></p>
+
+
+  </div>
+
+  <footer class="post-footer">
+  </footer>
+</article>
+    </main>
+    
+<footer class="footer">
+        <span>&copy; 2026 <a href="https://irinasusca.github.io/writeup-blog/">irina&#39;s cybersec blog</a></span> · 
+
+    <span>
+        Powered by
+        <a href="https://gohugo.io/" rel="noopener noreferrer" target="_blank">Hugo</a> &
+        <a href="https://github.com/adityatelange/hugo-PaperMod/" rel="noopener" target="_blank">PaperMod</a>
+    </span>
+</footer>
+<a href="#top" aria-label="go to top" title="Go to Top (Alt + G)" class="top-link" id="top-link" accesskey="g">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 12 6" fill="currentColor">
+        <path d="M12 6H0l6-6z" />
+    </svg>
+</a>
+  <div id="asciify-bg" aria-hidden="true" data-clear=".post-header, .page-header" data-fade="true" data-preset="constellation"></div><script type="module" src="/writeup-blog/js/asciify-bg.da2ba3b75520b2cbe5d622ed247ec71e77378a4b97d736decdf8c51dc614ff22.js" integrity="sha256-2iujt1Ugssvl1iLtJH7HHnc3ikuX1zbezfjFHcYU/yI="></script>
+
+<script>
+    let menu = document.getElementById('menu');
+    if (menu) {
+        
+        const scrollPosition = localStorage.getItem("menu-scroll-position");
+        if (scrollPosition) {
+            menu.scrollLeft = parseInt(scrollPosition, 10);
+        }
+        
+        menu.onscroll = function () {
+            localStorage.setItem("menu-scroll-position", menu.scrollLeft);
+        }
+    }
+
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+        anchor.addEventListener("click", function (e) {
+            e.preventDefault();
+            var id = this.getAttribute("href").substr(1);
+            if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+                document.querySelector(`[id='${decodeURIComponent(id)}']`).scrollIntoView({
+                    behavior: "smooth"
+                });
+            } else {
+                document.querySelector(`[id='${decodeURIComponent(id)}']`).scrollIntoView();
+            }
+            if (id === "top") {
+                history.replaceState(null, null, " ");
+            } else {
+                history.pushState(null, null, `#${id}`);
+            }
+        });
+    });
+
+</script>
+<script>
+    var mybutton = document.getElementById("top-link");
+    window.onscroll = function () {
+        if (document.body.scrollTop > 800 || document.documentElement.scrollTop > 800) {
+            mybutton.style.visibility = "visible";
+            mybutton.style.opacity = "1";
+        } else {
+            mybutton.style.visibility = "hidden";
+            mybutton.style.opacity = "0";
+        }
+    };
+
+</script>
+<script>
+    document.getElementById("theme-toggle").addEventListener("click", () => {
+        const html = document.querySelector("html");
+        if (html.dataset.theme === "dark") {
+            html.dataset.theme = 'light';
+            localStorage.setItem("pref-theme", 'light');
+        } else {
+            html.dataset.theme = 'dark';
+            localStorage.setItem("pref-theme", 'dark');
+        }
+    })
+
+</script>
+</body>
+
+</html>

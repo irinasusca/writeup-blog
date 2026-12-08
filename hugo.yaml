@@ -1,6 +1,6 @@
 baseURL: "https://irinasusca.github.io/writeup-blog/"
 languageCode: "en-us"
-title: "Irina's CTF Writeups"
+title: "irina's cybersec blog"
 theme: "PaperMod"
 
 menu:
@@ -8,23 +8,37 @@ menu:
     - name: "Home"
       url: "/"
       weight: 1
-    - name: "Posts"
-      url: "/posts/"
+    - name: "CTF Writeups"
+      url: "/writeups/"
       weight: 2
+    - name: "Research"
+      url: "/research/"
+      weight: 3
     - name: "Search"
       url: "/search/"
-      weight: 3
+      weight: 4
       
+markup:
+  highlight:
+    lineNos: true
+    lineNumbersInTable: true
+  tableOfContents:
+    startLevel: 2
+    endLevel: 4
+
 params:
   ShowReadingTime: true
+  asciify:
+    preset: constellation
   homeInfoParams:
-    title: Irina's CTF Writeups
+    title: irina's cybersec blog
     Content: Welcome! This is where I share all the challenges I've solved and the knowledge I've gathered along the way. Hopefully this blog can save you some time and frustration. Free resources, especially in this field, are pretty hard to come by; So please enjoy my open-source hard work! :)      
   socialIcons:
     - name: github
       url: "https://github.com/irinasusca"
     - name: linkedin
       url: "https://www.linkedin.com/in/irina-susca-24b8b5355/"
+  mainSections: ["writeups", "research"]
       
 outputs:
   home:

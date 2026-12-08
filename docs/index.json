@@ -1,674 +1,686 @@
 [
   {
+    "title": "A deep dive into FSOP",
+    "permalink": "https://irinasusca.github.io/writeup-blog/research/fsop/"
+  },
+  {
+    "title": "ThreadPoolExecutor",
+    "permalink": "https://irinasusca.github.io/writeup-blog/research/threadpoolexecutor/"
+  },
+  {
+    "title": "ssh",
+    "permalink": "https://irinasusca.github.io/writeup-blog/research/ssh/"
+  },
+  {
+    "title": "Dreamhack note Writeup",
+    "permalink": "https://irinasusca.github.io/writeup-blog/writeups/note-writeup/"
+  },
+  {
+    "title": "Dreamhack pwn_patch_1 Writeup",
+    "permalink": "https://irinasusca.github.io/writeup-blog/writeups/pwn_patch_1-writeup/"
+  },
+  {
     "title": "Dreamhack Holymoly Writeup",
-    "permalink": "https://irinasusca.github.io/writeup-blog/posts/holymoly-writeup/"
+    "permalink": "https://irinasusca.github.io/writeup-blog/writeups/holymoly-writeup/"
+  },
+  {
+    "title": "Dreamhack simple fsb Writeup",
+    "permalink": "https://irinasusca.github.io/writeup-blog/writeups/fsb-writeup/"
   },
   {
     "title": "Dreamhack Format String Bug Writeup",
-    "permalink": "https://irinasusca.github.io/writeup-blog/posts/fmtstr_bug-writeup/"
+    "permalink": "https://irinasusca.github.io/writeup-blog/writeups/fmtstr_bug-writeup/"
   },
   {
     "title": "Dreamhack iofile_vtable Writeup",
-    "permalink": "https://irinasusca.github.io/writeup-blog/posts/iofile_vtable-writeup/"
+    "permalink": "https://irinasusca.github.io/writeup-blog/writeups/iofile_vtable-writeup/"
   },
   {
     "title": "Dreamhack string Writeup",
-    "permalink": "https://irinasusca.github.io/writeup-blog/posts/string-writeup/"
+    "permalink": "https://irinasusca.github.io/writeup-blog/writeups/string-writeup/"
   },
   {
     "title": "Dreamhack tcache_dup Writeup",
-    "permalink": "https://irinasusca.github.io/writeup-blog/posts/tcachedup-writeup/"
+    "permalink": "https://irinasusca.github.io/writeup-blog/writeups/tcachedup-writeup/"
   },
   {
     "title": "Dreamhack tcache_dup2 Writeup",
-    "permalink": "https://irinasusca.github.io/writeup-blog/posts/tcachedup2-writeup/"
+    "permalink": "https://irinasusca.github.io/writeup-blog/writeups/tcachedup2-writeup/"
   },
   {
     "title": "Dreamhack Leg2 Writeup",
-    "permalink": "https://irinasusca.github.io/writeup-blog/posts/leg2-writeup/"
+    "permalink": "https://irinasusca.github.io/writeup-blog/writeups/leg2-writeup/"
   },
   {
     "title": "Dreamhack Find Candy Writeup",
-    "permalink": "https://irinasusca.github.io/writeup-blog/posts/findcandy-writeup/"
+    "permalink": "https://irinasusca.github.io/writeup-blog/writeups/findcandy-writeup/"
   },
   {
     "title": "Dreamhack Secure Service Writeup",
-    "permalink": "https://irinasusca.github.io/writeup-blog/posts/secureservice-writeup/"
+    "permalink": "https://irinasusca.github.io/writeup-blog/writeups/secureservice-writeup/"
   },
   {
     "title": "Dreamhack xrop Writeup",
-    "permalink": "https://irinasusca.github.io/writeup-blog/posts/xrop-writeup/"
-  },
-  {
-    "title": "steganography",
-    "permalink": "https://irinasusca.github.io/writeup-blog/posts/stego/"
+    "permalink": "https://irinasusca.github.io/writeup-blog/writeups/xrop-writeup/"
   },
   {
     "title": "Dreamhack cpp_container_1 Writeup",
-    "permalink": "https://irinasusca.github.io/writeup-blog/posts/cpp_container_1-writeup/"
+    "permalink": "https://irinasusca.github.io/writeup-blog/writeups/cpp_container_1-writeup/"
   },
   {
     "title": "Dreamhack cube Writeup",
-    "permalink": "https://irinasusca.github.io/writeup-blog/posts/cube-writeup/"
+    "permalink": "https://irinasusca.github.io/writeup-blog/writeups/cube-writeup/"
   },
   {
     "title": "Dreamhack master_canary Writeup",
-    "permalink": "https://irinasusca.github.io/writeup-blog/posts/master_canary-writeup/"
+    "permalink": "https://irinasusca.github.io/writeup-blog/writeups/master_canary-writeup/"
   },
   {
     "title": "Dreamhack pwn-library Writeup",
-    "permalink": "https://irinasusca.github.io/writeup-blog/posts/pwnlibrary-writeup/"
+    "permalink": "https://irinasusca.github.io/writeup-blog/writeups/pwnlibrary-writeup/"
   },
   {
     "title": "Dreamhack Sea of Stack Writeup",
-    "permalink": "https://irinasusca.github.io/writeup-blog/posts/seaofstack-writeup/"
+    "permalink": "https://irinasusca.github.io/writeup-blog/writeups/seaofstack-writeup/"
   },
   {
     "title": "Dreamhack basic_heap_overflow Writeup",
-    "permalink": "https://irinasusca.github.io/writeup-blog/posts/basic_heap_overflow-writeup/"
+    "permalink": "https://irinasusca.github.io/writeup-blog/writeups/basic_heap_overflow-writeup/"
   },
   {
     "title": "Dreamhack Bypass SECCOMP-1 Writeup",
-    "permalink": "https://irinasusca.github.io/writeup-blog/posts/bypass_seccomp-writeup/"
+    "permalink": "https://irinasusca.github.io/writeup-blog/writeups/bypass_seccomp-writeup/"
   },
   {
     "title": "Dreamhack fho Writeup",
-    "permalink": "https://irinasusca.github.io/writeup-blog/posts/fho-writeup/"
+    "permalink": "https://irinasusca.github.io/writeup-blog/writeups/fho-writeup/"
   },
   {
     "title": "CyberEdu baby heap Writeup",
-    "permalink": "https://irinasusca.github.io/writeup-blog/posts/babyheap-writeup/"
+    "permalink": "https://irinasusca.github.io/writeup-blog/writeups/babyheap-writeup/"
   },
   {
     "title": "arm",
-    "permalink": "https://irinasusca.github.io/writeup-blog/posts/arm/"
+    "permalink": "https://irinasusca.github.io/writeup-blog/research/arm/"
   },
   {
     "title": "Dreamhack Arm Training-last Writeup",
-    "permalink": "https://irinasusca.github.io/writeup-blog/posts/armtraininglast-writeup/"
+    "permalink": "https://irinasusca.github.io/writeup-blog/writeups/armtraininglast-writeup/"
   },
   {
     "title": "Dreamhack armop Writeup",
-    "permalink": "https://irinasusca.github.io/writeup-blog/posts/armop-writeup/"
+    "permalink": "https://irinasusca.github.io/writeup-blog/writeups/armop-writeup/"
   },
   {
     "title": "Dreamhack XOR Board Writeup",
-    "permalink": "https://irinasusca.github.io/writeup-blog/posts/xorboard-writeup/"
+    "permalink": "https://irinasusca.github.io/writeup-blog/writeups/xorboard-writeup/"
   },
   {
     "title": "Dreamhack blindsc Writeup",
-    "permalink": "https://irinasusca.github.io/writeup-blog/posts/blindsc-writeup/"
+    "permalink": "https://irinasusca.github.io/writeup-blog/writeups/blindsc-writeup/"
   },
   {
     "title": "Dreamhack Monster Slayer Writeup",
-    "permalink": "https://irinasusca.github.io/writeup-blog/posts/monsterslayer-writeup/"
+    "permalink": "https://irinasusca.github.io/writeup-blog/writeups/monsterslayer-writeup/"
   },
   {
     "title": "Dreamhack p_rho Writeup",
-    "permalink": "https://irinasusca.github.io/writeup-blog/posts/p_rho-writeup/"
+    "permalink": "https://irinasusca.github.io/writeup-blog/writeups/p_rho-writeup/"
   },
   {
     "title": "reverse shells",
-    "permalink": "https://irinasusca.github.io/writeup-blog/posts/revshell/"
+    "permalink": "https://irinasusca.github.io/writeup-blog/research/revshell/"
   },
   {
     "title": "tunneling",
-    "permalink": "https://irinasusca.github.io/writeup-blog/posts/tunneling/"
+    "permalink": "https://irinasusca.github.io/writeup-blog/research/tunneling/"
   },
   {
     "title": "Dreamhack __environ Writeup",
-    "permalink": "https://irinasusca.github.io/writeup-blog/posts/environ-writeup/"
+    "permalink": "https://irinasusca.github.io/writeup-blog/writeups/environ-writeup/"
   },
   {
     "title": "Dreamhack cpp_type_confusion Writeup",
-    "permalink": "https://irinasusca.github.io/writeup-blog/posts/cpp_type_confustion-writeup/"
+    "permalink": "https://irinasusca.github.io/writeup-blog/writeups/cpp_type_confustion-writeup/"
   },
   {
     "title": "Dreamhack Return to Library Writeup",
-    "permalink": "https://irinasusca.github.io/writeup-blog/posts/rtl-writeup/"
+    "permalink": "https://irinasusca.github.io/writeup-blog/writeups/rtl-writeup/"
   },
   {
     "title": "Dreamhack send_sig Writeup",
-    "permalink": "https://irinasusca.github.io/writeup-blog/posts/send_sig-writeup/"
+    "permalink": "https://irinasusca.github.io/writeup-blog/writeups/send_sig-writeup/"
   },
   {
     "title": "Dreamhack struct person_t Writeup",
-    "permalink": "https://irinasusca.github.io/writeup-blog/posts/structperson_t-writeup/"
+    "permalink": "https://irinasusca.github.io/writeup-blog/writeups/structperson_t-writeup/"
   },
   {
     "title": "Dreamhack No mov Writeup",
-    "permalink": "https://irinasusca.github.io/writeup-blog/posts/nomov-writeup/"
+    "permalink": "https://irinasusca.github.io/writeup-blog/writeups/nomov-writeup/"
   },
   {
     "title": "Dreamhack awesome-basics Writeup",
-    "permalink": "https://irinasusca.github.io/writeup-blog/posts/awesomebasics-writeup/"
+    "permalink": "https://irinasusca.github.io/writeup-blog/writeups/awesomebasics-writeup/"
   },
   {
     "title": "Dreamhack Cat Jump Writeup",
-    "permalink": "https://irinasusca.github.io/writeup-blog/posts/catjump-writeup/"
+    "permalink": "https://irinasusca.github.io/writeup-blog/writeups/catjump-writeup/"
   },
   {
     "title": "Dreamhack Cherry Writeup",
-    "permalink": "https://irinasusca.github.io/writeup-blog/posts/cherry-writeup/"
+    "permalink": "https://irinasusca.github.io/writeup-blog/writeups/cherry-writeup/"
   },
   {
     "title": "Dreamhack cpp_string Writeup",
-    "permalink": "https://irinasusca.github.io/writeup-blog/posts/cpp_string-writeup/"
+    "permalink": "https://irinasusca.github.io/writeup-blog/writeups/cpp_string-writeup/"
   },
   {
     "title": "Dreamhack mmapped Writeup",
-    "permalink": "https://irinasusca.github.io/writeup-blog/posts/mmapped-writeup/"
+    "permalink": "https://irinasusca.github.io/writeup-blog/writeups/mmapped-writeup/"
   },
   {
     "title": "Dreamhack Return Address Overwrite Writeup",
-    "permalink": "https://irinasusca.github.io/writeup-blog/posts/rao-writeup/"
+    "permalink": "https://irinasusca.github.io/writeup-blog/writeups/rao-writeup/"
   },
   {
     "title": "Dreamhack Return To Shellcode Writeup",
-    "permalink": "https://irinasusca.github.io/writeup-blog/posts/r2s-writeup/"
+    "permalink": "https://irinasusca.github.io/writeup-blog/writeups/r2s-writeup/"
   },
   {
     "title": "Dreamhack basic_exploitation_000 Writeup",
-    "permalink": "https://irinasusca.github.io/writeup-blog/posts/basic_exploitation_000-writeup/"
+    "permalink": "https://irinasusca.github.io/writeup-blog/writeups/basic_exploitation_000-writeup/"
   },
   {
     "title": "Dreamhack basic_rop_x64 Writeup",
-    "permalink": "https://irinasusca.github.io/writeup-blog/posts/basic_rop_x64-writeup/"
+    "permalink": "https://irinasusca.github.io/writeup-blog/writeups/basic_rop_x64-writeup/"
   },
   {
     "title": "Dreamhack basic_rop_x86 Writeup",
-    "permalink": "https://irinasusca.github.io/writeup-blog/posts/basic_rop_x86-writeup/"
+    "permalink": "https://irinasusca.github.io/writeup-blog/writeups/basic_rop_x86-writeup/"
   },
   {
     "title": "Dreamhack rop Writeup",
-    "permalink": "https://irinasusca.github.io/writeup-blog/posts/rop-writeup/"
+    "permalink": "https://irinasusca.github.io/writeup-blog/writeups/rop-writeup/"
   },
   {
     "title": "Dreamhack shell_basic Writeup",
-    "permalink": "https://irinasusca.github.io/writeup-blog/posts/shell_basic-writeup/"
+    "permalink": "https://irinasusca.github.io/writeup-blog/writeups/shell_basic-writeup/"
   },
   {
     "title": "Dreamhack sint Writeup",
-    "permalink": "https://irinasusca.github.io/writeup-blog/posts/sint-writeup/"
-  },
-  {
-    "title": "Volatility",
-    "permalink": "https://irinasusca.github.io/writeup-blog/posts/volatility/"
+    "permalink": "https://irinasusca.github.io/writeup-blog/writeups/sint-writeup/"
   },
   {
     "title": "Dreamhack Base64 Encoder Writeup",
-    "permalink": "https://irinasusca.github.io/writeup-blog/posts/base64encoder-writeup/"
+    "permalink": "https://irinasusca.github.io/writeup-blog/writeups/base64encoder-writeup/"
   },
   {
     "title": "Dreamhack out_of_bound Writeup",
-    "permalink": "https://irinasusca.github.io/writeup-blog/posts/out_of_bound-writeup/"
+    "permalink": "https://irinasusca.github.io/writeup-blog/writeups/out_of_bound-writeup/"
   },
   {
     "title": "CyberEdu minipwn \u0026 minipwn2 Writeup",
-    "permalink": "https://irinasusca.github.io/writeup-blog/posts/minipwn-writeup/"
+    "permalink": "https://irinasusca.github.io/writeup-blog/writeups/minipwn-writeup/"
   },
   {
     "title": "CyberEdu baby-rop Writeup",
-    "permalink": "https://irinasusca.github.io/writeup-blog/posts/babyrop-writeup/"
+    "permalink": "https://irinasusca.github.io/writeup-blog/writeups/babyrop-writeup/"
   },
   {
     "title": "CyberEdu pwn1 Writeup",
-    "permalink": "https://irinasusca.github.io/writeup-blog/posts/pwn1-writeup/"
+    "permalink": "https://irinasusca.github.io/writeup-blog/writeups/pwn1-writeup/"
   },
   {
     "title": "CyberEdu pwn2 Writeup",
-    "permalink": "https://irinasusca.github.io/writeup-blog/posts/pwn2-writeup/"
+    "permalink": "https://irinasusca.github.io/writeup-blog/writeups/pwn2-writeup/"
   },
   {
     "title": "pwn",
-    "permalink": "https://irinasusca.github.io/writeup-blog/posts/pwn/"
+    "permalink": "https://irinasusca.github.io/writeup-blog/research/pwn/"
   },
   {
     "title": "Pico Java Script Kiddie 1 \u0026 2 writeup",
-    "permalink": "https://irinasusca.github.io/writeup-blog/posts/javascriptkiddie-writeup/"
+    "permalink": "https://irinasusca.github.io/writeup-blog/writeups/javascriptkiddie-writeup/"
   },
   {
     "title": "Fix binary version",
-    "permalink": "https://irinasusca.github.io/writeup-blog/posts/fixpwnversion/"
+    "permalink": "https://irinasusca.github.io/writeup-blog/research/fixpwnversion/"
   },
   {
     "title": "gef",
-    "permalink": "https://irinasusca.github.io/writeup-blog/posts/gef/"
+    "permalink": "https://irinasusca.github.io/writeup-blog/research/gef/"
   },
   {
     "title": "Pico Binary Gauntlet 0, 1, 2, 3 writeup",
-    "permalink": "https://irinasusca.github.io/writeup-blog/posts/binarygauntlet-writeup/"
+    "permalink": "https://irinasusca.github.io/writeup-blog/writeups/binarygauntlet-writeup/"
   },
   {
     "title": "Pico Startup Company writeup",
-    "permalink": "https://irinasusca.github.io/writeup-blog/posts/startupcompany-writeup/"
+    "permalink": "https://irinasusca.github.io/writeup-blog/writeups/startupcompany-writeup/"
   },
   {
     "title": "Pico 3v@l writeup",
-    "permalink": "https://irinasusca.github.io/writeup-blog/posts/3v@l-writeup/"
+    "permalink": "https://irinasusca.github.io/writeup-blog/writeups/3v@l-writeup/"
   },
   {
     "title": "Pico byp4ss3d writeup",
-    "permalink": "https://irinasusca.github.io/writeup-blog/posts/byp4ss3d-writeup/"
+    "permalink": "https://irinasusca.github.io/writeup-blog/writeups/byp4ss3d-writeup/"
   },
   {
     "title": "Pico Credential Stuffing writeup",
-    "permalink": "https://irinasusca.github.io/writeup-blog/posts/credentialstuffing-writeup/"
+    "permalink": "https://irinasusca.github.io/writeup-blog/writeups/credentialstuffing-writeup/"
   },
   {
     "title": "Pico Fool The Lockout writeup",
-    "permalink": "https://irinasusca.github.io/writeup-blog/posts/foolthelockout-writeup/"
+    "permalink": "https://irinasusca.github.io/writeup-blog/writeups/foolthelockout-writeup/"
   },
   {
     "title": "Pico Hashgate writeup",
-    "permalink": "https://irinasusca.github.io/writeup-blog/posts/hashgate-writeup/"
+    "permalink": "https://irinasusca.github.io/writeup-blog/writeups/hashgate-writeup/"
   },
   {
     "title": "Pico Java Code Analysis writeup",
-    "permalink": "https://irinasusca.github.io/writeup-blog/posts/javacodeanalysis-writeup/"
+    "permalink": "https://irinasusca.github.io/writeup-blog/writeups/javacodeanalysis-writeup/"
   },
   {
     "title": "Pico No Sql Injection writeup",
-    "permalink": "https://irinasusca.github.io/writeup-blog/posts/nosqlinjection-writeup/"
+    "permalink": "https://irinasusca.github.io/writeup-blog/writeups/nosqlinjection-writeup/"
   },
   {
     "title": "Pico North-South writeup",
-    "permalink": "https://irinasusca.github.io/writeup-blog/posts/northsouth-writeup/"
+    "permalink": "https://irinasusca.github.io/writeup-blog/writeups/northsouth-writeup/"
   },
   {
     "title": "Pico Secret Box writeup",
-    "permalink": "https://irinasusca.github.io/writeup-blog/posts/secretbox-writeup/"
+    "permalink": "https://irinasusca.github.io/writeup-blog/writeups/secretbox-writeup/"
   },
   {
     "title": "http",
-    "permalink": "https://irinasusca.github.io/writeup-blog/posts/http/"
+    "permalink": "https://irinasusca.github.io/writeup-blog/research/http/"
   },
   {
     "title": "Pico Crack The Gate 2 writeup",
-    "permalink": "https://irinasusca.github.io/writeup-blog/posts/crackthegate-writeup/"
+    "permalink": "https://irinasusca.github.io/writeup-blog/writeups/crackthegate-writeup/"
   },
   {
     "title": "Pico Sql Map 1 writeup",
-    "permalink": "https://irinasusca.github.io/writeup-blog/posts/sqlmap-writeup/"
+    "permalink": "https://irinasusca.github.io/writeup-blog/writeups/sqlmap-writeup/"
   },
   {
     "title": "Pico findme writeup",
-    "permalink": "https://irinasusca.github.io/writeup-blog/posts/findme-writeup/"
+    "permalink": "https://irinasusca.github.io/writeup-blog/writeups/findme-writeup/"
   },
   {
     "title": "Pico Trickster writeup",
-    "permalink": "https://irinasusca.github.io/writeup-blog/posts/trickster-writeup/"
+    "permalink": "https://irinasusca.github.io/writeup-blog/writeups/trickster-writeup/"
   },
   {
     "title": "Pico JAuth writeup",
-    "permalink": "https://irinasusca.github.io/writeup-blog/posts/jauth-writeup/"
+    "permalink": "https://irinasusca.github.io/writeup-blog/writeups/jauth-writeup/"
   },
   {
     "title": "Pico Super Serial writeup",
-    "permalink": "https://irinasusca.github.io/writeup-blog/posts/superserial-writeup/"
+    "permalink": "https://irinasusca.github.io/writeup-blog/writeups/superserial-writeup/"
   },
   {
     "title": "Pico No FA writeup",
-    "permalink": "https://irinasusca.github.io/writeup-blog/posts/nofa-writeup/"
+    "permalink": "https://irinasusca.github.io/writeup-blog/writeups/nofa-writeup/"
   },
   {
     "title": "Pico Cookies \u0026 More Cookies \u0026 Most Cookies writeup",
-    "permalink": "https://irinasusca.github.io/writeup-blog/posts/picocookies-writeup/"
+    "permalink": "https://irinasusca.github.io/writeup-blog/writeups/picocookies-writeup/"
   },
   {
     "title": "Pico Some Assembly Required 1, 2, 3, 4 Writeup",
-    "permalink": "https://irinasusca.github.io/writeup-blog/posts/someassemblyrequired-writeup/"
+    "permalink": "https://irinasusca.github.io/writeup-blog/writeups/someassemblyrequired-writeup/"
   },
   {
     "title": "Pico Client-side-again Writeup",
-    "permalink": "https://irinasusca.github.io/writeup-blog/posts/clientsideagain-writeup/"
+    "permalink": "https://irinasusca.github.io/writeup-blog/writeups/clientsideagain-writeup/"
   },
   {
     "title": "Pico Forbidden Paths Writeup",
-    "permalink": "https://irinasusca.github.io/writeup-blog/posts/forbiddenpaths-writeup/"
+    "permalink": "https://irinasusca.github.io/writeup-blog/writeups/forbiddenpaths-writeup/"
   },
   {
     "title": "Pico Irish Name Repo 1, 2, 3 Writeup",
-    "permalink": "https://irinasusca.github.io/writeup-blog/posts/irishnamerepo-writeup/"
+    "permalink": "https://irinasusca.github.io/writeup-blog/writeups/irishnamerepo-writeup/"
   },
   {
     "title": "Pico Web Gauntlet 2 \u0026 3 Writeup",
-    "permalink": "https://irinasusca.github.io/writeup-blog/posts/webgauntlet2-writeup/"
+    "permalink": "https://irinasusca.github.io/writeup-blog/writeups/webgauntlet2-writeup/"
   },
   {
     "title": "nosql",
-    "permalink": "https://irinasusca.github.io/writeup-blog/posts/nosql/"
+    "permalink": "https://irinasusca.github.io/writeup-blog/research/nosql/"
   },
   {
     "title": "Pico JaWT Writeup",
-    "permalink": "https://irinasusca.github.io/writeup-blog/posts/jawt-writeup/"
+    "permalink": "https://irinasusca.github.io/writeup-blog/writeups/jawt-writeup/"
   },
   {
     "title": "Pico Web Gauntlet Writeup",
-    "permalink": "https://irinasusca.github.io/writeup-blog/posts/webgauntlet-writeup/"
+    "permalink": "https://irinasusca.github.io/writeup-blog/writeups/webgauntlet-writeup/"
   },
   {
     "title": "sql",
-    "permalink": "https://irinasusca.github.io/writeup-blog/posts/sql/"
+    "permalink": "https://irinasusca.github.io/writeup-blog/research/sql/"
   },
   {
     "title": "Pico It is my Birthday Writeup",
-    "permalink": "https://irinasusca.github.io/writeup-blog/posts/itsmybirthday-writeup/"
+    "permalink": "https://irinasusca.github.io/writeup-blog/writeups/itsmybirthday-writeup/"
   },
   {
     "title": "CyberEdu casual-defence Writeup",
-    "permalink": "https://irinasusca.github.io/writeup-blog/posts/casualdefence-writeup/"
+    "permalink": "https://irinasusca.github.io/writeup-blog/writeups/casualdefence-writeup/"
   },
   {
     "title": "ffuf",
-    "permalink": "https://irinasusca.github.io/writeup-blog/posts/ffuf/"
+    "permalink": "https://irinasusca.github.io/writeup-blog/research/ffuf/"
   },
   {
     "title": "php",
-    "permalink": "https://irinasusca.github.io/writeup-blog/posts/php/"
+    "permalink": "https://irinasusca.github.io/writeup-blog/research/php/"
   },
   {
     "title": "CyberEdu merry-cemetery Writeup",
-    "permalink": "https://irinasusca.github.io/writeup-blog/posts/merrycemetery-writeup/"
+    "permalink": "https://irinasusca.github.io/writeup-blog/writeups/merrycemetery-writeup/"
   },
   {
     "title": "Unbreakable 2026",
-    "permalink": "https://irinasusca.github.io/writeup-blog/posts/unr-2026/"
+    "permalink": "https://irinasusca.github.io/writeup-blog/writeups/unr-2026/"
   },
   {
     "title": "pyenv",
-    "permalink": "https://irinasusca.github.io/writeup-blog/posts/pyenv/"
+    "permalink": "https://irinasusca.github.io/writeup-blog/research/pyenv/"
   },
   {
     "title": "Unbreakable 2025",
-    "permalink": "https://irinasusca.github.io/writeup-blog/posts/unr-2025/"
+    "permalink": "https://irinasusca.github.io/writeup-blog/writeups/unr-2025/"
   },
   {
     "title": "UVT",
-    "permalink": "https://irinasusca.github.io/writeup-blog/posts/uvt/"
+    "permalink": "https://irinasusca.github.io/writeup-blog/writeups/uvt/"
   },
   {
     "title": "ROCSC 2026",
-    "permalink": "https://irinasusca.github.io/writeup-blog/posts/rocsc2026/"
+    "permalink": "https://irinasusca.github.io/writeup-blog/writeups/rocsc2026/"
   },
   {
     "title": "CyberEdu badimg Writeup",
-    "permalink": "https://irinasusca.github.io/writeup-blog/posts/badimg-writeup/"
+    "permalink": "https://irinasusca.github.io/writeup-blog/writeups/badimg-writeup/"
   },
   {
     "title": "CyberEdu exfill - very funny Writeup",
-    "permalink": "https://irinasusca.github.io/writeup-blog/posts/exfill-writeup/"
+    "permalink": "https://irinasusca.github.io/writeup-blog/writeups/exfill-writeup/"
   },
   {
     "title": "CyberEdu online-encryption Writeup",
-    "permalink": "https://irinasusca.github.io/writeup-blog/posts/onlineencryption-writeup/"
+    "permalink": "https://irinasusca.github.io/writeup-blog/writeups/onlineencryption-writeup/"
   },
   {
     "title": "CyberEdu injective Writeup",
-    "permalink": "https://irinasusca.github.io/writeup-blog/posts/injective-writeup/"
+    "permalink": "https://irinasusca.github.io/writeup-blog/writeups/injective-writeup/"
   },
   {
     "title": "CyberEdu universal-studio-boss-exfiltration Writeup",
-    "permalink": "https://irinasusca.github.io/writeup-blog/posts/universalstudioboss-writeup/"
+    "permalink": "https://irinasusca.github.io/writeup-blog/writeups/universalstudioboss-writeup/"
   },
   {
     "title": "CyberEdu universe Writeup",
-    "permalink": "https://irinasusca.github.io/writeup-blog/posts/universe-writeup/"
+    "permalink": "https://irinasusca.github.io/writeup-blog/writeups/universe-writeup/"
   },
   {
     "title": "CyberEdu usualtraffic Writeup",
-    "permalink": "https://irinasusca.github.io/writeup-blog/posts/usualtraffic-writeup/"
+    "permalink": "https://irinasusca.github.io/writeup-blog/writeups/usualtraffic-writeup/"
   },
   {
     "title": "CyberEdu cross-or-zero Writeup",
-    "permalink": "https://irinasusca.github.io/writeup-blog/posts/crossorzero-writeup/"
+    "permalink": "https://irinasusca.github.io/writeup-blog/writeups/crossorzero-writeup/"
   },
   {
     "title": "CyberEdu east-grandma Writeup",
-    "permalink": "https://irinasusca.github.io/writeup-blog/posts/eastgrandma-writeup/"
+    "permalink": "https://irinasusca.github.io/writeup-blog/writeups/eastgrandma-writeup/"
   },
   {
     "title": "CyberEdu packet-snatchers Writeup",
-    "permalink": "https://irinasusca.github.io/writeup-blog/posts/packetsnatchers-writeup/"
+    "permalink": "https://irinasusca.github.io/writeup-blog/writeups/packetsnatchers-writeup/"
   },
   {
     "title": "CyberEdu asmadventure Writeup",
-    "permalink": "https://irinasusca.github.io/writeup-blog/posts/asmadventure-writeup/"
+    "permalink": "https://irinasusca.github.io/writeup-blog/writeups/asmadventure-writeup/"
   },
   {
     "title": "CyberEdu montgomery Writeup",
-    "permalink": "https://irinasusca.github.io/writeup-blog/posts/montgomery-writeup/"
+    "permalink": "https://irinasusca.github.io/writeup-blog/writeups/montgomery-writeup/"
   },
   {
     "title": "CyberEdu biscuiti Writeup",
-    "permalink": "https://irinasusca.github.io/writeup-blog/posts/biscuiti-writeup/"
+    "permalink": "https://irinasusca.github.io/writeup-blog/writeups/biscuiti-writeup/"
   },
   {
     "title": "CyberEdu private-coms Writeup",
-    "permalink": "https://irinasusca.github.io/writeup-blog/posts/privatecoms-writeup/"
+    "permalink": "https://irinasusca.github.io/writeup-blog/writeups/privatecoms-writeup/"
   },
   {
     "title": "CyberEdu dumb-discord Writeup",
-    "permalink": "https://irinasusca.github.io/writeup-blog/posts/dumbdiscord-writeup/"
+    "permalink": "https://irinasusca.github.io/writeup-blog/writeups/dumbdiscord-writeup/"
   },
   {
     "title": "CyberEdu formula1 Writeup",
-    "permalink": "https://irinasusca.github.io/writeup-blog/posts/formula1-writeup/"
+    "permalink": "https://irinasusca.github.io/writeup-blog/writeups/formula1-writeup/"
   },
   {
     "title": "Wireshark, tshark \u0026 sorting",
-    "permalink": "https://irinasusca.github.io/writeup-blog/posts/wireshark/"
+    "permalink": "https://irinasusca.github.io/writeup-blog/research/wireshark/"
   },
   {
     "title": "CyberEdu imagine-that Writeup",
-    "permalink": "https://irinasusca.github.io/writeup-blog/posts/imaginethat-writeup/"
+    "permalink": "https://irinasusca.github.io/writeup-blog/writeups/imaginethat-writeup/"
   },
   {
     "title": "CyberEdu digikey Writeup",
-    "permalink": "https://irinasusca.github.io/writeup-blog/posts/digikey-writeup/"
+    "permalink": "https://irinasusca.github.io/writeup-blog/writeups/digikey-writeup/"
   },
   {
     "title": "CyberEdu mountain Writeup",
-    "permalink": "https://irinasusca.github.io/writeup-blog/posts/mountain-writeup/"
+    "permalink": "https://irinasusca.github.io/writeup-blog/writeups/mountain-writeup/"
   },
   {
     "title": "CyberEdu pawn-shop Writeup",
-    "permalink": "https://irinasusca.github.io/writeup-blog/posts/pawnshop-writeup/"
+    "permalink": "https://irinasusca.github.io/writeup-blog/writeups/pawnshop-writeup/"
   },
   {
     "title": "requests library",
-    "permalink": "https://irinasusca.github.io/writeup-blog/posts/requests/"
+    "permalink": "https://irinasusca.github.io/writeup-blog/research/requests/"
   },
   {
     "title": "CyberEdu ast-tree Writeup",
-    "permalink": "https://irinasusca.github.io/writeup-blog/posts/asttree-writeup/"
+    "permalink": "https://irinasusca.github.io/writeup-blog/writeups/asttree-writeup/"
   },
   {
     "title": "CyberEdu password Writeup",
-    "permalink": "https://irinasusca.github.io/writeup-blog/posts/password-writeup/"
+    "permalink": "https://irinasusca.github.io/writeup-blog/writeups/password-writeup/"
   },
   {
     "title": "CyberEdu ultra-crawl Writeup",
-    "permalink": "https://irinasusca.github.io/writeup-blog/posts/ultracrawl-writeup/"
+    "permalink": "https://irinasusca.github.io/writeup-blog/writeups/ultracrawl-writeup/"
   },
   {
     "title": "CyberEdu the-code Writeup",
-    "permalink": "https://irinasusca.github.io/writeup-blog/posts/thecode-writeup/"
+    "permalink": "https://irinasusca.github.io/writeup-blog/writeups/thecode-writeup/"
   },
   {
     "title": "CyberEdu puzzled Writeup",
-    "permalink": "https://irinasusca.github.io/writeup-blog/posts/puzzled-writeup/"
+    "permalink": "https://irinasusca.github.io/writeup-blog/writeups/puzzled-writeup/"
   },
   {
     "title": "CyberEdu js-magic Writeup",
-    "permalink": "https://irinasusca.github.io/writeup-blog/posts/jsmagic-writeup/"
+    "permalink": "https://irinasusca.github.io/writeup-blog/writeups/jsmagic-writeup/"
   },
   {
     "title": "CyberEdu rundown Writeup",
-    "permalink": "https://irinasusca.github.io/writeup-blog/posts/rundown-writeup/"
+    "permalink": "https://irinasusca.github.io/writeup-blog/writeups/rundown-writeup/"
   },
   {
     "title": "CyberEdu slightly-broken Writeup",
-    "permalink": "https://irinasusca.github.io/writeup-blog/posts/slightlybroken-writeup/"
+    "permalink": "https://irinasusca.github.io/writeup-blog/writeups/slightlybroken-writeup/"
   },
   {
     "title": "CyberEdu downloader-v1 Writeup",
-    "permalink": "https://irinasusca.github.io/writeup-blog/posts/downloaderv1-writeup/"
+    "permalink": "https://irinasusca.github.io/writeup-blog/writeups/downloaderv1-writeup/"
   },
   {
     "title": "CyberEdu manual-review Writeup",
-    "permalink": "https://irinasusca.github.io/writeup-blog/posts/manualreview-writeup/"
+    "permalink": "https://irinasusca.github.io/writeup-blog/writeups/manualreview-writeup/"
   },
   {
     "title": "CyberEdu broken-login Writeup",
-    "permalink": "https://irinasusca.github.io/writeup-blog/posts/brokenlogin-writeup/"
+    "permalink": "https://irinasusca.github.io/writeup-blog/writeups/brokenlogin-writeup/"
   },
   {
     "title": "CyberEdu file-crawler Writeup",
-    "permalink": "https://irinasusca.github.io/writeup-blog/posts/filecrawler-writeup/"
+    "permalink": "https://irinasusca.github.io/writeup-blog/writeups/filecrawler-writeup/"
   },
   {
     "title": "CyberEdu ping-station Writeup",
-    "permalink": "https://irinasusca.github.io/writeup-blog/posts/pingstation-writeup/"
+    "permalink": "https://irinasusca.github.io/writeup-blog/writeups/pingstation-writeup/"
   },
   {
     "title": "CyberEdu jargon Writeup",
-    "permalink": "https://irinasusca.github.io/writeup-blog/posts/jargon-writeup/"
-  },
-  {
-    "title": "Mobile rev",
-    "permalink": "https://irinasusca.github.io/writeup-blog/posts/mobile/"
+    "permalink": "https://irinasusca.github.io/writeup-blog/writeups/jargon-writeup/"
   },
   {
     "title": "Serialization and Deserialization",
-    "permalink": "https://irinasusca.github.io/writeup-blog/posts/serialization/"
+    "permalink": "https://irinasusca.github.io/writeup-blog/research/serialization/"
   },
   {
     "title": "CyberEdu reccon Writeup",
-    "permalink": "https://irinasusca.github.io/writeup-blog/posts/reccon-writeup/"
+    "permalink": "https://irinasusca.github.io/writeup-blog/writeups/reccon-writeup/"
   },
   {
     "title": "CyberEdu cookies Writeup",
-    "permalink": "https://irinasusca.github.io/writeup-blog/posts/cookies-writeup/"
+    "permalink": "https://irinasusca.github.io/writeup-blog/writeups/cookies-writeup/"
   },
   {
     "title": "CyberEdu off Writeup",
-    "permalink": "https://irinasusca.github.io/writeup-blog/posts/off-writeup/"
+    "permalink": "https://irinasusca.github.io/writeup-blog/writeups/off-writeup/"
   },
   {
     "title": "CyberEdu threadz Writeup",
-    "permalink": "https://irinasusca.github.io/writeup-blog/posts/threadz-writeup/"
+    "permalink": "https://irinasusca.github.io/writeup-blog/writeups/threadz-writeup/"
   },
   {
     "title": "VMs",
-    "permalink": "https://irinasusca.github.io/writeup-blog/posts/vm-specs/"
+    "permalink": "https://irinasusca.github.io/writeup-blog/research/vm-specs/"
   },
   {
     "title": "CyberEdu travel Writeup",
-    "permalink": "https://irinasusca.github.io/writeup-blog/posts/travel-writeup/"
+    "permalink": "https://irinasusca.github.io/writeup-blog/writeups/travel-writeup/"
   },
   {
     "title": "CyberEdu secret Writeup",
-    "permalink": "https://irinasusca.github.io/writeup-blog/posts/secret-writeup/"
+    "permalink": "https://irinasusca.github.io/writeup-blog/writeups/secret-writeup/"
   },
   {
     "title": "CyberEdu offensive-honeypot Writeup",
-    "permalink": "https://irinasusca.github.io/writeup-blog/posts/offensivehoneypot-writeup/"
+    "permalink": "https://irinasusca.github.io/writeup-blog/writeups/offensivehoneypot-writeup/"
   },
   {
     "title": "CyberEdu darkmagic Writeup",
-    "permalink": "https://irinasusca.github.io/writeup-blog/posts/darkmagic-writeup/"
+    "permalink": "https://irinasusca.github.io/writeup-blog/writeups/darkmagic-writeup/"
   },
   {
     "title": "CyberEdu get-access Writeup",
-    "permalink": "https://irinasusca.github.io/writeup-blog/posts/getaccess-writeup/"
+    "permalink": "https://irinasusca.github.io/writeup-blog/writeups/getaccess-writeup/"
   },
   {
     "title": "CyberEdu nulle Writeup",
-    "permalink": "https://irinasusca.github.io/writeup-blog/posts/nulle-writeup/"
+    "permalink": "https://irinasusca.github.io/writeup-blog/writeups/nulle-writeup/"
   },
   {
     "title": "CyberEdu baby-fmt Writeup",
-    "permalink": "https://irinasusca.github.io/writeup-blog/posts/babyfmt-writeup/"
+    "permalink": "https://irinasusca.github.io/writeup-blog/writeups/babyfmt-writeup/"
   },
   {
     "title": "CyberEdu aptssh Writeup",
-    "permalink": "https://irinasusca.github.io/writeup-blog/posts/aptssh-writeup/"
+    "permalink": "https://irinasusca.github.io/writeup-blog/writeups/aptssh-writeup/"
   },
   {
     "title": "CyberEdu Ropper Writeup",
-    "permalink": "https://irinasusca.github.io/writeup-blog/posts/ropper-writeup/"
+    "permalink": "https://irinasusca.github.io/writeup-blog/writeups/ropper-writeup/"
   },
   {
     "title": "CyberEdu function-check Writeup",
-    "permalink": "https://irinasusca.github.io/writeup-blog/posts/functioncheck-writeup/"
+    "permalink": "https://irinasusca.github.io/writeup-blog/writeups/functioncheck-writeup/"
   },
   {
     "title": "CyberEdu can-you-jump Writeup",
-    "permalink": "https://irinasusca.github.io/writeup-blog/posts/canyoujump-writeup/"
+    "permalink": "https://irinasusca.github.io/writeup-blog/writeups/canyoujump-writeup/"
   },
   {
     "title": "VianuCTF 2025",
-    "permalink": "https://irinasusca.github.io/writeup-blog/posts/vianuctf-writeup/"
+    "permalink": "https://irinasusca.github.io/writeup-blog/writeups/vianuctf-writeup/"
   },
   {
     "title": "Nullctf 2025 Sketchy Writeup",
-    "permalink": "https://irinasusca.github.io/writeup-blog/posts/sketchy-writeup/"
+    "permalink": "https://irinasusca.github.io/writeup-blog/writeups/sketchy-writeup/"
   },
   {
     "title": "CyberEdu Buy-Cooffe Writeup",
-    "permalink": "https://irinasusca.github.io/writeup-blog/posts/buycooffe-writeup/"
+    "permalink": "https://irinasusca.github.io/writeup-blog/writeups/buycooffe-writeup/"
   },
   {
     "title": "CyberEdu ftp-console Writeup",
-    "permalink": "https://irinasusca.github.io/writeup-blog/posts/ftpconsole-writeup/"
+    "permalink": "https://irinasusca.github.io/writeup-blog/writeups/ftpconsole-writeup/"
   },
   {
     "title": "CyberEdu Lost Writeup",
-    "permalink": "https://irinasusca.github.io/writeup-blog/posts/lost-writeup/"
+    "permalink": "https://irinasusca.github.io/writeup-blog/writeups/lost-writeup/"
   },
   {
     "title": "CyberEdu Stack Writeup",
-    "permalink": "https://irinasusca.github.io/writeup-blog/posts/stack-writeup/"
+    "permalink": "https://irinasusca.github.io/writeup-blog/writeups/stack-writeup/"
   },
   {
     "title": "CyberEdu Bazooka Writeup",
-    "permalink": "https://irinasusca.github.io/writeup-blog/posts/bazooka-writeup/"
+    "permalink": "https://irinasusca.github.io/writeup-blog/writeups/bazooka-writeup/"
   },
   {
     "title": "Pico Here's A LIBC Writeup",
-    "permalink": "https://irinasusca.github.io/writeup-blog/posts/heresalibc-writeup/"
+    "permalink": "https://irinasusca.github.io/writeup-blog/writeups/heresalibc-writeup/"
   },
   {
     "title": "Pico Homework Writeup",
-    "permalink": "https://irinasusca.github.io/writeup-blog/posts/homework-writeup/"
+    "permalink": "https://irinasusca.github.io/writeup-blog/writeups/homework-writeup/"
   },
   {
     "title": "Pico Buffer Overflow 3 Writeup",
-    "permalink": "https://irinasusca.github.io/writeup-blog/posts/bufferoverflow3-writeup/"
+    "permalink": "https://irinasusca.github.io/writeup-blog/writeups/bufferoverflow3-writeup/"
   },
   {
     "title": "Pico Ropfu Writeup",
-    "permalink": "https://irinasusca.github.io/writeup-blog/posts/ropfu-writeup/"
+    "permalink": "https://irinasusca.github.io/writeup-blog/writeups/ropfu-writeup/"
   },
   {
     "title": "Pico Function Overwrite Writeup",
-    "permalink": "https://irinasusca.github.io/writeup-blog/posts/functionoverwrite-writeup/"
+    "permalink": "https://irinasusca.github.io/writeup-blog/writeups/functionoverwrite-writeup/"
   },
   {
     "title": "Pico Stack Cache Writeup",
-    "permalink": "https://irinasusca.github.io/writeup-blog/posts/stackcache-writeup/"
+    "permalink": "https://irinasusca.github.io/writeup-blog/writeups/stackcache-writeup/"
   },
   {
     "title": "Pico Babygame02 Writeup",
-    "permalink": "https://irinasusca.github.io/writeup-blog/posts/babygame02-writeup/"
+    "permalink": "https://irinasusca.github.io/writeup-blog/writeups/babygame02-writeup/"
   },
   {
     "title": "Pico Babygame03 Writeup",
-    "permalink": "https://irinasusca.github.io/writeup-blog/posts/babygame03-writeup/"
+    "permalink": "https://irinasusca.github.io/writeup-blog/writeups/babygame03-writeup/"
   },
   {
     "title": "Pico Handoff Writeup",
-    "permalink": "https://irinasusca.github.io/writeup-blog/posts/handoff-writeup/"
+    "permalink": "https://irinasusca.github.io/writeup-blog/writeups/handoff-writeup/"
   }]
 

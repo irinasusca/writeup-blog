@@ -1,0 +1,65 @@
+{{- /*
+  Filter panel: category (writeups / research) + three tag columns
+  (platform · challenge type · topics of the selected type).
+  Home: partial "home_filter.html" (dict)
+  Section list: partial "home_filter.html" (dict "fixedSection" .Section)  → no category
+  Settings: params.homeFilter in hugo.yaml.
+*/ -}}
+{{- $cfg      := site.Params.homeFilter | default (dict) -}}
+{{- $sections := site.Params.mainSections | default (slice "posts") -}}
+{{- /* on /posts/ or /research/ the section is fixed: no category picker */ -}}
+{{- with index . "fixedSection" }}{{ $sections = slice . }}{{ end -}}
+
+{{- /* one small record per page; the JS filters these */ -}}
+{{- $pages := where site.RegularPages "Section" "in" $sections -}}
+{{- $items := slice -}}
+{{- range $pages.ByDate.Reverse -}}
+  {{- if ne .Params.hiddenInHomeList true -}}
+    {{- $tags := slice -}}
+    {{- range .Params.tags }}{{ $tags = $tags | append (lower .) }}{{ end -}}
+    {{- $items = $items | append (dict
+        "t" .Title
+        "u" .RelPermalink
+        "s" .Section
+        "g" $tags
+        "d" (.Date | time.Format (default ":date_long" site.Params.DateFormat))
+        "r" .ReadingTime
+        "x" (.Summary | plainify | htmlUnescape | truncate 160)
+      ) -}}
+  {{- end -}}
+{{- end -}}
+
+{{- $data := dict
+    "items"           $items
+    "sections"        $sections
+    "platforms"       ($cfg.platforms  | default (slice "picoctf" "cyberedu" "dreamhack" "ctf"))
+    "categories"      ($cfg.categories | default (slice "pwn" "web" "rev" "misc" "forensics" "network" "crypto" "ml/ai"))
+    "labels"          (merge (dict "picoctf" "pico" "ctf" "ctfs" "buffer-overflow" "bof" "format-string" "fmtstr" "deep-research" "research") ($cfg.labels | default (dict)))
+    "defaultCategory" ($cfg.defaultCategory | default "pwn")
+    "readingTime"     (site.Params.ShowReadingTime | default false)
+-}}
+
+<aside class="hf" id="home-filter" aria-label="Filter posts" hidden>
+  {{- if gt (len $sections) 1 }}
+  <details class="hf-sec" id="hf-sec-category" open>
+    <summary class="hf-title">category</summary>
+    <div class="hf-row" id="hf-sections" role="group" aria-label="Category"></div>
+  </details>
+  {{- end }}
+
+  <details class="hf-sec" id="hf-tags-block" open>
+    <summary class="hf-title">tags</summary>
+    <div class="hf-cols">
+      <div class="hf-col" id="hf-platforms"  role="group" aria-label="Platform"></div>
+      <div class="hf-col" id="hf-categories" role="group" aria-label="Challenge type"></div>
+      <div class="hf-col" id="hf-subtags"    role="group" aria-label="Topics"></div>
+    </div>
+  </details>
+
+</aside>
+
+<script type="application/json" id="hf-data">{{ $data | jsonify | safeJS }}</script>
+
+{{- $js := resources.Get "js/home-filter.js" | js.Build (dict "minify" hugo.IsProduction "target" "es2018") -}}
+{{- if hugo.IsProduction }}{{ $js = $js | fingerprint }}{{ end }}
+<script defer src="{{ $js.RelPermalink }}"></script>

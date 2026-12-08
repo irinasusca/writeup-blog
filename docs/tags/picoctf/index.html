@@ -5,12 +5,12 @@
 <meta http-equiv="X-UA-Compatible" content="IE=edge">
 <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
 <meta name="robots" content="index, follow">
-<title>PicoCTF | Irina&#39;s CTF Writeups</title>
+<title>PicoCTF | irina&#39;s cybersec blog</title>
 <meta name="keywords" content="">
 <meta name="description" content="">
 <meta name="author" content="">
 <link rel="canonical" href="https://irinasusca.github.io/writeup-blog/tags/picoctf/">
-<link crossorigin="anonymous" href="/writeup-blog/assets/css/stylesheet.0104eb9d8f72dfc23e72924f1f282ad928b9467519160af39d6ea2ca5ea692a4.css" integrity="sha256-AQTrnY9y38I&#43;cpJPHygq2Si5RnUZFgrznW6iyl6mkqQ=" rel="preload stylesheet" as="style">
+<link crossorigin="anonymous" href="/writeup-blog/assets/css/stylesheet.427b4a6be38b5b70a92e829707db877013f0f139cbf9aa539784836cf82725ef.css" integrity="sha256-QntKa&#43;OLW3CpLoKXB9uHcBPw8TnL&#43;apTl4SDbPgnJe8=" rel="preload stylesheet" as="style">
 <link rel="icon" href="https://irinasusca.github.io/writeup-blog/favicon.ico">
 <link rel="icon" type="image/png" sizes="16x16" href="https://irinasusca.github.io/writeup-blog/favicon-16x16.png">
 <link rel="icon" type="image/png" sizes="32x32" href="https://irinasusca.github.io/writeup-blog/favicon-32x32.png">
@@ -72,7 +72,7 @@
     }
 
 </script><meta property="og:url" content="https://irinasusca.github.io/writeup-blog/tags/picoctf/">
-  <meta property="og:site_name" content="Irina&#39;s CTF Writeups">
+  <meta property="og:site_name" content="irina&#39;s cybersec blog">
   <meta property="og:title" content="PicoCTF">
   <meta property="og:locale" content="en-us">
   <meta property="og:type" content="website">
@@ -85,9 +85,9 @@
     <header class="header">
     <nav class="nav">
         <div class="logo">
-            <a href="https://irinasusca.github.io/writeup-blog/" accesskey="h" title="Irina&#39;s CTF Writeups (Alt + H)">
-                <img src="/writeup-blog/images/sakura.png" alt="" aria-label="logo"
-                     style="vertical-align:middle; margin-right:8px; display:inline-block;">Irina&#39;s CTF Writeups</a>
+            <a href="https://irinasusca.github.io/writeup-blog/" accesskey="h" title="irina&#39;s cybersec blog (Alt + H)">
+                <img src="/writeup-blog/images/art.png" alt="" aria-label="logo"
+                     style="vertical-align:middle; margin-right:8px; display:inline-block;">irina&#39;s cybersec blog</a>
             <div class="logo-switches">
                 <button id="theme-toggle" accesskey="t" title="(Alt + T)" aria-label="Toggle theme">
                     <svg id="moon" xmlns="http://www.w3.org/2000/svg" width="24" height="18" viewBox="0 0 24 24"
@@ -118,8 +118,13 @@
                 </a>
             </li>
             <li>
-                <a href="https://irinasusca.github.io/writeup-blog/posts/" title="Posts">
-                    <span>Posts</span>
+                <a href="https://irinasusca.github.io/writeup-blog/writeups/" title="CTF Writeups">
+                    <span>CTF Writeups</span>
+                </a>
+            </li>
+            <li>
+                <a href="https://irinasusca.github.io/writeup-blog/research/" title="Research">
+                    <span>Research</span>
                 </a>
             </li>
             <li>
@@ -137,8 +142,6 @@
   </h1>
 </header>
 
-
-
 <article class="post-entry tag-entry"
   data-tags="picoctf web "> 
   <header class="entry-header">
@@ -148,11 +151,11 @@
   <div class="entry-content">
     <p>Java Script Kiddie 1 We can enter some text in a little box.
 We also have this javascript code, essentially:
-var bytes = [69, 36, 1, 151, 249....]; //These are actually fetched from /bytes function assemble_png(u_in){ var LEN = 16; var key = &#34;0000000000000000&#34;; var shifter; if(u_in.length == LEN){ key = u_in; //so, we can set our own key if we input a 16 len thing } var result = []; for(var i = 0; i &lt; LEN; i&#43;&#43;){ shifter = key.charCodeAt(i) - 48; //For each char in key, remove 48 from the ascii for(var j = 0; j &lt; (bytes.length / LEN); j &#43;&#43;){ ///working in chunks of 16 bytes result[(j * LEN) &#43; i] = bytes[(((j &#43; shifter) * LEN) % bytes.length) &#43; i] } } while(result[result.length-1] == 0){ result = result.slice(0,result.length-1); ///just remove the last character if it&#39;s null } document.getElementById(&#34;Area&#34;).src = &#34;data:image/png;base64,&#34; &#43; btoa(String.fromCharCode.apply(null, new Uint8Array(result))); return false; } But what are we supposed to do? We already have the bytes, the result is clearly wrong, I don’t get it.
+1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 var bytes = [69, 36, 1, 151, 249....]; //These are actually fetched from /bytes function assemble_png(u_in){ var LEN = 16; var key = &#34;0000000000000000&#34;; var shifter; if(u_in.length == LEN){ key = u_in; //so, we can set our own key if we input a 16 len thing } var result = []; for(var i = 0; i &lt; LEN; i&#43;&#43;){ shifter = key.charCodeAt(i) - 48; //For each char in key, remove 48 from the ascii for(var j = 0; j &lt; (bytes.length / LEN); j &#43;&#43;){ ///working in chunks of 16 bytes result[(j * LEN) &#43; i] = bytes[(((j &#43; shifter) * LEN) % bytes.length) &#43; i] } } while(result[result.length-1] == 0){ result = result.slice(0,result.length-1); ///just remove the last character if it&#39;s null } document.getElementById(&#34;Area&#34;).src = &#34;data:image/png;base64,&#34; &#43; btoa(String.fromCharCode.apply(null, new Uint8Array(result))); return false; } But what are we supposed to do? We already have the bytes, the result is clearly wrong, I don’t get it.
 ...</p>
   </div>
-  <footer class="entry-footer"><span title='2026-04-29 00:00:00 +0000 UTC'>April 29, 2026</span>&nbsp;·&nbsp;<span>4 min</span></footer>
-  <a class="entry-link" aria-label="post link to Pico Java Script Kiddie 1 & 2 writeup" href="https://irinasusca.github.io/writeup-blog/posts/javascriptkiddie-writeup/"></a>
+  <footer class="entry-footer"><span title='2026-04-29 00:00:00 +0000 UTC'>April 29, 2026</span>&nbsp;·&nbsp;<span>5 min</span></footer>
+  <a class="entry-link" aria-label="post link to Pico Java Script Kiddie 1 & 2 writeup" href="https://irinasusca.github.io/writeup-blog/writeups/javascriptkiddie-writeup/"></a>
 </article>
 
 <article class="post-entry tag-entry"
@@ -169,7 +172,7 @@ Binary gauntlet 1 NX and PIE are both disabled, and we get the location of dest 
 ...</p>
   </div>
   <footer class="entry-footer"><span title='2026-04-23 00:00:00 +0000 UTC'>April 23, 2026</span>&nbsp;·&nbsp;<span>4 min</span></footer>
-  <a class="entry-link" aria-label="post link to Pico Binary Gauntlet 0, 1, 2, 3 writeup" href="https://irinasusca.github.io/writeup-blog/posts/binarygauntlet-writeup/"></a>
+  <a class="entry-link" aria-label="post link to Pico Binary Gauntlet 0, 1, 2, 3 writeup" href="https://irinasusca.github.io/writeup-blog/writeups/binarygauntlet-writeup/"></a>
 </article>
 
 <article class="post-entry tag-entry"
@@ -184,8 +187,8 @@ Overview Do you want to fund my startup?
 We can register, then head over to contribute.php to contribute money. The request looks like captcha=73&amp;moneys=1. We can send negative money but it’s not that big of a deal.
 ...</p>
   </div>
-  <footer class="entry-footer"><span title='2026-04-22 00:00:00 +0000 UTC'>April 22, 2026</span>&nbsp;·&nbsp;<span>6 min</span></footer>
-  <a class="entry-link" aria-label="post link to Pico Startup Company writeup" href="https://irinasusca.github.io/writeup-blog/posts/startupcompany-writeup/"></a>
+  <footer class="entry-footer"><span title='2026-04-22 00:00:00 +0000 UTC'>April 22, 2026</span>&nbsp;·&nbsp;<span>7 min</span></footer>
+  <a class="entry-link" aria-label="post link to Pico Startup Company writeup" href="https://irinasusca.github.io/writeup-blog/writeups/startupcompany-writeup/"></a>
 </article>
 
 <article class="post-entry tag-entry"
@@ -201,7 +204,7 @@ We’re supposed to bypass this regex: r&#39;0x[0-9A-Fa-f]&#43;|\\u[0-9A-Fa-f]{4
 ...</p>
   </div>
   <footer class="entry-footer"><span title='2026-04-20 00:00:00 +0000 UTC'>April 20, 2026</span>&nbsp;·&nbsp;<span>1 min</span></footer>
-  <a class="entry-link" aria-label="post link to Pico 3v@l writeup" href="https://irinasusca.github.io/writeup-blog/posts/3v@l-writeup/"></a>
+  <a class="entry-link" aria-label="post link to Pico 3v@l writeup" href="https://irinasusca.github.io/writeup-blog/writeups/3v@l-writeup/"></a>
 </article>
 
 <article class="post-entry tag-entry"
@@ -216,7 +219,7 @@ Identifying the vulnerabilities We can upload images via /upload.php, and access
 ...</p>
   </div>
   <footer class="entry-footer"><span title='2026-04-20 00:00:00 +0000 UTC'>April 20, 2026</span>&nbsp;·&nbsp;<span>1 min</span></footer>
-  <a class="entry-link" aria-label="post link to Pico byp4ss3d writeup" href="https://irinasusca.github.io/writeup-blog/posts/byp4ss3d-writeup/"></a>
+  <a class="entry-link" aria-label="post link to Pico byp4ss3d writeup" href="https://irinasusca.github.io/writeup-blog/writeups/byp4ss3d-writeup/"></a>
 </article>
 
 <article class="post-entry tag-entry"
@@ -230,7 +233,7 @@ Identifying the vulnerabilities We can upload images via /upload.php, and access
 ...</p>
   </div>
   <footer class="entry-footer"><span title='2026-04-20 00:00:00 +0000 UTC'>April 20, 2026</span>&nbsp;·&nbsp;<span>2 min</span></footer>
-  <a class="entry-link" aria-label="post link to Pico Credential Stuffing writeup" href="https://irinasusca.github.io/writeup-blog/posts/credentialstuffing-writeup/"></a>
+  <a class="entry-link" aria-label="post link to Pico Credential Stuffing writeup" href="https://irinasusca.github.io/writeup-blog/writeups/credentialstuffing-writeup/"></a>
 </article>
 
 <article class="post-entry tag-entry"
@@ -245,7 +248,7 @@ Created a dummy account with a random username–password pair from public crede
 ...</p>
   </div>
   <footer class="entry-footer"><span title='2026-04-20 00:00:00 +0000 UTC'>April 20, 2026</span>&nbsp;·&nbsp;<span>2 min</span></footer>
-  <a class="entry-link" aria-label="post link to Pico Fool The Lockout writeup" href="https://irinasusca.github.io/writeup-blog/posts/foolthelockout-writeup/"></a>
+  <a class="entry-link" aria-label="post link to Pico Fool The Lockout writeup" href="https://irinasusca.github.io/writeup-blog/writeups/foolthelockout-writeup/"></a>
 </article>
 
 <article class="post-entry tag-entry"
@@ -260,7 +263,7 @@ In a comment, we find the guest creds, &lt;!-- Email: guest@picoctf.org Password
 ...</p>
   </div>
   <footer class="entry-footer"><span title='2026-04-20 00:00:00 +0000 UTC'>April 20, 2026</span>&nbsp;·&nbsp;<span>1 min</span></footer>
-  <a class="entry-link" aria-label="post link to Pico Hashgate writeup" href="https://irinasusca.github.io/writeup-blog/posts/hashgate-writeup/"></a>
+  <a class="entry-link" aria-label="post link to Pico Hashgate writeup" href="https://irinasusca.github.io/writeup-blog/writeups/hashgate-writeup/"></a>
 </article>
 
 <article class="post-entry tag-entry"
@@ -275,7 +278,7 @@ Username: “user” Password: “user” Identifying the vulnerabilities Initia
 ...</p>
   </div>
   <footer class="entry-footer"><span title='2026-04-20 00:00:00 +0000 UTC'>April 20, 2026</span>&nbsp;·&nbsp;<span>1 min</span></footer>
-  <a class="entry-link" aria-label="post link to Pico Java Code Analysis writeup" href="https://irinasusca.github.io/writeup-blog/posts/javacodeanalysis-writeup/"></a>
+  <a class="entry-link" aria-label="post link to Pico Java Code Analysis writeup" href="https://irinasusca.github.io/writeup-blog/writeups/javacodeanalysis-writeup/"></a>
 </article>
 
 <article class="post-entry tag-entry"
@@ -287,11 +290,11 @@ Username: “user” Password: “user” Identifying the vulnerabilities Initia
   <div class="entry-content">
     <p>Overview Can you try to get access to this website to get the flag?
 We have access to the source, the most interesting part being this:
-const initialUser = new User({ firstName: &#34;pico&#34;, lastName: &#34;player&#34;, email: &#34;picoplayer355@picoctf.org&#34;, password: crypto.randomBytes(16).toString(&#34;hex&#34;).slice(0, 16), }); await initialUser.save(); #... app.post(&#34;/login&#34;, async (req, res) =&gt; { const { email, password } = req.body; try { const user = await User.findOne({ email: email.startsWith(&#34;{&#34;) &amp;&amp; email.endsWith(&#34;}&#34;) ? JSON.parse(email) : email, password: password.startsWith(&#34;{&#34;) &amp;&amp; password.endsWith(&#34;}&#34;) ? JSON.parse(password) : password, }); if (user) { res.json({ success: true, email: user.email, token: user.token, firstName: user.firstName, lastName: user.lastName, }); } else { res.json({ success: false }); } } catch (err) { res.status(500).json({ success: false, error: err.message }); } Identifying the vulnerabilities This is a Mongo db, with nosql, as suggested by the challenge name. What’s immediately interesting is that the email and password are parsed as json. Here is a portswigger article talking about NoSQL injection. I also watched this video.
+1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30 31 32 33 34 35 36 37 38 39 const initialUser = new User({ firstName: &#34;pico&#34;, lastName: &#34;player&#34;, email: &#34;picoplayer355@picoctf.org&#34;, password: crypto.randomBytes(16).toString(&#34;hex&#34;).slice(0, 16), }); await initialUser.save(); #... app.post(&#34;/login&#34;, async (req, res) =&gt; { const { email, password } = req.body; try { const user = await User.findOne({ email: email.startsWith(&#34;{&#34;) &amp;&amp; email.endsWith(&#34;}&#34;) ? JSON.parse(email) : email, password: password.startsWith(&#34;{&#34;) &amp;&amp; password.endsWith(&#34;}&#34;) ? JSON.parse(password) : password, }); if (user) { res.json({ success: true, email: user.email, token: user.token, firstName: user.firstName, lastName: user.lastName, }); } else { res.json({ success: false }); } } catch (err) { res.status(500).json({ success: false, error: err.message }); } Identifying the vulnerabilities This is a Mongo db, with nosql, as suggested by the challenge name. What’s immediately interesting is that the email and password are parsed as json. Here is a portswigger article talking about NoSQL injection. I also watched this video.
 ...</p>
   </div>
   <footer class="entry-footer"><span title='2026-04-20 00:00:00 +0000 UTC'>April 20, 2026</span>&nbsp;·&nbsp;<span>2 min</span></footer>
-  <a class="entry-link" aria-label="post link to Pico No Sql Injection writeup" href="https://irinasusca.github.io/writeup-blog/posts/nosqlinjection-writeup/"></a>
+  <a class="entry-link" aria-label="post link to Pico No Sql Injection writeup" href="https://irinasusca.github.io/writeup-blog/writeups/nosqlinjection-writeup/"></a>
 </article>
 <footer class="page-footer">
   <nav class="pagination">
@@ -302,7 +305,7 @@ const initialUser = new User({ firstName: &#34;pico&#34;, lastName: &#34;player&
     </main>
     
 <footer class="footer">
-        <span>&copy; 2026 <a href="https://irinasusca.github.io/writeup-blog/">Irina&#39;s CTF Writeups</a></span> · 
+        <span>&copy; 2026 <a href="https://irinasusca.github.io/writeup-blog/">irina&#39;s cybersec blog</a></span> · 
 
     <span>
         Powered by
@@ -315,6 +318,7 @@ const initialUser = new User({ firstName: &#34;pico&#34;, lastName: &#34;player&
         <path d="M12 6H0l6-6z" />
     </svg>
 </a>
+  <div id="asciify-bg" aria-hidden="true" data-clear=".page-header" data-fade="false" data-preset="constellation"></div><script type="module" src="/writeup-blog/js/asciify-bg.da2ba3b75520b2cbe5d622ed247ec71e77378a4b97d736decdf8c51dc614ff22.js" integrity="sha256-2iujt1Ugssvl1iLtJH7HHnc3ikuX1zbezfjFHcYU/yI="></script>
 
 <script>
     let menu = document.getElementById('menu');

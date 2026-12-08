@@ -1,0 +1,39 @@
+{{- /*
+  Asciify background.
+  Shown on every page (home, lists, search, single pages).
+  - Single pages inside a section (writeups, research, ...): the background
+    fades + blurs away as you scroll. Folder names don't matter.
+  - Everything else (home, list pages, search): it stays while you scroll.
+  Per page front matter:
+    asciify: false        → no background on this page
+    asciifyFade: true     → force fade on this page
+    asciifyFade: false    → keep it on this page even if it's a post
+  Site-wide off: params.asciify.enabled = false
+*/ -}}
+{{- $cfg      := site.Params.asciify | default (dict) -}}
+{{- $enabled  := ne $cfg.enabled false -}}
+{{- $show     := and $enabled (ne .Params.asciify false) -}}
+
+{{- if $show -}}
+  {{- /* any single page that lives in a section folder; search.md (no section) stays */ -}}
+  {{- $fade := and .IsPage (ne .Section "") -}}
+  {{- with .Params.asciifyFade }}{{ $fade = . }}{{ end -}}
+  {{- if eq .Params.asciifyFade false }}{{ $fade = false }}{{ end -}}
+
+  {{- /* Area to keep clear of characters */ -}}
+  {{- $clear := ".page-header" -}}
+  {{- if .IsHome }}{{ $clear = ".home-info, .profile_inner" }}
+  {{- else if .IsPage }}{{ $clear = ".post-header, .page-header" }}{{ end -}}
+
+  {{- $preset := .Params.asciifyPreset | default $cfg.preset | default "swell" }}
+  <div id="asciify-bg" aria-hidden="true" data-clear="{{ $clear }}" data-fade="{{ $fade }}" data-preset="{{ $preset }}"></div>
+
+  {{- $opts := dict "minify" hugo.IsProduction "target" "es2020" "format" "esm" -}}
+  {{- $js := resources.Get "js/asciify-bg.js" | js.Build $opts -}}
+  {{- if hugo.IsProduction -}}
+    {{- $js = $js | fingerprint -}}
+    <script type="module" src="{{ $js.RelPermalink }}" integrity="{{ $js.Data.Integrity }}"></script>
+  {{- else -}}
+    <script type="module" src="{{ $js.RelPermalink }}"></script>
+  {{- end -}}
+{{- end -}}

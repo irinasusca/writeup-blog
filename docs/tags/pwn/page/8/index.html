@@ -5,12 +5,12 @@
 <meta http-equiv="X-UA-Compatible" content="IE=edge">
 <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
 <meta name="robots" content="index, follow">
-<title>Pwn | Irina&#39;s CTF Writeups</title>
+<title>Pwn | irina&#39;s cybersec blog</title>
 <meta name="keywords" content="">
 <meta name="description" content="">
 <meta name="author" content="">
 <link rel="canonical" href="https://irinasusca.github.io/writeup-blog/tags/pwn/">
-<link crossorigin="anonymous" href="/writeup-blog/assets/css/stylesheet.0104eb9d8f72dfc23e72924f1f282ad928b9467519160af39d6ea2ca5ea692a4.css" integrity="sha256-AQTrnY9y38I&#43;cpJPHygq2Si5RnUZFgrznW6iyl6mkqQ=" rel="preload stylesheet" as="style">
+<link crossorigin="anonymous" href="/writeup-blog/assets/css/stylesheet.427b4a6be38b5b70a92e829707db877013f0f139cbf9aa539784836cf82725ef.css" integrity="sha256-QntKa&#43;OLW3CpLoKXB9uHcBPw8TnL&#43;apTl4SDbPgnJe8=" rel="preload stylesheet" as="style">
 <link rel="icon" href="https://irinasusca.github.io/writeup-blog/favicon.ico">
 <link rel="icon" type="image/png" sizes="16x16" href="https://irinasusca.github.io/writeup-blog/favicon-16x16.png">
 <link rel="icon" type="image/png" sizes="32x32" href="https://irinasusca.github.io/writeup-blog/favicon-32x32.png">
@@ -72,7 +72,7 @@
     }
 
 </script><meta property="og:url" content="https://irinasusca.github.io/writeup-blog/tags/pwn/">
-  <meta property="og:site_name" content="Irina&#39;s CTF Writeups">
+  <meta property="og:site_name" content="irina&#39;s cybersec blog">
   <meta property="og:title" content="Pwn">
   <meta property="og:locale" content="en-us">
   <meta property="og:type" content="website">
@@ -85,9 +85,9 @@
     <header class="header">
     <nav class="nav">
         <div class="logo">
-            <a href="https://irinasusca.github.io/writeup-blog/" accesskey="h" title="Irina&#39;s CTF Writeups (Alt + H)">
-                <img src="/writeup-blog/images/sakura.png" alt="" aria-label="logo"
-                     style="vertical-align:middle; margin-right:8px; display:inline-block;">Irina&#39;s CTF Writeups</a>
+            <a href="https://irinasusca.github.io/writeup-blog/" accesskey="h" title="irina&#39;s cybersec blog (Alt + H)">
+                <img src="/writeup-blog/images/art.png" alt="" aria-label="logo"
+                     style="vertical-align:middle; margin-right:8px; display:inline-block;">irina&#39;s cybersec blog</a>
             <div class="logo-switches">
                 <button id="theme-toggle" accesskey="t" title="(Alt + T)" aria-label="Toggle theme">
                     <svg id="moon" xmlns="http://www.w3.org/2000/svg" width="24" height="18" viewBox="0 0 24 24"
@@ -118,8 +118,13 @@
                 </a>
             </li>
             <li>
-                <a href="https://irinasusca.github.io/writeup-blog/posts/" title="Posts">
-                    <span>Posts</span>
+                <a href="https://irinasusca.github.io/writeup-blog/writeups/" title="CTF Writeups">
+                    <span>CTF Writeups</span>
+                </a>
+            </li>
+            <li>
+                <a href="https://irinasusca.github.io/writeup-blog/research/" title="Research">
+                    <span>Research</span>
                 </a>
             </li>
             <li>
@@ -137,7 +142,55 @@
   </h1>
 </header>
 
+<article class="post-entry tag-entry"
+  data-tags="cyberedu pwn buffer-overflow ret2libc "> 
+  <header class="entry-header">
+    <h2 class="entry-hint-parent">CyberEdu can-you-jump Writeup
+    </h2>
+  </header>
+  <div class="entry-content">
+    <p>Challenge overview How far can you jump?
+Our binary, can-you-jump, is a 64-bit executable with no protections except NX. The challenge also gives us libc-2.27.so to use.
+Alright, pretty nice, we get a libc leak for printf, and immediately stumble upon a buffer overflow.
+Identifying the vulnerabilities Let’s take a look at the binary next.
+Pretty straight-forward, the address of printf is printed, using dlsym (a function that just returns the address of a symbol, this case printf). Then, the function returns a read in buf[56] of 256 bytes, so that’s a 200 byte buffer overflow. I’m guessing we can find a /bin/sh and system in our libc. Since I can’t be bothered to install the .so, we can just test remotely and find the offsets online.
+...</p>
+  </div>
+  <footer class="entry-footer"><span title='2025-12-16 00:00:00 +0000 UTC'>December 16, 2025</span>&nbsp;·&nbsp;<span>2 min</span></footer>
+  <a class="entry-link" aria-label="post link to CyberEdu can-you-jump Writeup" href="https://irinasusca.github.io/writeup-blog/writeups/canyoujump-writeup/"></a>
+</article>
 
+<article class="post-entry tag-entry"
+  data-tags="pwn buffer-overflow ret2libc "> 
+  <header class="entry-header">
+    <h2 class="entry-hint-parent">Nullctf 2025 Sketchy Writeup
+    </h2>
+  </header>
+  <div class="entry-content">
+    <p>Challenge overview This challenge was a part of the NullCTF 2025, made by tudor, with the description sketchy stuff going on here i’m scared.
+Upon checking, we’re dealing with NX, PIE and ALSR and no canary.
+Let’s take a look at the binary. We have two interesting functions, main and handler.
+Inside main, firstly, we are given the address of main (located at PIE address &#43; 0x1265), so we don’t need to bother with leaking it. Then, a pointer s gets assigned the string quite interesting stuff you’re saying.
+...</p>
+  </div>
+  <footer class="entry-footer"><span title='2025-12-11 00:00:00 +0000 UTC'>December 11, 2025</span>&nbsp;·&nbsp;<span>5 min</span></footer>
+  <a class="entry-link" aria-label="post link to Nullctf 2025 Sketchy Writeup" href="https://irinasusca.github.io/writeup-blog/writeups/sketchy-writeup/"></a>
+</article>
+
+<article class="post-entry tag-entry"
+  data-tags="cyberedu pwn buffer-overflow ret2libc canary "> 
+  <header class="entry-header">
+    <h2 class="entry-hint-parent">CyberEdu Buy-Cooffe Writeup
+    </h2>
+  </header>
+  <div class="entry-content">
+    <p>Challenge overview It’s early morning, and the caffeine hasn’t quite kicked in yet. As you sip your cup of coffee, you notice something odd – a mysterious program named cooffee is running on your system.
+At first glance, the chall looks like a 64-bit executable, and upon a buffer overflow the program immediately leaks us a libc address. We also get the libc-2.31.so to download, and that means this is the libc version our binary uses.
+...</p>
+  </div>
+  <footer class="entry-footer"><span title='2025-12-03 00:00:00 +0000 UTC'>December 3, 2025</span>&nbsp;·&nbsp;<span>6 min</span></footer>
+  <a class="entry-link" aria-label="post link to CyberEdu Buy-Cooffe Writeup" href="https://irinasusca.github.io/writeup-blog/writeups/buycooffe-writeup/"></a>
+</article>
 
 <article class="post-entry tag-entry"
   data-tags="cyberedu pwn buffer-overflow ret2libc "> 
@@ -153,7 +206,7 @@ We have a main function that calls login, and we can already see some interestin
 ...</p>
   </div>
   <footer class="entry-footer"><span title='2025-12-03 00:00:00 +0000 UTC'>December 3, 2025</span>&nbsp;·&nbsp;<span>2 min</span></footer>
-  <a class="entry-link" aria-label="post link to CyberEdu ftp-console Writeup" href="https://irinasusca.github.io/writeup-blog/posts/ftpconsole-writeup/"></a>
+  <a class="entry-link" aria-label="post link to CyberEdu ftp-console Writeup" href="https://irinasusca.github.io/writeup-blog/writeups/ftpconsole-writeup/"></a>
 </article>
 
 <article class="post-entry tag-entry"
@@ -169,7 +222,7 @@ Taking a look at main, we can see the flag getting copied into a dest buffer. Ou
 ...</p>
   </div>
   <footer class="entry-footer"><span title='2025-12-03 00:00:00 +0000 UTC'>December 3, 2025</span>&nbsp;·&nbsp;<span>2 min</span></footer>
-  <a class="entry-link" aria-label="post link to CyberEdu Lost Writeup" href="https://irinasusca.github.io/writeup-blog/posts/lost-writeup/"></a>
+  <a class="entry-link" aria-label="post link to CyberEdu Lost Writeup" href="https://irinasusca.github.io/writeup-blog/writeups/lost-writeup/"></a>
 </article>
 
 <article class="post-entry tag-entry"
@@ -185,7 +238,7 @@ We only have one function, main, which mmaps dest, copies 3 bytes of what’s in
 ...</p>
   </div>
   <footer class="entry-footer"><span title='2025-12-03 00:00:00 +0000 UTC'>December 3, 2025</span>&nbsp;·&nbsp;<span>3 min</span></footer>
-  <a class="entry-link" aria-label="post link to CyberEdu Stack Writeup" href="https://irinasusca.github.io/writeup-blog/posts/stack-writeup/"></a>
+  <a class="entry-link" aria-label="post link to CyberEdu Stack Writeup" href="https://irinasusca.github.io/writeup-blog/writeups/stack-writeup/"></a>
 </article>
 
 <article class="post-entry tag-entry"
@@ -201,7 +254,7 @@ At first glance, the pwn_bazooka_bazooka looks like a 64-bit executable, and I d
 ...</p>
   </div>
   <footer class="entry-footer"><span title='2025-12-02 00:00:00 +0000 UTC'>December 2, 2025</span>&nbsp;·&nbsp;<span>3 min</span></footer>
-  <a class="entry-link" aria-label="post link to CyberEdu Bazooka Writeup" href="https://irinasusca.github.io/writeup-blog/posts/bazooka-writeup/"></a>
+  <a class="entry-link" aria-label="post link to CyberEdu Bazooka Writeup" href="https://irinasusca.github.io/writeup-blog/writeups/bazooka-writeup/"></a>
 </article>
 
 <article class="post-entry tag-entry"
@@ -218,7 +271,7 @@ Identifying the vulnerabilities We can quickly check if there’s a /bin/sh in m
 ...</p>
   </div>
   <footer class="entry-footer"><span title='2025-11-30 00:00:00 +0000 UTC'>November 30, 2025</span>&nbsp;·&nbsp;<span>6 min</span></footer>
-  <a class="entry-link" aria-label="post link to Pico Here&#39;s A LIBC Writeup" href="https://irinasusca.github.io/writeup-blog/posts/heresalibc-writeup/"></a>
+  <a class="entry-link" aria-label="post link to Pico Here&#39;s A LIBC Writeup" href="https://irinasusca.github.io/writeup-blog/writeups/heresalibc-writeup/"></a>
 </article>
 
 <article class="post-entry tag-entry"
@@ -235,7 +288,7 @@ We have a main function (picture above) and a step function. The step function u
 ...</p>
   </div>
   <footer class="entry-footer"><span title='2025-11-27 21:09:36 +0200 EET'>November 27, 2025</span>&nbsp;·&nbsp;<span>13 min</span></footer>
-  <a class="entry-link" aria-label="post link to Pico Homework Writeup" href="https://irinasusca.github.io/writeup-blog/posts/homework-writeup/"></a>
+  <a class="entry-link" aria-label="post link to Pico Homework Writeup" href="https://irinasusca.github.io/writeup-blog/writeups/homework-writeup/"></a>
 </article>
 
 <article class="post-entry tag-entry"
@@ -251,60 +304,8 @@ We are first prompted to create a canary.txt file, and the binary runs after tha
 Analyzing the binary, first, the read_canary() function is called, and then we go into vuln.
 ...</p>
   </div>
-  <footer class="entry-footer"><span title='2025-11-25 21:09:36 +0200 EET'>November 25, 2025</span>&nbsp;·&nbsp;<span>3 min</span></footer>
-  <a class="entry-link" aria-label="post link to Pico Buffer Overflow 3 Writeup" href="https://irinasusca.github.io/writeup-blog/posts/bufferoverflow3-writeup/"></a>
-</article>
-
-<article class="post-entry tag-entry"
-  data-tags="picoctf pwn buffer-overflow "> 
-  <header class="entry-header">
-    <h2 class="entry-hint-parent">Pico Ropfu Writeup
-    </h2>
-  </header>
-  <div class="entry-content">
-    <p>Challenge overview What’s ROP? Can you exploit the following program to get the flag?
-At first glance, the vuln looks like a 32-bit executable with a buffer overflow vulnerability.
-Identifying the vulnerabilities Analyzing the binary, it doesn’t look like anything special, just an ordinary buffer overflow.
-We don’t seem to have a /bin/sh in memory so this probably means we have to execute a ret2reg.
-That means we need to make our own bin/sh and point to it, and since the vuln returns the gets, that means eax will hold the gets return value. And the return value of gets is a pointer to the input value!
-...</p>
-  </div>
-  <footer class="entry-footer"><span title='2025-11-24 21:09:36 +0200 EET'>November 24, 2025</span>&nbsp;·&nbsp;<span>2 min</span></footer>
-  <a class="entry-link" aria-label="post link to Pico Ropfu Writeup" href="https://irinasusca.github.io/writeup-blog/posts/ropfu-writeup/"></a>
-</article>
-
-<article class="post-entry tag-entry"
-  data-tags="picoctf pwn buffer-overflow "> 
-  <header class="entry-header">
-    <h2 class="entry-hint-parent">Pico Function Overwrite Writeup
-    </h2>
-  </header>
-  <div class="entry-content">
-    <p>Challenge overview Story telling class 2/2 Additional details will be available after launching your challenge instance.
-Upon a quick check, we see that the challenge is a 32-bit binary, and that we can trigger a SEGFAULT. It might be a buffer overflow, but the challenge doesn’t necessarily hint that, so let’s inspect it further.
-Also NX is enabled, so let’s keep that in mind.
-The first input string is not susceptible to a buffer overflow, but something interesting happens on the second scanf. We read two %d (ints), but only one destination for them (&amp;number1).
-...</p>
-  </div>
-  <footer class="entry-footer"><span title='2025-11-23 21:08:35 +0200 EET'>November 23, 2025</span>&nbsp;·&nbsp;<span>5 min</span></footer>
-  <a class="entry-link" aria-label="post link to Pico Function Overwrite Writeup" href="https://irinasusca.github.io/writeup-blog/posts/functionoverwrite-writeup/"></a>
-</article>
-
-<article class="post-entry tag-entry"
-  data-tags="picoctf pwn buffer-overflow "> 
-  <header class="entry-header">
-    <h2 class="entry-hint-parent">Pico Stack Cache Writeup
-    </h2>
-  </header>
-  <div class="entry-content">
-    <p>Challenge overview Undefined behaviours are fun. It looks like Dr. Oswal allowed buffer overflows again. Analyse this program to identify how you can get to the flag.
-At first glance, the vuln looks like a 32-bit executable with a buffer overflow vulnerability.
-Analyzing the binary, we come across some interesting funtions, UnderConstruction and win.
-After a quick checksec, we find vuln has both NX and a stack canary enabled. So we can probably find a way to leak the stack canary using the UnderConstruction function.
-...</p>
-  </div>
-  <footer class="entry-footer"><span title='2025-11-19 21:09:36 +0200 EET'>November 19, 2025</span>&nbsp;·&nbsp;<span>3 min</span></footer>
-  <a class="entry-link" aria-label="post link to Pico Stack Cache Writeup" href="https://irinasusca.github.io/writeup-blog/posts/stackcache-writeup/"></a>
+  <footer class="entry-footer"><span title='2025-11-25 21:09:36 +0200 EET'>November 25, 2025</span>&nbsp;·&nbsp;<span>4 min</span></footer>
+  <a class="entry-link" aria-label="post link to Pico Buffer Overflow 3 Writeup" href="https://irinasusca.github.io/writeup-blog/writeups/bufferoverflow3-writeup/"></a>
 </article>
 <footer class="page-footer">
   <nav class="pagination">
@@ -318,7 +319,7 @@ After a quick checksec, we find vuln has both NX and a stack canary enabled. So 
     </main>
     
 <footer class="footer">
-        <span>&copy; 2026 <a href="https://irinasusca.github.io/writeup-blog/">Irina&#39;s CTF Writeups</a></span> · 
+        <span>&copy; 2026 <a href="https://irinasusca.github.io/writeup-blog/">irina&#39;s cybersec blog</a></span> · 
 
     <span>
         Powered by
@@ -331,6 +332,7 @@ After a quick checksec, we find vuln has both NX and a stack canary enabled. So 
         <path d="M12 6H0l6-6z" />
     </svg>
 </a>
+  <div id="asciify-bg" aria-hidden="true" data-clear=".page-header" data-fade="false" data-preset="constellation"></div><script type="module" src="/writeup-blog/js/asciify-bg.da2ba3b75520b2cbe5d622ed247ec71e77378a4b97d736decdf8c51dc614ff22.js" integrity="sha256-2iujt1Ugssvl1iLtJH7HHnc3ikuX1zbezfjFHcYU/yI="></script>
 
 <script>
     let menu = document.getElementById('menu');

@@ -1,0 +1,6 @@
+{
+  "private": true,
+  "dependencies": {
+    "asciify-engine": "latest"
+  }
+}

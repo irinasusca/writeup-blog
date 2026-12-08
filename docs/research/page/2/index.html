@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="en" dir="auto" data-theme="auto">
+
+<head><meta charset="utf-8">
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+<meta name="robots" content="index, follow">
+<title>Research &amp; Materials | irina&#39;s cybersec blog</title>
+<meta name="keywords" content="">
+<meta name="description" content="Here are my blog posts, personal notes and cheatsheets.">
+<meta name="author" content="">
+<link rel="canonical" href="https://irinasusca.github.io/writeup-blog/research/">
+<link crossorigin="anonymous" href="/writeup-blog/assets/css/stylesheet.427b4a6be38b5b70a92e829707db877013f0f139cbf9aa539784836cf82725ef.css" integrity="sha256-QntKa&#43;OLW3CpLoKXB9uHcBPw8TnL&#43;apTl4SDbPgnJe8=" rel="preload stylesheet" as="style">
+<link rel="icon" href="https://irinasusca.github.io/writeup-blog/favicon.ico">
+<link rel="icon" type="image/png" sizes="16x16" href="https://irinasusca.github.io/writeup-blog/favicon-16x16.png">
+<link rel="icon" type="image/png" sizes="32x32" href="https://irinasusca.github.io/writeup-blog/favicon-32x32.png">
+<link rel="apple-touch-icon" href="https://irinasusca.github.io/writeup-blog/apple-touch-icon.png">
+<link rel="mask-icon" href="https://irinasusca.github.io/writeup-blog/safari-pinned-tab.svg">
+<meta name="theme-color" content="#2e2e33">
+<meta name="msapplication-TileColor" content="#2e2e33">
+<link rel="alternate" type="application/rss+xml" href="https://irinasusca.github.io/writeup-blog/research/index.xml" title="rss">
+<link rel="alternate" hreflang="en" href="https://irinasusca.github.io/writeup-blog/research/">
+<noscript>
+    <style>
+        #theme-toggle,
+        .top-link {
+            display: none;
+        }
+
+    </style>
+    <style>
+        @media (prefers-color-scheme: dark) {
+            :root {
+                --theme: rgb(29, 30, 32);
+                --entry: rgb(46, 46, 51);
+                --primary: rgb(218, 218, 219);
+                --secondary: rgb(155, 156, 157);
+                --tertiary: rgb(65, 66, 68);
+                --content: rgb(196, 196, 197);
+                --code-block-bg: rgb(46, 46, 51);
+                --code-bg: rgb(55, 56, 62);
+                --border: rgb(51, 51, 51);
+                color-scheme: dark;
+            }
+
+            .list {
+                background: var(--theme);
+            }
+
+            .toc {
+                background: var(--entry);
+            }
+        }
+
+        @media (prefers-color-scheme: light) {
+            .list::-webkit-scrollbar-thumb {
+                border-color: var(--code-bg);
+            }
+        }
+
+    </style>
+</noscript>
+<script>
+    if (localStorage.getItem("pref-theme") === "dark") {
+        document.querySelector("html").dataset.theme = 'dark';
+    } else if (localStorage.getItem("pref-theme") === "light") {
+       document.querySelector("html").dataset.theme = 'light';
+    } else if (window.matchMedia('(prefers-color-scheme: dark)').matches) {
+        document.querySelector("html").dataset.theme = 'dark';
+    } else {
+        document.querySelector("html").dataset.theme = 'light';
+    }
+
+</script><meta property="og:url" content="https://irinasusca.github.io/writeup-blog/research/">
+  <meta property="og:site_name" content="irina&#39;s cybersec blog">
+  <meta property="og:title" content="Research & Materials">
+  <meta property="og:description" content="Here are my blog posts, personal notes and cheatsheets.">
+  <meta property="og:locale" content="en-us">
+  <meta property="og:type" content="website">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Research &amp; Materials">
+<meta name="twitter:description" content="Here are my blog posts, personal notes and cheatsheets.">
+
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position":  1 ,
+      "name": "Research \u0026 Materials",
+      "item": "https://irinasusca.github.io/writeup-blog/research/"
+    }
+  ]
+}
+</script>
+</head>
+<body class="list" id="top">
+    <header class="header">
+    <nav class="nav">
+        <div class="logo">
+            <a href="https://irinasusca.github.io/writeup-blog/" accesskey="h" title="irina&#39;s cybersec blog (Alt + H)">
+                <img src="/writeup-blog/images/art.png" alt="" aria-label="logo"
+                     style="vertical-align:middle; margin-right:8px; display:inline-block;">irina&#39;s cybersec blog</a>
+            <div class="logo-switches">
+                <button id="theme-toggle" accesskey="t" title="(Alt + T)" aria-label="Toggle theme">
+                    <svg id="moon" xmlns="http://www.w3.org/2000/svg" width="24" height="18" viewBox="0 0 24 24"
+                        fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                        stroke-linejoin="round">
+                        <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+                    </svg>
+                    <svg id="sun" xmlns="http://www.w3.org/2000/svg" width="24" height="18" viewBox="0 0 24 24"
+                        fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                        stroke-linejoin="round">
+                        <circle cx="12" cy="12" r="5"></circle>
+                        <line x1="12" y1="1" x2="12" y2="3"></line>
+                        <line x1="12" y1="21" x2="12" y2="23"></line>
+                        <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+                        <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+                        <line x1="1" y1="12" x2="3" y2="12"></line>
+                        <line x1="21" y1="12" x2="23" y2="12"></line>
+                        <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+                        <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+                    </svg>
+                </button>
+            </div>
+        </div>
+        <ul id="menu">
+            <li>
+                <a href="https://irinasusca.github.io/writeup-blog/" title="Home">
+                    <span>Home</span>
+                </a>
+            </li>
+            <li>
+                <a href="https://irinasusca.github.io/writeup-blog/writeups/" title="CTF Writeups">
+                    <span>CTF Writeups</span>
+                </a>
+            </li>
+            <li>
+                <a href="https://irinasusca.github.io/writeup-blog/research/" title="Research">
+                    <span class="active">Research</span>
+                </a>
+            </li>
+            <li>
+                <a href="https://irinasusca.github.io/writeup-blog/search/" title="Search (Alt &#43; /)" accesskey=/>
+                    <span>Search</span>
+                </a>
+            </li>
+        </ul>
+    </nav>
+</header>
+<main class="main"> 
+<header class="page-header">
+  <h1>
+    Research &amp; Materials
+  </h1>
+  <div class="post-description">
+    Here are my blog posts, personal notes and cheatsheets.
+  </div>
+</header>
+<h2 class="hf-heading" id="hf-heading" data-default=""></h2><aside class="hf" id="home-filter" aria-label="Filter posts" hidden>
+
+  <details class="hf-sec" id="hf-tags-block" open>
+    <summary class="hf-title">tags</summary>
+    <div class="hf-cols">
+      <div class="hf-col" id="hf-platforms"  role="group" aria-label="Platform"></div>
+      <div class="hf-col" id="hf-categories" role="group" aria-label="Challenge type"></div>
+      <div class="hf-col" id="hf-subtags"    role="group" aria-label="Topics"></div>
+    </div>
+  </details>
+
+</aside>
+
+<script type="application/json" id="hf-data">{"categories":["pwn","web","rev","misc","forensics","network","crypto","ml/ai"],"defaultCategory":"pwn","items":[{"d":"December 8, 2026","g":["materials"],"r":121,"s":"research","t":"A deep dive into FSOP","u":"/writeup-blog/research/fsop/","x":"Overview I’ve noticed that most of resources on FSOP are scattered across Chinese forums. Not only that, they’re all over the place, and many explanations seem …"},{"d":"July 31, 2026","g":["materials"],"r":4,"s":"research","t":"ThreadPoolExecutor","u":"/writeup-blog/research/threadpoolexecutor/","x":"Why I haven’t seen many people talk about this somehow.\nPreface GIL Python’s Global Interpretor Lock (GIL, it is like a mutex that only allows one thread to …"},{"d":"July 8, 2026","g":["materials"],"r":3,"s":"research","t":"ssh","u":"/writeup-blog/research/ssh/","x":"Why transfering files through ssh, vms.\nset up to start ssh service on linux:\nsudo systemctl start ssh\nto have it enable automatically at boot:\nsudo systemctl …"},{"d":"May 10, 2026","g":["materials"],"r":2,"s":"research","t":"arm","u":"/writeup-blog/research/arm/","x":"Why Why not!\nReferences Read this in-depth tutorial\nThis explains it pretty quickly as well\nAnd here\nAnd this book\nInstallation aarch64 On my kali, all I …"},{"d":"May 9, 2026","g":["materials"],"r":1,"s":"research","t":"tunneling","u":"/writeup-blog/research/tunneling/","x":"Why Sometimes you might find yourself needing a tunnel…\nThese are ALL FREE options, because I refuse to pay actual money for this crap.\nhttp If you need a HTTP …"},{"d":"May 9, 2026","g":["materials"],"r":1,"s":"research","t":"reverse shells","u":"/writeup-blog/research/revshell/","x":"Why I finally ought to learn about these I think\nFor hosting stuff, check out this post.\nFor a bunch of different shells, this website.\nThere are a couple …"},{"d":"May 1, 2026","g":["materials"],"r":14,"s":"research","t":"pwn","u":"/writeup-blog/research/pwn/","x":"Why Finally I’m making a little post about this, because my notes are all over the place.\nIf you’re just starting to learn about this stuff, this guy is a …"},{"d":"April 23, 2026","g":["materials"],"r":2,"s":"research","t":"gef","u":"/writeup-blog/research/gef/","x":"Why I’ve had this on my iPad for months but I think it’s time I write some of this down on this blog as well.\ngef gef (GDB enhanced features) is a set of …"},{"d":"April 23, 2026","g":["materials"],"r":2,"s":"research","t":"Fix binary version","u":"/writeup-blog/research/fixpwnversion/","x":"Why I keep bumping into this stupid problem with binaries, where they provide the libc, but not the ldd. That means you can’t run it locally using it. So you …"},{"d":"April 16, 2026","g":["materials"],"r":1,"s":"research","t":"http","u":"/writeup-blog/research/http/","x":"Why idfk\nheaders Here are some of the headers that I didn’t really have much of a clue about what they actually meant.\nX-Forwarded-For: the originating IP …"},{"d":"March 31, 2026","g":["materials"],"r":5,"s":"research","t":"sql","u":"/writeup-blog/research/sql/","x":"Why SQL injection is a pretty boring subject to me but I ran into it through some pico challenges so I thought I’d make some notes anyways. sqlmap usage is …"},{"d":"March 31, 2026","g":["materials"],"r":1,"s":"research","t":"nosql","u":"/writeup-blog/research/nosql/","x":"Why Why not\nnosql Video.\nUnlike SQL, NoSQL (not only SQL) works without relational tables; It’s often used when you can’t be sure enough about the definite …"},{"d":"March 12, 2026","g":["materials"],"r":2,"s":"research","t":"php","u":"/writeup-blog/research/php/","x":"Why I am so sick and tired of all these php challenges, and I’m just always aimlessly trying crap from the internet without understanding half of it. This ends …"},{"d":"March 12, 2026","g":["materials"],"r":1,"s":"research","t":"ffuf","u":"/writeup-blog/research/ffuf/","x":"Why I realized I don’t know how to use this outside of just specifying a website and a wordlist. Well, here is everything (relevant) it can do.\nffuf Source. …"},{"d":"March 5, 2026","g":["materials"],"r":1,"s":"research","t":"pyenv","u":"/writeup-blog/research/pyenv/","x":"Why I decided to write this after forgetting how to activate my pyenv venv for the third time.\npyenv Source.\nTo view venvs: pyenv virtualenvs\nTo activate venv: …"},{"d":"February 1, 2026","g":["materials"],"r":7,"s":"research","t":"Wireshark, tshark \u0026 sorting","u":"/writeup-blog/research/wireshark/","x":"Why Since this is, sadly, something that needs to be done in order to score points in ctfs, I’m going to cover some things that I feel are important in this …"},{"d":"January 30, 2026","g":["materials"],"r":5,"s":"research","t":"requests library","u":"/writeup-blog/research/requests/","x":"Why Since I actually (sadly) have to learn python myself for the OSC since AIs got banned, I decided it’s time to lay down the foundation of the requests …"},{"d":"January 8, 2026","g":["materials"],"r":6,"s":"research","t":"Serialization and Deserialization","u":"/writeup-blog/research/serialization/","x":"Why I decided to get more into this subject because of the challenge jargon. I was struggling with AIs and it was really getting on my nerves, because I felt I …"},{"d":"January 4, 2026","g":["materials"],"r":3,"s":"research","t":"VMs","u":"/writeup-blog/research/vm-specs/","x":"Why I decided to make a post about VMs and things that I didn’t see people talk much about, especially because of my past experiences with them. I will be …"}],"labels":{"buffer-overflow":"bof","ctf":"ctfs","deep-research":"research","format-string":"fmtstr","picoctf":"pico"},"platforms":["picoctf","cyberedu","dreamhack","ctf"],"readingTime":true,"sections":["research"]}</script>
+<script defer src="/writeup-blog/js/home-filter.c7edfd6285646dbcf0e831205cc4c9ae3852b2d930519d40d78cb587ec71c0de.js"></script>
+<div id="hf-results" hidden></div>
+<div id="hf-default">
+
+<article class="post-entry"
+  data-tags="materials "> 
+  <header class="entry-header">
+    <h2 class="entry-hint-parent">nosql
+    </h2>
+  </header>
+  <div class="entry-content">
+    <p>Why Why not
+nosql Video.
+Unlike SQL, NoSQL (not only SQL) works without relational tables; It’s often used when you can’t be sure enough about the definite structure of an object to make it into a table.
+So, think of JSON, with some columns being optional; This is often used with documents for blog apps. Or, maybe a graph structure, with nodes being users and arcs being relationships between them. There’s a bunch of different stuff you can do, and its usage is pretty different to SQL. We’re using collections instead of tables.
+...</p>
+  </div>
+  <footer class="entry-footer"><span title='2026-03-31 00:00:00 +0000 UTC'>March 31, 2026</span>&nbsp;·&nbsp;<span>1 min</span></footer>
+  <a class="entry-link" aria-label="post link to nosql" href="https://irinasusca.github.io/writeup-blog/research/nosql/"></a>
+</article>
+
+<article class="post-entry"
+  data-tags="materials "> 
+  <header class="entry-header">
+    <h2 class="entry-hint-parent">sql
+    </h2>
+  </header>
+  <div class="entry-content">
+    <p>Why SQL injection is a pretty boring subject to me but I ran into it through some pico challenges so I thought I’d make some notes anyways. sqlmap usage is probably necessary just for really beginner ctf challs, but I’ll include it anyways.
+Obviously this stuff is not that hard to google yourself, so don’t think of this as a complete guide, just as my own personal notes because I will most likely forget about this in a week.
+...</p>
+  </div>
+  <footer class="entry-footer"><span title='2026-03-31 00:00:00 +0000 UTC'>March 31, 2026</span>&nbsp;·&nbsp;<span>5 min</span></footer>
+  <a class="entry-link" aria-label="post link to sql" href="https://irinasusca.github.io/writeup-blog/research/sql/"></a>
+</article>
+
+<article class="post-entry"
+  data-tags="materials "> 
+  <header class="entry-header">
+    <h2 class="entry-hint-parent">ffuf
+    </h2>
+  </header>
+  <div class="entry-content">
+    <p>Why I realized I don’t know how to use this outside of just specifying a website and a wordlist. Well, here is everything (relevant) it can do.
+ffuf Source.
+Here’s what to keep in mind:
+-X POST - if you want to try different HTTP methods.
+-H &#34;Authorization: Bearer token&#34; - add your own headers.
+-w /path/wordlist1.txt:/path/wordlist2.txt - multiple wordlists at the same time.
+-p 10 - limit the amount of concurrent requests; if you don’t want to dos by mistake.
+...</p>
+  </div>
+  <footer class="entry-footer"><span title='2026-03-12 00:00:00 +0000 UTC'>March 12, 2026</span>&nbsp;·&nbsp;<span>1 min</span></footer>
+  <a class="entry-link" aria-label="post link to ffuf" href="https://irinasusca.github.io/writeup-blog/research/ffuf/"></a>
+</article>
+
+<article class="post-entry"
+  data-tags="materials "> 
+  <header class="entry-header">
+    <h2 class="entry-hint-parent">php
+    </h2>
+  </header>
+  <div class="entry-content">
+    <p>Why I am so sick and tired of all these php challenges, and I’m just always aimlessly trying crap from the internet without understanding half of it. This ends NOW!!
+And keep in mind this is a work in progress file that I will add to when I feel the need to.
+trivia .php are normal php, but .phps is often used to display the source code of a script with syntax highlighting.
+...</p>
+  </div>
+  <footer class="entry-footer"><span title='2026-03-12 00:00:00 +0000 UTC'>March 12, 2026</span>&nbsp;·&nbsp;<span>2 min</span></footer>
+  <a class="entry-link" aria-label="post link to php" href="https://irinasusca.github.io/writeup-blog/research/php/"></a>
+</article>
+
+<article class="post-entry"
+  data-tags="materials "> 
+  <header class="entry-header">
+    <h2 class="entry-hint-parent">pyenv
+    </h2>
+  </header>
+  <div class="entry-content">
+    <p>Why I decided to write this after forgetting how to activate my pyenv venv for the third time.
+pyenv Source.
+To view venvs: pyenv virtualenvs
+To activate venv: pyenv activate venv-name
+To create venv with a certain downloaded version: pyenv virtualenv v.x venv-name
+To install a py version: pyenv install v.x.
+</p>
+  </div>
+  <footer class="entry-footer"><span title='2026-03-05 00:00:00 +0000 UTC'>March 5, 2026</span>&nbsp;·&nbsp;<span>1 min</span></footer>
+  <a class="entry-link" aria-label="post link to pyenv" href="https://irinasusca.github.io/writeup-blog/research/pyenv/"></a>
+</article>
+
+<article class="post-entry"
+  data-tags="materials "> 
+  <header class="entry-header">
+    <h2 class="entry-hint-parent">Wireshark, tshark &amp; sorting
+    </h2>
+  </header>
+  <div class="entry-content">
+    <p>Why Since this is, sadly, something that needs to be done in order to score points in ctfs, I’m going to cover some things that I feel are important in this category.
+I have done quite a few forensics challenges, but I never really mastered grep and tshark to their full potential. And I forgot most of my Wireshark expertise from last year, so I’ll include what I feel is important or non-intuitive about that as well.
+...</p>
+  </div>
+  <footer class="entry-footer"><span title='2026-02-01 00:00:00 +0000 UTC'>February 1, 2026</span>&nbsp;·&nbsp;<span>7 min</span></footer>
+  <a class="entry-link" aria-label="post link to Wireshark, tshark & sorting" href="https://irinasusca.github.io/writeup-blog/research/wireshark/"></a>
+</article>
+
+<article class="post-entry"
+  data-tags="materials "> 
+  <header class="entry-header">
+    <h2 class="entry-hint-parent">requests library
+    </h2>
+  </header>
+  <div class="entry-content">
+    <p>Why Since I actually (sadly) have to learn python myself for the OSC since AIs got banned, I decided it’s time to lay down the foundation of the requests library instead of letting an AI slave do the dirty python work for me. That means it’s time to learn the requests library.
+It really wasn’t as difficult as I thought, and I really wish I’d done this sooner. Who would’ve ever guessed learning is really useful?
+...</p>
+  </div>
+  <footer class="entry-footer"><span title='2026-01-30 00:00:00 +0000 UTC'>January 30, 2026</span>&nbsp;·&nbsp;<span>5 min</span></footer>
+  <a class="entry-link" aria-label="post link to requests library" href="https://irinasusca.github.io/writeup-blog/research/requests/"></a>
+</article>
+
+<article class="post-entry"
+  data-tags="materials "> 
+  <header class="entry-header">
+    <h2 class="entry-hint-parent">Serialization and Deserialization
+    </h2>
+  </header>
+  <div class="entry-content">
+    <p>Why I decided to get more into this subject because of the challenge jargon. I was struggling with AIs and it was really getting on my nerves, because I felt I didn’t really understand what was going on. So I decided to write a little article about this, to make myself fully grasp serialization, deserialization and the subset of vulnerabilities that may come with them. So, let’s get into it.
+...</p>
+  </div>
+  <footer class="entry-footer"><span title='2026-01-08 00:00:00 +0000 UTC'>January 8, 2026</span>&nbsp;·&nbsp;<span>6 min</span></footer>
+  <a class="entry-link" aria-label="post link to Serialization and Deserialization" href="https://irinasusca.github.io/writeup-blog/research/serialization/"></a>
+</article>
+
+<article class="post-entry"
+  data-tags="materials "> 
+  <header class="entry-header">
+    <h2 class="entry-hint-parent">VMs
+    </h2>
+  </header>
+  <div class="entry-content">
+    <p>Why I decided to make a post about VMs and things that I didn’t see people talk much about, especially because of my past experiences with them. I will be talking about Windows and Linux machines, what worked for me and what didn’t, how to set up and all that crap.
+Windows My first attempt at a “cybersecurity” Kali VM was on Oracle VirtualBox, on my old Windows Laptop (with 16GB of ram and 400GB of space), which didn’t leave much for the VM, maybe four cores and 8GB RAM at best.
+...</p>
+  </div>
+  <footer class="entry-footer"><span title='2026-01-04 00:00:00 +0000 UTC'>January 4, 2026</span>&nbsp;·&nbsp;<span>3 min</span></footer>
+  <a class="entry-link" aria-label="post link to VMs" href="https://irinasusca.github.io/writeup-blog/research/vm-specs/"></a>
+</article>
+<footer class="page-footer">
+  <nav class="pagination">
+    <a class="prev" href="https://irinasusca.github.io/writeup-blog/research/">
+      «&nbsp;Prev&nbsp;
+    </a>
+  </nav>
+</footer>
+</div>
+    </main>
+    
+<footer class="footer">
+        <span>&copy; 2026 <a href="https://irinasusca.github.io/writeup-blog/">irina&#39;s cybersec blog</a></span> · 
+
+    <span>
+        Powered by
+        <a href="https://gohugo.io/" rel="noopener noreferrer" target="_blank">Hugo</a> &
+        <a href="https://github.com/adityatelange/hugo-PaperMod/" rel="noopener" target="_blank">PaperMod</a>
+    </span>
+</footer>
+<a href="#top" aria-label="go to top" title="Go to Top (Alt + G)" class="top-link" id="top-link" accesskey="g">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 12 6" fill="currentColor">
+        <path d="M12 6H0l6-6z" />
+    </svg>
+</a>
+  <div id="asciify-bg" aria-hidden="true" data-clear=".page-header" data-fade="false" data-preset="constellation"></div><script type="module" src="/writeup-blog/js/asciify-bg.da2ba3b75520b2cbe5d622ed247ec71e77378a4b97d736decdf8c51dc614ff22.js" integrity="sha256-2iujt1Ugssvl1iLtJH7HHnc3ikuX1zbezfjFHcYU/yI="></script>
+
+<script>
+    let menu = document.getElementById('menu');
+    if (menu) {
+        
+        const scrollPosition = localStorage.getItem("menu-scroll-position");
+        if (scrollPosition) {
+            menu.scrollLeft = parseInt(scrollPosition, 10);
+        }
+        
+        menu.onscroll = function () {
+            localStorage.setItem("menu-scroll-position", menu.scrollLeft);
+        }
+    }
+
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+        anchor.addEventListener("click", function (e) {
+            e.preventDefault();
+            var id = this.getAttribute("href").substr(1);
+            if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+                document.querySelector(`[id='${decodeURIComponent(id)}']`).scrollIntoView({
+                    behavior: "smooth"
+                });
+            } else {
+                document.querySelector(`[id='${decodeURIComponent(id)}']`).scrollIntoView();
+            }
+            if (id === "top") {
+                history.replaceState(null, null, " ");
+            } else {
+                history.pushState(null, null, `#${id}`);
+            }
+        });
+    });
+
+</script>
+<script>
+    var mybutton = document.getElementById("top-link");
+    window.onscroll = function () {
+        if (document.body.scrollTop > 800 || document.documentElement.scrollTop > 800) {
+            mybutton.style.visibility = "visible";
+            mybutton.style.opacity = "1";
+        } else {
+            mybutton.style.visibility = "hidden";
+            mybutton.style.opacity = "0";
+        }
+    };
+
+</script>
+<script>
+    document.getElementById("theme-toggle").addEventListener("click", () => {
+        const html = document.querySelector("html");
+        if (html.dataset.theme === "dark") {
+            html.dataset.theme = 'light';
+            localStorage.setItem("pref-theme", 'light');
+        } else {
+            html.dataset.theme = 'dark';
+            localStorage.setItem("pref-theme", 'dark');
+        }
+    })
+
+</script>
+</body>
+
+</html>

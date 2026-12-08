@@ -1,0 +1,656 @@
+<!DOCTYPE html>
+<html lang="en" dir="auto" data-theme="auto">
+
+<head><meta charset="utf-8">
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+<meta name="robots" content="index, follow">
+<title>requests library | irina&#39;s cybersec blog</title>
+<meta name="keywords" content="Materials">
+<meta name="description" content="Why
+Since I actually (sadly) have to learn python myself for the OSC since AIs got banned, I decided it&rsquo;s time to lay down the foundation of the requests library instead of letting an AI slave do the dirty python work for me. That means it&rsquo;s time to learn the requests library.
+It really wasn&rsquo;t as difficult as I thought, and I really wish I&rsquo;d done this sooner. Who would&rsquo;ve ever guessed learning is really useful?">
+<meta name="author" content="">
+<link rel="canonical" href="https://irinasusca.github.io/writeup-blog/research/requests/">
+<link crossorigin="anonymous" href="/writeup-blog/assets/css/stylesheet.427b4a6be38b5b70a92e829707db877013f0f139cbf9aa539784836cf82725ef.css" integrity="sha256-QntKa&#43;OLW3CpLoKXB9uHcBPw8TnL&#43;apTl4SDbPgnJe8=" rel="preload stylesheet" as="style">
+<link rel="icon" href="https://irinasusca.github.io/writeup-blog/favicon.ico">
+<link rel="icon" type="image/png" sizes="16x16" href="https://irinasusca.github.io/writeup-blog/favicon-16x16.png">
+<link rel="icon" type="image/png" sizes="32x32" href="https://irinasusca.github.io/writeup-blog/favicon-32x32.png">
+<link rel="apple-touch-icon" href="https://irinasusca.github.io/writeup-blog/apple-touch-icon.png">
+<link rel="mask-icon" href="https://irinasusca.github.io/writeup-blog/safari-pinned-tab.svg">
+<meta name="theme-color" content="#2e2e33">
+<meta name="msapplication-TileColor" content="#2e2e33">
+<link rel="alternate" hreflang="en" href="https://irinasusca.github.io/writeup-blog/research/requests/">
+<noscript>
+    <style>
+        #theme-toggle,
+        .top-link {
+            display: none;
+        }
+
+    </style>
+    <style>
+        @media (prefers-color-scheme: dark) {
+            :root {
+                --theme: rgb(29, 30, 32);
+                --entry: rgb(46, 46, 51);
+                --primary: rgb(218, 218, 219);
+                --secondary: rgb(155, 156, 157);
+                --tertiary: rgb(65, 66, 68);
+                --content: rgb(196, 196, 197);
+                --code-block-bg: rgb(46, 46, 51);
+                --code-bg: rgb(55, 56, 62);
+                --border: rgb(51, 51, 51);
+                color-scheme: dark;
+            }
+
+            .list {
+                background: var(--theme);
+            }
+
+            .toc {
+                background: var(--entry);
+            }
+        }
+
+        @media (prefers-color-scheme: light) {
+            .list::-webkit-scrollbar-thumb {
+                border-color: var(--code-bg);
+            }
+        }
+
+    </style>
+</noscript>
+<script>
+    if (localStorage.getItem("pref-theme") === "dark") {
+        document.querySelector("html").dataset.theme = 'dark';
+    } else if (localStorage.getItem("pref-theme") === "light") {
+       document.querySelector("html").dataset.theme = 'light';
+    } else if (window.matchMedia('(prefers-color-scheme: dark)').matches) {
+        document.querySelector("html").dataset.theme = 'dark';
+    } else {
+        document.querySelector("html").dataset.theme = 'light';
+    }
+
+</script><meta property="og:url" content="https://irinasusca.github.io/writeup-blog/research/requests/">
+  <meta property="og:site_name" content="irina&#39;s cybersec blog">
+  <meta property="og:title" content="requests library">
+  <meta property="og:description" content="Why Since I actually (sadly) have to learn python myself for the OSC since AIs got banned, I decided it’s time to lay down the foundation of the requests library instead of letting an AI slave do the dirty python work for me. That means it’s time to learn the requests library.
+It really wasn’t as difficult as I thought, and I really wish I’d done this sooner. Who would’ve ever guessed learning is really useful?">
+  <meta property="og:locale" content="en-us">
+  <meta property="og:type" content="article">
+    <meta property="article:section" content="research">
+    <meta property="article:published_time" content="2026-01-30T00:00:00+00:00">
+    <meta property="article:modified_time" content="2026-01-30T00:00:00+00:00">
+    <meta property="article:tag" content="Materials">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="requests library">
+<meta name="twitter:description" content="Why
+Since I actually (sadly) have to learn python myself for the OSC since AIs got banned, I decided it&rsquo;s time to lay down the foundation of the requests library instead of letting an AI slave do the dirty python work for me. That means it&rsquo;s time to learn the requests library.
+It really wasn&rsquo;t as difficult as I thought, and I really wish I&rsquo;d done this sooner. Who would&rsquo;ve ever guessed learning is really useful?">
+
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position":  1 ,
+      "name": "Research \u0026 Materials",
+      "item": "https://irinasusca.github.io/writeup-blog/research/"
+    }, 
+    {
+      "@type": "ListItem",
+      "position":  2 ,
+      "name": "requests library",
+      "item": "https://irinasusca.github.io/writeup-blog/research/requests/"
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "requests library",
+  "name": "requests library",
+  "description": "Why Since I actually (sadly) have to learn python myself for the OSC since AIs got banned, I decided it\u0026rsquo;s time to lay down the foundation of the requests library instead of letting an AI slave do the dirty python work for me. That means it\u0026rsquo;s time to learn the requests library.\nIt really wasn\u0026rsquo;t as difficult as I thought, and I really wish I\u0026rsquo;d done this sooner. Who would\u0026rsquo;ve ever guessed learning is really useful?\n",
+  "keywords": [
+    "Materials"
+  ],
+  "articleBody": "Why Since I actually (sadly) have to learn python myself for the OSC since AIs got banned, I decided it’s time to lay down the foundation of the requests library instead of letting an AI slave do the dirty python work for me. That means it’s time to learn the requests library.\nIt really wasn’t as difficult as I thought, and I really wish I’d done this sooner. Who would’ve ever guessed learning is really useful?\nRequests Alright, let’s actually get into it. The docs I used for this are here.\nThe format of making a request is this:\n1 2 3 4 5 6 import requests data = { \"username\":\"test\", \"password\":\"test\" } res = requests.post(url, data = data) Of course we can make all kinds of requests, requests.get, requests.options, you get the idea.\nWe can also send parameters in a similar way:\n1 2 3 4 5 payload = { \"param1\": \"val1\", \"param2\": [\"val2\", \"val3\"] } res = requests.get(url, params=payload) To check the url created by requests, just print(res.url). To view the response content, just print res.text.\nWe can also modify the encoding, and view through r.encoding (automatically utf-8).\nTo add our own headers, done similarly to data:\n1 2 3 4 5 headers = { \"Cookie\": \"test123\", \"Host\": \"127.0.0.1\" } res = requests.get(url, headers=headers) We can also send a file like so:\n1 2 3 4 5 files = {'file': ('report.xls', open('report.xls', 'rb'), 'application/vnd.ms-excel')} #here, rb stands for read binary. just how python opens files. #the application type is optional. res = requests.post(url, files=files) Or more files!\n1 2 3 4 5 files = [ ('images', ('foo.png', open('foo.png', 'rb'), 'image/png')), ('images', ('bar.png', open('bar.png', 'rb'), 'image/png')) ] res = requests.post(url, files=files) And stream an upload:\n1 2 with open('massive-body', 'rb') as f: requests.post(url, data=f) Difference is, this is a way to upload larger files, as the raw body.\nWe can check status code by res.status_code. We may test them like res.status_code == requests.codes.ok if we’re too uncultured to recognize status codes.\nTo view the response headers just use r.headers. A specific one by r.headers['Content-Type'] or r.headers.get('content-type'). Capitalization not important.\nThere’s also a allow_redirects param (True or False), and a timeout (if no response in that time, just pack it up).\nHooks We can add hooks, so functions that are called whenever a response happens. Say we have this function we want to hook:\n1 2 3 4 5 6 def print_url(r, *args, **kwargs): print(r.url) #the args and kwargs are there just in case the response decides to throw some args in there internally. requests.get(url, hooks = {'response' : print_url}) The response is passed as an argument to the hook function. We can stack hooks, like hooks = {'response': [hook1, hook2]}.\nThe string ‘response’ needs to be respected since it’s the library name for an event. And apparently the only event.\nSessions If we want to use a single session, like a normal user would, without having to write all those annoying cookies and headers every time, we can use requests.Session().\n1 2 3 4 5 s = requests.Session() s.headers.update({ 'x-test': 'true', 'Host': '127.0.0.1' }) To add a session hook, we need to do s.hooks['response'].append(print_url).\nSo instead of params to requests functions, we pass them as attributes of the Session object.\nAnd we’re done with this library!\npretty_print Two months after I made this post, I finally had enough of reading barely legible requests and responses and I decided to do something about it. This means creating a python pretty_print.py to import in our scripts.\nThe problem is, they all look like this, with print(res.text), and they get significantly harder to comprehend when there’s 100 of them in a row.\nObviously if you need your code to run fast just don’t use it, but I don’t think such a troublesome bruteforce would be necessary for most ctf challenges.\nYou can customize the theme as you like, here are some “presets” I made:\nI have a ctfweb dir where I save all my scripts, and inside a utils subdir where I added the script. If you’re using the same setup, you can just import it with from utils.pretty_print import pretty_print.\nI’ll drop the code here, but it can also be found on my github page.\n1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30 31 32 33 34 35 36 37 38 39 40 41 42 43 44 45 46 47 48 49 50 51 52 53 54 55 56 57 58 59 60 61 62 63 64 65 66 67 68 69 70 71 72 73 74 75 76 77 78 79 80 81 82 83 84 85 # pretty_print.py # DONT USE THIS IF YOU NEED PERFORMANCE # obviously its not that big of a deal, just keep that in mind. # this uses rich for text coloring and so on. import re from rich.console import Console from rich.syntax import Syntax from rich.panel import Panel from rich.theme import Theme #in case you want to customize your own theme, or choose one I made, just modify the \"selection\" var themes = { \"default\": { \"rich\": Theme({ \"status_ok\": \"green\", \"status_error\": \"red\", \"url_dim\": \"dim\", \"border_normal\": \"blue\", \"border_flag\": \"bright_magenta\", \"flag_text\": \"blink bold yellow\", \"lexer_info\": \"dim\" }), \"syntax\": \"monokai\" }, \"pink\": { \"rich\": Theme({ \"info\": \"hot_pink\", \"url\": \"pale_violet_red1 underline\", \"status_ok\": \"spring_green3\", \"status_error\": \"deep_pink3\", \"border_normal\": \"magenta\", \"border_flag\": \"hot_pink\", \"flag_text\": \"blink bold hot_pink\", \"lexer_info\": \"dim\" }), \"syntax\": \"dracula\" }, \"arctic\": { \"rich\": Theme({ \"status_ok\": \"medium_spring_green\", \"status_error\": \"indian_red\", \"url_dim\": \"light_sky_blue1 underline dim\", \"border_normal\": \"steel_blue\", \"border_flag\": \"cyan1\", \"flag_text\": \"bold black on cyan1\", \"lexer_info\": \"grey70\" }), \"syntax\": \"nord\" } } # SELECT YOUR THEME HERE! selection = \"pink\" # \"pink\" or \"default\" etc active = themes[selection] console = Console(theme=active[\"rich\"]) def pretty_print(res): # status summary status_style = \"status_ok\" if res.status_code \u003c 300 else \"status_error\" console.print(f\"[{status_style}] {res.status_code} {res.reason} [/{status_style}] | [url]{res.url}[/url]\") # content type for the highlighter ctype = res.headers.get('Content-Type', '').lower() lexer = \"json\" if \"json\" in ctype else \"html\" if \"html\" in ctype else \"text\" # look for the flag with regex. flag_patterns = r\"\\b(ctf|unr|ocsc|ocsj|rocsc|flag)\\{.*?\\}\" found_flag = re.search(flag_patterns, res.text, re.IGNORECASE) # prepare the Body syntax = Syntax(res.text, lexer, theme=active[\"syntax\"], word_wrap=True) if found_flag: title = f\"[flag_text]🚩 POTENTIAL FLAG DETECTED: {found_flag.group(0)}[/flag_text]\" border_style = \"border_flag\" else: title = f\"[lexer_info]{lexer} output[/lexer_info]\" border_style = \"border_normal\" # print the result console.print(Panel(syntax, title=title, border_style=border_style)) ",
+  "wordCount" : "1058",
+  "inLanguage": "en",
+  "datePublished": "2026-01-30T00:00:00Z",
+  "dateModified": "2026-01-30T00:00:00Z",
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://irinasusca.github.io/writeup-blog/research/requests/"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "irina's cybersec blog",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://irinasusca.github.io/writeup-blog/favicon.ico"
+    }
+  }
+}
+</script>
+</head>
+<body id="top">
+    <header class="header">
+    <nav class="nav">
+        <div class="logo">
+            <a href="https://irinasusca.github.io/writeup-blog/" accesskey="h" title="irina&#39;s cybersec blog (Alt + H)">
+                <img src="/writeup-blog/images/art.png" alt="" aria-label="logo"
+                     style="vertical-align:middle; margin-right:8px; display:inline-block;">irina&#39;s cybersec blog</a>
+            <div class="logo-switches">
+                <button id="theme-toggle" accesskey="t" title="(Alt + T)" aria-label="Toggle theme">
+                    <svg id="moon" xmlns="http://www.w3.org/2000/svg" width="24" height="18" viewBox="0 0 24 24"
+                        fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                        stroke-linejoin="round">
+                        <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+                    </svg>
+                    <svg id="sun" xmlns="http://www.w3.org/2000/svg" width="24" height="18" viewBox="0 0 24 24"
+                        fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                        stroke-linejoin="round">
+                        <circle cx="12" cy="12" r="5"></circle>
+                        <line x1="12" y1="1" x2="12" y2="3"></line>
+                        <line x1="12" y1="21" x2="12" y2="23"></line>
+                        <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+                        <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+                        <line x1="1" y1="12" x2="3" y2="12"></line>
+                        <line x1="21" y1="12" x2="23" y2="12"></line>
+                        <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+                        <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+                    </svg>
+                </button>
+            </div>
+        </div>
+        <ul id="menu">
+            <li>
+                <a href="https://irinasusca.github.io/writeup-blog/" title="Home">
+                    <span>Home</span>
+                </a>
+            </li>
+            <li>
+                <a href="https://irinasusca.github.io/writeup-blog/writeups/" title="CTF Writeups">
+                    <span>CTF Writeups</span>
+                </a>
+            </li>
+            <li>
+                <a href="https://irinasusca.github.io/writeup-blog/research/" title="Research">
+                    <span>Research</span>
+                </a>
+            </li>
+            <li>
+                <a href="https://irinasusca.github.io/writeup-blog/search/" title="Search (Alt &#43; /)" accesskey=/>
+                    <span>Search</span>
+                </a>
+            </li>
+        </ul>
+    </nav>
+</header>
+<main class="main">
+
+<article class="post-single">
+  <header class="post-header">
+    
+    <h1 class="post-title entry-hint-parent">
+      requests library
+    </h1>
+    <div class="post-meta"><span title='2026-01-30 00:00:00 +0000 UTC'>January 30, 2026</span>&nbsp;·&nbsp;<span>5 min</span>
+
+</div><ul class="post-tag-pills" aria-label="Tags">
+  <li><a class="post-tag-pill" href="/writeup-blog/research/?c=&amp;t=materials">materials</a></li>
+</ul>
+  </header> 
+<aside class="ptoc" id="post-toc" aria-label="Table of contents">
+  <details class="ptoc-box" open>
+    <summary class="ptoc-title">contents</summary>
+    <nav id="TableOfContents">
+  <ul>
+    <li><a href="#why">Why</a></li>
+    <li><a href="#requests">Requests</a></li>
+    <li><a href="#hooks">Hooks</a></li>
+    <li><a href="#sessions">Sessions</a></li>
+    <li><a href="#pretty_print">pretty_print</a></li>
+  </ul>
+</nav>
+  </details>
+</aside>
+<script defer src="/writeup-blog/js/post-toc.89e8643d445d9d529a373a37484d062214af75939210e785c6475198a96b08f1.js"></script>
+  <div class="post-content"><h2 id="why">Why<a hidden class="anchor" aria-hidden="true" href="#why">#</a></h2>
+<p>Since I actually (sadly) have to learn python myself for the OSC since AIs got banned, I decided it&rsquo;s time to lay down the foundation of the requests library instead of letting an AI slave do the dirty python work for me. That means it&rsquo;s time to learn the requests library.</p>
+<p>It really wasn&rsquo;t as difficult as I thought, and I really wish I&rsquo;d done this sooner. Who would&rsquo;ve ever guessed learning is really useful?</p>
+<hr>
+<h2 id="requests">Requests<a hidden class="anchor" aria-hidden="true" href="#requests">#</a></h2>
+<p>Alright, let&rsquo;s actually get into it. The docs I used for this are <a href="https://requests.readthedocs.io/en/latest/user/quickstart/">here</a>.</p>
+<p>The format of making a request is this:</p>
+<div class="highlight"><div style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;">
+<table style="border-spacing:0;padding:0;margin:0;border:0;"><tr><td style="vertical-align:top;padding:0;margin:0;border:0;">
+<pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">1
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">2
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">3
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">4
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">5
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">6
+</span></code></pre></td>
+<td style="vertical-align:top;padding:0;margin:0;border:0;;width:100%">
+<pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-python" data-lang="python"><span style="display:flex;"><span><span style="color:#f92672">import</span> requests
+</span></span><span style="display:flex;"><span>data <span style="color:#f92672">=</span> {
+</span></span><span style="display:flex;"><span>    <span style="color:#e6db74">&#34;username&#34;</span>:<span style="color:#e6db74">&#34;test&#34;</span>,
+</span></span><span style="display:flex;"><span>    <span style="color:#e6db74">&#34;password&#34;</span>:<span style="color:#e6db74">&#34;test&#34;</span>
+</span></span><span style="display:flex;"><span>}
+</span></span><span style="display:flex;"><span>res <span style="color:#f92672">=</span> requests<span style="color:#f92672">.</span>post(url, data <span style="color:#f92672">=</span> data)
+</span></span></code></pre></td></tr></table>
+</div>
+</div><p>Of course we can make all kinds of requests, <code>requests.get</code>, <code>requests.options</code>, you get the idea.</p>
+<p>We can also send parameters in a similar way:</p>
+<div class="highlight"><div style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;">
+<table style="border-spacing:0;padding:0;margin:0;border:0;"><tr><td style="vertical-align:top;padding:0;margin:0;border:0;">
+<pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">1
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">2
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">3
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">4
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">5
+</span></code></pre></td>
+<td style="vertical-align:top;padding:0;margin:0;border:0;;width:100%">
+<pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-python" data-lang="python"><span style="display:flex;"><span>payload <span style="color:#f92672">=</span> {
+</span></span><span style="display:flex;"><span>    <span style="color:#e6db74">&#34;param1&#34;</span>: <span style="color:#e6db74">&#34;val1&#34;</span>,
+</span></span><span style="display:flex;"><span>    <span style="color:#e6db74">&#34;param2&#34;</span>: [<span style="color:#e6db74">&#34;val2&#34;</span>, <span style="color:#e6db74">&#34;val3&#34;</span>]
+</span></span><span style="display:flex;"><span>}
+</span></span><span style="display:flex;"><span>res <span style="color:#f92672">=</span> requests<span style="color:#f92672">.</span>get(url, params<span style="color:#f92672">=</span>payload)
+</span></span></code></pre></td></tr></table>
+</div>
+</div><p>To check the url created by requests, just <code>print(res.url)</code>. To view the response content, just print <code>res.text</code>.</p>
+<p>We can also modify the encoding, and view through <code>r.encoding</code> (automatically utf-8).</p>
+<p>To add our own headers, done similarly to data:</p>
+<div class="highlight"><div style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;">
+<table style="border-spacing:0;padding:0;margin:0;border:0;"><tr><td style="vertical-align:top;padding:0;margin:0;border:0;">
+<pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">1
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">2
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">3
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">4
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">5
+</span></code></pre></td>
+<td style="vertical-align:top;padding:0;margin:0;border:0;;width:100%">
+<pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-python" data-lang="python"><span style="display:flex;"><span>headers <span style="color:#f92672">=</span> {
+</span></span><span style="display:flex;"><span>    <span style="color:#e6db74">&#34;Cookie&#34;</span>: <span style="color:#e6db74">&#34;test123&#34;</span>,
+</span></span><span style="display:flex;"><span>    <span style="color:#e6db74">&#34;Host&#34;</span>: <span style="color:#e6db74">&#34;127.0.0.1&#34;</span>
+</span></span><span style="display:flex;"><span>}
+</span></span><span style="display:flex;"><span>res <span style="color:#f92672">=</span> requests<span style="color:#f92672">.</span>get(url, headers<span style="color:#f92672">=</span>headers)
+</span></span></code></pre></td></tr></table>
+</div>
+</div><p>We can also send a file like so:</p>
+<div class="highlight"><div style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;">
+<table style="border-spacing:0;padding:0;margin:0;border:0;"><tr><td style="vertical-align:top;padding:0;margin:0;border:0;">
+<pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">1
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">2
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">3
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">4
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">5
+</span></code></pre></td>
+<td style="vertical-align:top;padding:0;margin:0;border:0;;width:100%">
+<pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-python" data-lang="python"><span style="display:flex;"><span>files <span style="color:#f92672">=</span> {<span style="color:#e6db74">&#39;file&#39;</span>: (<span style="color:#e6db74">&#39;report.xls&#39;</span>, open(<span style="color:#e6db74">&#39;report.xls&#39;</span>, <span style="color:#e6db74">&#39;rb&#39;</span>), <span style="color:#e6db74">&#39;application/vnd.ms-excel&#39;</span>)}
+</span></span><span style="display:flex;"><span><span style="color:#75715e">#here, rb stands for read binary. just how python opens files.</span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e">#the application type is optional.</span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>res <span style="color:#f92672">=</span> requests<span style="color:#f92672">.</span>post(url, files<span style="color:#f92672">=</span>files)
+</span></span></code></pre></td></tr></table>
+</div>
+</div><p>Or more files!</p>
+<div class="highlight"><div style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;">
+<table style="border-spacing:0;padding:0;margin:0;border:0;"><tr><td style="vertical-align:top;padding:0;margin:0;border:0;">
+<pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">1
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">2
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">3
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">4
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">5
+</span></code></pre></td>
+<td style="vertical-align:top;padding:0;margin:0;border:0;;width:100%">
+<pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-python" data-lang="python"><span style="display:flex;"><span>files <span style="color:#f92672">=</span> [
+</span></span><span style="display:flex;"><span>    (<span style="color:#e6db74">&#39;images&#39;</span>, (<span style="color:#e6db74">&#39;foo.png&#39;</span>, open(<span style="color:#e6db74">&#39;foo.png&#39;</span>, <span style="color:#e6db74">&#39;rb&#39;</span>), <span style="color:#e6db74">&#39;image/png&#39;</span>)),
+</span></span><span style="display:flex;"><span>    (<span style="color:#e6db74">&#39;images&#39;</span>, (<span style="color:#e6db74">&#39;bar.png&#39;</span>, open(<span style="color:#e6db74">&#39;bar.png&#39;</span>, <span style="color:#e6db74">&#39;rb&#39;</span>), <span style="color:#e6db74">&#39;image/png&#39;</span>))
+</span></span><span style="display:flex;"><span>]
+</span></span><span style="display:flex;"><span>res <span style="color:#f92672">=</span> requests<span style="color:#f92672">.</span>post(url, files<span style="color:#f92672">=</span>files)
+</span></span></code></pre></td></tr></table>
+</div>
+</div><p>And stream an upload:</p>
+<div class="highlight"><div style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;">
+<table style="border-spacing:0;padding:0;margin:0;border:0;"><tr><td style="vertical-align:top;padding:0;margin:0;border:0;">
+<pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">1
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">2
+</span></code></pre></td>
+<td style="vertical-align:top;padding:0;margin:0;border:0;;width:100%">
+<pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-python" data-lang="python"><span style="display:flex;"><span><span style="color:#66d9ef">with</span> open(<span style="color:#e6db74">&#39;massive-body&#39;</span>, <span style="color:#e6db74">&#39;rb&#39;</span>) <span style="color:#66d9ef">as</span> f:
+</span></span><span style="display:flex;"><span>    requests<span style="color:#f92672">.</span>post(url, data<span style="color:#f92672">=</span>f)
+</span></span></code></pre></td></tr></table>
+</div>
+</div><p>Difference is, this is a way to upload larger files, as the raw body.</p>
+<p>We can check status code by <code>res.status_code</code>. We may test them like <code>res.status_code == requests.codes.ok</code> if we&rsquo;re too uncultured to recognize status codes.</p>
+<p>To view the response headers just use <code>r.headers</code>. A specific one by <code>r.headers['Content-Type']</code> or <code>r.headers.get('content-type')</code>. Capitalization not important.</p>
+<p>There&rsquo;s also a <code>allow_redirects</code> param (True or False), and a <code>timeout</code> (if no response in that time, just pack it up).</p>
+<h2 id="hooks">Hooks<a hidden class="anchor" aria-hidden="true" href="#hooks">#</a></h2>
+<p>We can add hooks, so functions that are called whenever a response happens. Say we have this function we want to hook:</p>
+<div class="highlight"><div style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;">
+<table style="border-spacing:0;padding:0;margin:0;border:0;"><tr><td style="vertical-align:top;padding:0;margin:0;border:0;">
+<pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">1
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">2
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">3
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">4
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">5
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">6
+</span></code></pre></td>
+<td style="vertical-align:top;padding:0;margin:0;border:0;;width:100%">
+<pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-python" data-lang="python"><span style="display:flex;"><span><span style="color:#66d9ef">def</span> <span style="color:#a6e22e">print_url</span>(r, <span style="color:#f92672">*</span>args, <span style="color:#f92672">**</span>kwargs):
+</span></span><span style="display:flex;"><span>    print(r<span style="color:#f92672">.</span>url)
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e">#the args and kwargs are there just in case the response decides to throw some args in there internally.</span>
+</span></span><span style="display:flex;"><span>    
+</span></span><span style="display:flex;"><span>requests<span style="color:#f92672">.</span>get(url, hooks <span style="color:#f92672">=</span> {<span style="color:#e6db74">&#39;response&#39;</span> : print_url})
+</span></span></code></pre></td></tr></table>
+</div>
+</div><p>The response is passed as an argument to the hook function. We can stack hooks, like <code>hooks = {'response': [hook1, hook2]}</code>.</p>
+<p>The string &lsquo;response&rsquo; needs to be respected since it&rsquo;s the library name for an event. And apparently the <em>only</em> event.</p>
+<h2 id="sessions">Sessions<a hidden class="anchor" aria-hidden="true" href="#sessions">#</a></h2>
+<p>If we want to use a single session, like a normal user would, without having to write all those annoying cookies and headers every time, we can use <code>requests.Session()</code>.</p>
+<div class="highlight"><div style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;">
+<table style="border-spacing:0;padding:0;margin:0;border:0;"><tr><td style="vertical-align:top;padding:0;margin:0;border:0;">
+<pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">1
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">2
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">3
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">4
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">5
+</span></code></pre></td>
+<td style="vertical-align:top;padding:0;margin:0;border:0;;width:100%">
+<pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-python" data-lang="python"><span style="display:flex;"><span>s <span style="color:#f92672">=</span> requests<span style="color:#f92672">.</span>Session()
+</span></span><span style="display:flex;"><span>s<span style="color:#f92672">.</span>headers<span style="color:#f92672">.</span>update({
+</span></span><span style="display:flex;"><span>    <span style="color:#e6db74">&#39;x-test&#39;</span>: <span style="color:#e6db74">&#39;true&#39;</span>,
+</span></span><span style="display:flex;"><span>    <span style="color:#e6db74">&#39;Host&#39;</span>: <span style="color:#e6db74">&#39;127.0.0.1&#39;</span>
+</span></span><span style="display:flex;"><span>})
+</span></span></code></pre></td></tr></table>
+</div>
+</div><p>To add a session hook, we need to do <code>s.hooks['response'].append(print_url)</code>.</p>
+<p>So instead of params to requests functions, we pass them as attributes of the Session object.</p>
+<hr>
+<p>And we&rsquo;re done with this library!</p>
+<hr>
+<h2 id="pretty_print">pretty_print<a hidden class="anchor" aria-hidden="true" href="#pretty_print">#</a></h2>
+<p>Two months after I made this post, I finally had enough of reading barely legible requests and responses and I decided to do something about it. This means creating a python <code>pretty_print.py</code> to import in our scripts.</p>
+<p>The problem is, they all look like this, with <code>print(res.text)</code>, and they get significantly harder to comprehend when there&rsquo;s 100 of them in a row.</p>
+<p><img alt="challenge-screenshot" loading="lazy" src="/writeup-blog/research/requests/bland.png#center"></p>
+<p>Obviously if you need your code to run fast just don&rsquo;t use it, but I don&rsquo;t think such a troublesome bruteforce would be necessary for most ctf challenges.</p>
+<p>You can customize the theme as you like, here are some &ldquo;presets&rdquo; I made:</p>
+<p><img alt="challenge-screenshot" loading="lazy" src="/writeup-blog/research/requests/coloring.png#center">
+<img alt="challenge-screenshot" loading="lazy" src="/writeup-blog/research/requests/coloring2.png#center">
+<img alt="challenge-screenshot" loading="lazy" src="/writeup-blog/research/requests/coloring3.png#center"></p>
+<p>I have a <code>ctfweb</code> dir where I save all my scripts, and inside a <code>utils</code> subdir where I added the script. If you&rsquo;re using the same setup, you can just import it with <code>from utils.pretty_print import pretty_print</code>.</p>
+<p>I&rsquo;ll drop the code here, but it can also be found on <strong><a href="https://github.com/irinasusca/ctf-writeups/blob/main/misc/pretty_print.py">my github page</a>.</strong></p>
+<div class="highlight"><div style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;">
+<table style="border-spacing:0;padding:0;margin:0;border:0;"><tr><td style="vertical-align:top;padding:0;margin:0;border:0;">
+<pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 1
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 2
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 3
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 4
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 5
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 6
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 7
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 8
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 9
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">10
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">11
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">12
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">13
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">14
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">15
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">16
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">17
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">18
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">19
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">20
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">21
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">22
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">23
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">24
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">25
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">26
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">27
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">28
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">29
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">30
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">31
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">32
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">33
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">34
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">35
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">36
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">37
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">38
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">39
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">40
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">41
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">42
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">43
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">44
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">45
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">46
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">47
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">48
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">49
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">50
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">51
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">52
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">53
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">54
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">55
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">56
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">57
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">58
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">59
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">60
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">61
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">62
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">63
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">64
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">65
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">66
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">67
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">68
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">69
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">70
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">71
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">72
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">73
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">74
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">75
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">76
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">77
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">78
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">79
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">80
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">81
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">82
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">83
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">84
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">85
+</span></code></pre></td>
+<td style="vertical-align:top;padding:0;margin:0;border:0;;width:100%">
+<pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-python" data-lang="python"><span style="display:flex;"><span><span style="color:#75715e"># pretty_print.py</span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># DONT USE THIS IF YOU NEED PERFORMANCE</span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># obviously its not that big of a deal, just keep that in mind.</span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># this uses rich for text coloring and so on.</span>
+</span></span><span style="display:flex;"><span><span style="color:#f92672">import</span> re
+</span></span><span style="display:flex;"><span><span style="color:#f92672">from</span> rich.console <span style="color:#f92672">import</span> Console
+</span></span><span style="display:flex;"><span><span style="color:#f92672">from</span> rich.syntax <span style="color:#f92672">import</span> Syntax
+</span></span><span style="display:flex;"><span><span style="color:#f92672">from</span> rich.panel <span style="color:#f92672">import</span> Panel
+</span></span><span style="display:flex;"><span><span style="color:#f92672">from</span> rich.theme <span style="color:#f92672">import</span> Theme
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e">#in case you want to customize your own theme, or choose one I made, just modify the &#34;selection&#34; var</span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>themes <span style="color:#f92672">=</span> {
+</span></span><span style="display:flex;"><span>    <span style="color:#e6db74">&#34;default&#34;</span>: {
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;rich&#34;</span>: Theme({
+</span></span><span style="display:flex;"><span>            <span style="color:#e6db74">&#34;status_ok&#34;</span>: <span style="color:#e6db74">&#34;green&#34;</span>,
+</span></span><span style="display:flex;"><span>            <span style="color:#e6db74">&#34;status_error&#34;</span>: <span style="color:#e6db74">&#34;red&#34;</span>,
+</span></span><span style="display:flex;"><span>            <span style="color:#e6db74">&#34;url_dim&#34;</span>: <span style="color:#e6db74">&#34;dim&#34;</span>,
+</span></span><span style="display:flex;"><span>            <span style="color:#e6db74">&#34;border_normal&#34;</span>: <span style="color:#e6db74">&#34;blue&#34;</span>,
+</span></span><span style="display:flex;"><span>            <span style="color:#e6db74">&#34;border_flag&#34;</span>: <span style="color:#e6db74">&#34;bright_magenta&#34;</span>,
+</span></span><span style="display:flex;"><span>            <span style="color:#e6db74">&#34;flag_text&#34;</span>: <span style="color:#e6db74">&#34;blink bold yellow&#34;</span>,
+</span></span><span style="display:flex;"><span>            <span style="color:#e6db74">&#34;lexer_info&#34;</span>: <span style="color:#e6db74">&#34;dim&#34;</span>
+</span></span><span style="display:flex;"><span>        }),
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;syntax&#34;</span>: <span style="color:#e6db74">&#34;monokai&#34;</span>
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    <span style="color:#e6db74">&#34;pink&#34;</span>: {
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;rich&#34;</span>: Theme({
+</span></span><span style="display:flex;"><span>   	    <span style="color:#e6db74">&#34;info&#34;</span>: <span style="color:#e6db74">&#34;hot_pink&#34;</span>,
+</span></span><span style="display:flex;"><span>    	    <span style="color:#e6db74">&#34;url&#34;</span>: <span style="color:#e6db74">&#34;pale_violet_red1 underline&#34;</span>,
+</span></span><span style="display:flex;"><span>    	    <span style="color:#e6db74">&#34;status_ok&#34;</span>: <span style="color:#e6db74">&#34;spring_green3&#34;</span>,
+</span></span><span style="display:flex;"><span>    	    <span style="color:#e6db74">&#34;status_error&#34;</span>: <span style="color:#e6db74">&#34;deep_pink3&#34;</span>,
+</span></span><span style="display:flex;"><span>    	    <span style="color:#e6db74">&#34;border_normal&#34;</span>: <span style="color:#e6db74">&#34;magenta&#34;</span>,
+</span></span><span style="display:flex;"><span>    	    <span style="color:#e6db74">&#34;border_flag&#34;</span>: <span style="color:#e6db74">&#34;hot_pink&#34;</span>,
+</span></span><span style="display:flex;"><span>    	    <span style="color:#e6db74">&#34;flag_text&#34;</span>: <span style="color:#e6db74">&#34;blink bold hot_pink&#34;</span>,
+</span></span><span style="display:flex;"><span>    	    <span style="color:#e6db74">&#34;lexer_info&#34;</span>: <span style="color:#e6db74">&#34;dim&#34;</span>
+</span></span><span style="display:flex;"><span>	}),
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;syntax&#34;</span>: <span style="color:#e6db74">&#34;dracula&#34;</span>
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    <span style="color:#e6db74">&#34;arctic&#34;</span>: {
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;rich&#34;</span>: Theme({
+</span></span><span style="display:flex;"><span>            <span style="color:#e6db74">&#34;status_ok&#34;</span>: <span style="color:#e6db74">&#34;medium_spring_green&#34;</span>,  
+</span></span><span style="display:flex;"><span>            <span style="color:#e6db74">&#34;status_error&#34;</span>: <span style="color:#e6db74">&#34;indian_red&#34;</span>,        
+</span></span><span style="display:flex;"><span>            <span style="color:#e6db74">&#34;url_dim&#34;</span>: <span style="color:#e6db74">&#34;light_sky_blue1 underline dim&#34;</span>,
+</span></span><span style="display:flex;"><span>            <span style="color:#e6db74">&#34;border_normal&#34;</span>: <span style="color:#e6db74">&#34;steel_blue&#34;</span>,       
+</span></span><span style="display:flex;"><span>            <span style="color:#e6db74">&#34;border_flag&#34;</span>: <span style="color:#e6db74">&#34;cyan1&#34;</span>,              
+</span></span><span style="display:flex;"><span>            <span style="color:#e6db74">&#34;flag_text&#34;</span>: <span style="color:#e6db74">&#34;bold black on cyan1&#34;</span>, 
+</span></span><span style="display:flex;"><span>            <span style="color:#e6db74">&#34;lexer_info&#34;</span>: <span style="color:#e6db74">&#34;grey70&#34;</span>
+</span></span><span style="display:flex;"><span>        }),
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;syntax&#34;</span>: <span style="color:#e6db74">&#34;nord&#34;</span>  
+</span></span><span style="display:flex;"><span>    }
+</span></span><span style="display:flex;"><span>}
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># SELECT YOUR THEME HERE!</span>
+</span></span><span style="display:flex;"><span>selection <span style="color:#f92672">=</span> <span style="color:#e6db74">&#34;pink&#34;</span>  <span style="color:#75715e"># &#34;pink&#34; or &#34;default&#34; etc</span>
+</span></span><span style="display:flex;"><span>active <span style="color:#f92672">=</span> themes[selection]
+</span></span><span style="display:flex;"><span>console <span style="color:#f92672">=</span> Console(theme<span style="color:#f92672">=</span>active[<span style="color:#e6db74">&#34;rich&#34;</span>])
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#66d9ef">def</span> <span style="color:#a6e22e">pretty_print</span>(res):
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>    <span style="color:#75715e"># status summary</span>
+</span></span><span style="display:flex;"><span>    status_style <span style="color:#f92672">=</span> <span style="color:#e6db74">&#34;status_ok&#34;</span> <span style="color:#66d9ef">if</span> res<span style="color:#f92672">.</span>status_code <span style="color:#f92672">&lt;</span> <span style="color:#ae81ff">300</span> <span style="color:#66d9ef">else</span> <span style="color:#e6db74">&#34;status_error&#34;</span>
+</span></span><span style="display:flex;"><span>    console<span style="color:#f92672">.</span>print(<span style="color:#e6db74">f</span><span style="color:#e6db74">&#34;[</span><span style="color:#e6db74">{</span>status_style<span style="color:#e6db74">}</span><span style="color:#e6db74">] </span><span style="color:#e6db74">{</span>res<span style="color:#f92672">.</span>status_code<span style="color:#e6db74">}</span><span style="color:#e6db74"> </span><span style="color:#e6db74">{</span>res<span style="color:#f92672">.</span>reason<span style="color:#e6db74">}</span><span style="color:#e6db74"> [/</span><span style="color:#e6db74">{</span>status_style<span style="color:#e6db74">}</span><span style="color:#e6db74">] | [url]</span><span style="color:#e6db74">{</span>res<span style="color:#f92672">.</span>url<span style="color:#e6db74">}</span><span style="color:#e6db74">[/url]&#34;</span>)
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>    <span style="color:#75715e"># content type for the highlighter</span>
+</span></span><span style="display:flex;"><span>    ctype <span style="color:#f92672">=</span> res<span style="color:#f92672">.</span>headers<span style="color:#f92672">.</span>get(<span style="color:#e6db74">&#39;Content-Type&#39;</span>, <span style="color:#e6db74">&#39;&#39;</span>)<span style="color:#f92672">.</span>lower()
+</span></span><span style="display:flex;"><span>    lexer <span style="color:#f92672">=</span> <span style="color:#e6db74">&#34;json&#34;</span> <span style="color:#66d9ef">if</span> <span style="color:#e6db74">&#34;json&#34;</span> <span style="color:#f92672">in</span> ctype <span style="color:#66d9ef">else</span> <span style="color:#e6db74">&#34;html&#34;</span> <span style="color:#66d9ef">if</span> <span style="color:#e6db74">&#34;html&#34;</span> <span style="color:#f92672">in</span> ctype <span style="color:#66d9ef">else</span> <span style="color:#e6db74">&#34;text&#34;</span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>    <span style="color:#75715e"># look for the flag with regex. </span>
+</span></span><span style="display:flex;"><span>    flag_patterns <span style="color:#f92672">=</span> <span style="color:#e6db74">r</span><span style="color:#e6db74">&#34;\b(ctf|unr|ocsc|ocsj|rocsc|flag)\{.*?\}&#34;</span>
+</span></span><span style="display:flex;"><span>    found_flag <span style="color:#f92672">=</span> re<span style="color:#f92672">.</span>search(flag_patterns, res<span style="color:#f92672">.</span>text, re<span style="color:#f92672">.</span>IGNORECASE)
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>    <span style="color:#75715e"># prepare the Body</span>
+</span></span><span style="display:flex;"><span>    syntax <span style="color:#f92672">=</span> Syntax(res<span style="color:#f92672">.</span>text, lexer, theme<span style="color:#f92672">=</span>active[<span style="color:#e6db74">&#34;syntax&#34;</span>], word_wrap<span style="color:#f92672">=</span><span style="color:#66d9ef">True</span>)
+</span></span><span style="display:flex;"><span>    
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">if</span> found_flag:
+</span></span><span style="display:flex;"><span>        title <span style="color:#f92672">=</span> <span style="color:#e6db74">f</span><span style="color:#e6db74">&#34;[flag_text]🚩 POTENTIAL FLAG DETECTED: </span><span style="color:#e6db74">{</span>found_flag<span style="color:#f92672">.</span>group(<span style="color:#ae81ff">0</span>)<span style="color:#e6db74">}</span><span style="color:#e6db74">[/flag_text]&#34;</span>
+</span></span><span style="display:flex;"><span>        border_style <span style="color:#f92672">=</span> <span style="color:#e6db74">&#34;border_flag&#34;</span>
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">else</span>:
+</span></span><span style="display:flex;"><span>        title <span style="color:#f92672">=</span> <span style="color:#e6db74">f</span><span style="color:#e6db74">&#34;[lexer_info]</span><span style="color:#e6db74">{</span>lexer<span style="color:#e6db74">}</span><span style="color:#e6db74"> output[/lexer_info]&#34;</span>
+</span></span><span style="display:flex;"><span>        border_style <span style="color:#f92672">=</span> <span style="color:#e6db74">&#34;border_normal&#34;</span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>    <span style="color:#75715e"># print the result</span>
+</span></span><span style="display:flex;"><span>    console<span style="color:#f92672">.</span>print(Panel(syntax, title<span style="color:#f92672">=</span>title, border_style<span style="color:#f92672">=</span>border_style))
+</span></span></code></pre></td></tr></table>
+</div>
+</div>
+
+  </div>
+
+  <footer class="post-footer">
+  </footer>
+</article>
+    </main>
+    
+<footer class="footer">
+        <span>&copy; 2026 <a href="https://irinasusca.github.io/writeup-blog/">irina&#39;s cybersec blog</a></span> · 
+
+    <span>
+        Powered by
+        <a href="https://gohugo.io/" rel="noopener noreferrer" target="_blank">Hugo</a> &
+        <a href="https://github.com/adityatelange/hugo-PaperMod/" rel="noopener" target="_blank">PaperMod</a>
+    </span>
+</footer>
+<a href="#top" aria-label="go to top" title="Go to Top (Alt + G)" class="top-link" id="top-link" accesskey="g">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 12 6" fill="currentColor">
+        <path d="M12 6H0l6-6z" />
+    </svg>
+</a>
+  <div id="asciify-bg" aria-hidden="true" data-clear=".post-header, .page-header" data-fade="true" data-preset="constellation"></div><script type="module" src="/writeup-blog/js/asciify-bg.da2ba3b75520b2cbe5d622ed247ec71e77378a4b97d736decdf8c51dc614ff22.js" integrity="sha256-2iujt1Ugssvl1iLtJH7HHnc3ikuX1zbezfjFHcYU/yI="></script>
+
+<script>
+    let menu = document.getElementById('menu');
+    if (menu) {
+        
+        const scrollPosition = localStorage.getItem("menu-scroll-position");
+        if (scrollPosition) {
+            menu.scrollLeft = parseInt(scrollPosition, 10);
+        }
+        
+        menu.onscroll = function () {
+            localStorage.setItem("menu-scroll-position", menu.scrollLeft);
+        }
+    }
+
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+        anchor.addEventListener("click", function (e) {
+            e.preventDefault();
+            var id = this.getAttribute("href").substr(1);
+            if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+                document.querySelector(`[id='${decodeURIComponent(id)}']`).scrollIntoView({
+                    behavior: "smooth"
+                });
+            } else {
+                document.querySelector(`[id='${decodeURIComponent(id)}']`).scrollIntoView();
+            }
+            if (id === "top") {
+                history.replaceState(null, null, " ");
+            } else {
+                history.pushState(null, null, `#${id}`);
+            }
+        });
+    });
+
+</script>
+<script>
+    var mybutton = document.getElementById("top-link");
+    window.onscroll = function () {
+        if (document.body.scrollTop > 800 || document.documentElement.scrollTop > 800) {
+            mybutton.style.visibility = "visible";
+            mybutton.style.opacity = "1";
+        } else {
+            mybutton.style.visibility = "hidden";
+            mybutton.style.opacity = "0";
+        }
+    };
+
+</script>
+<script>
+    document.getElementById("theme-toggle").addEventListener("click", () => {
+        const html = document.querySelector("html");
+        if (html.dataset.theme === "dark") {
+            html.dataset.theme = 'light';
+            localStorage.setItem("pref-theme", 'light');
+        } else {
+            html.dataset.theme = 'dark';
+            localStorage.setItem("pref-theme", 'dark');
+        }
+    })
+
+</script>
+</body>
+
+</html>

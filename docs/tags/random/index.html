@@ -5,12 +5,12 @@
 <meta http-equiv="X-UA-Compatible" content="IE=edge">
 <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
 <meta name="robots" content="index, follow">
-<title>Random | Irina&#39;s CTF Writeups</title>
+<title>Random | irina&#39;s cybersec blog</title>
 <meta name="keywords" content="">
 <meta name="description" content="">
 <meta name="author" content="">
 <link rel="canonical" href="https://irinasusca.github.io/writeup-blog/tags/random/">
-<link crossorigin="anonymous" href="/writeup-blog/assets/css/stylesheet.0104eb9d8f72dfc23e72924f1f282ad928b9467519160af39d6ea2ca5ea692a4.css" integrity="sha256-AQTrnY9y38I&#43;cpJPHygq2Si5RnUZFgrznW6iyl6mkqQ=" rel="preload stylesheet" as="style">
+<link crossorigin="anonymous" href="/writeup-blog/assets/css/stylesheet.427b4a6be38b5b70a92e829707db877013f0f139cbf9aa539784836cf82725ef.css" integrity="sha256-QntKa&#43;OLW3CpLoKXB9uHcBPw8TnL&#43;apTl4SDbPgnJe8=" rel="preload stylesheet" as="style">
 <link rel="icon" href="https://irinasusca.github.io/writeup-blog/favicon.ico">
 <link rel="icon" type="image/png" sizes="16x16" href="https://irinasusca.github.io/writeup-blog/favicon-16x16.png">
 <link rel="icon" type="image/png" sizes="32x32" href="https://irinasusca.github.io/writeup-blog/favicon-32x32.png">
@@ -72,7 +72,7 @@
     }
 
 </script><meta property="og:url" content="https://irinasusca.github.io/writeup-blog/tags/random/">
-  <meta property="og:site_name" content="Irina&#39;s CTF Writeups">
+  <meta property="og:site_name" content="irina&#39;s cybersec blog">
   <meta property="og:title" content="Random">
   <meta property="og:locale" content="en-us">
   <meta property="og:type" content="website">
@@ -85,9 +85,9 @@
     <header class="header">
     <nav class="nav">
         <div class="logo">
-            <a href="https://irinasusca.github.io/writeup-blog/" accesskey="h" title="Irina&#39;s CTF Writeups (Alt + H)">
-                <img src="/writeup-blog/images/sakura.png" alt="" aria-label="logo"
-                     style="vertical-align:middle; margin-right:8px; display:inline-block;">Irina&#39;s CTF Writeups</a>
+            <a href="https://irinasusca.github.io/writeup-blog/" accesskey="h" title="irina&#39;s cybersec blog (Alt + H)">
+                <img src="/writeup-blog/images/art.png" alt="" aria-label="logo"
+                     style="vertical-align:middle; margin-right:8px; display:inline-block;">irina&#39;s cybersec blog</a>
             <div class="logo-switches">
                 <button id="theme-toggle" accesskey="t" title="(Alt + T)" aria-label="Toggle theme">
                     <svg id="moon" xmlns="http://www.w3.org/2000/svg" width="24" height="18" viewBox="0 0 24 24"
@@ -118,8 +118,13 @@
                 </a>
             </li>
             <li>
-                <a href="https://irinasusca.github.io/writeup-blog/posts/" title="Posts">
-                    <span>Posts</span>
+                <a href="https://irinasusca.github.io/writeup-blog/writeups/" title="CTF Writeups">
+                    <span>CTF Writeups</span>
+                </a>
+            </li>
+            <li>
+                <a href="https://irinasusca.github.io/writeup-blog/research/" title="Research">
+                    <span>Research</span>
                 </a>
             </li>
             <li>
@@ -137,8 +142,6 @@
   </h1>
 </header>
 
-
-
 <article class="post-entry tag-entry"
   data-tags="dreamhack pwn random "> 
   <header class="entry-header">
@@ -148,11 +151,11 @@
   <div class="entry-content">
     <p>Challenge overview 고양이가 방해물을 피해 옥상으로 올라갈 수 있도록 도와주세요!
 플래그 형식은 DH{…} 입니다.
-int PrintBanner() { return puts( &#34; .-.\n&#34; &#34; \\ \\\n&#34; &#34; \\ \\\n&#34; &#34; | |\n&#34; &#34; | |\n&#34; &#34; /\\---/\\ _,---._ | |\n&#34; &#34; /^ ^ \\,&#39; `. ;\n&#34; &#34; ( O O ) ;\n&#34; &#34; `.=o=__,&#39; \\\n&#34; &#34; / _,--.__ \\\n&#34; &#34; / _ ) ,&#39; `-. `-. \\\n&#34; &#34; / ,&#39; / ,&#39; \\ \\ \\ \\\n&#34; &#34; / / / ,&#39; (,_)(,_)\n&#34; &#34; (,; (,,) jrei\n&#34;); } unsigned __int64 StartGame() { unsigned int v0; // eax char v2; // [rsp&#43;4h] [rbp-7Ch] BYREF char v3; // [rsp&#43;5h] [rbp-7Bh] unsigned __int8 v4; // [rsp&#43;6h] [rbp-7Ah] char v5; // [rsp&#43;7h] [rbp-79h] double v6; // [rsp&#43;8h] [rbp-78h] char v7[32]; // [rsp&#43;10h] [rbp-70h] BYREF char s[72]; // [rsp&#43;30h] [rbp-50h] BYREF unsigned __int64 v9; // [rsp&#43;78h] [rbp-8h] v9 = __readfsqword(0x28u); v0 = time(0); srand(v0); v3 = 0; v4 = 0; puts(aLetTheCatReach); sleep(1u); do { v5 = rand() % 2; do { printf(&#34;left jump=&#39;h&#39;, right jump=&#39;j&#39;: &#34;); __isoc99_scanf(&#34;%c%*c&#34;, &amp;v2); } while ( v2 != &#39;h&#39; &amp;&amp; v2 != &#39;l&#39; ); if ( v3 ) { --v3; &#43;&#43;v4; puts(aTheCatPoweredU); } else { if ( (v2 != &#39;h&#39; || !v5) &amp;&amp; (v2 != &#39;l&#39; || v5 == 1) ) { puts(aTheCatGotStuck); return v9 - __readfsqword(0x28u); } &#43;&#43;v4; puts(aTheCatJumpedSu); } v6 = (double)rand() / 2147483647.0; if ( v6 &lt; 0.1 ) { puts(aTheCatFoundAnd); v3 = 3; } } while ( v4 &lt;= 0x24u ); puts(&#34;your cat has reached the roof!\n&#34;); printf(aLetPeopleKnowY); __isoc99_scanf(&#34;%31s&#34;, v7); snprintf(s, 0x40u, &#34;echo \&#34;%s\&#34; &gt; /tmp/cat_db&#34;, v7); system(s); printf(&#34;goodjob! &#34;); system(&#34;cat /tmp/cat_db&#34;); return v9 - __readfsqword(0x28u); } Identifying the vulnerabilities So, we want to win this little game about a cat jumping places. The branch that decides whether we move forward or lose is this:
+1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 int PrintBanner() { return puts( &#34; .-.\n&#34; &#34; \\ \\\n&#34; &#34; \\ \\\n&#34; &#34; | |\n&#34; &#34; | |\n&#34; &#34; /\\---/\\ _,---._ | |\n&#34; &#34; /^ ^ \\,&#39; `. ;\n&#34; &#34; ( O O ) ;\n&#34; &#34; `.=o=__,&#39; \\\n&#34; &#34; / _,--.__ \\\n&#34; &#34; / _ ) ,&#39; `-. `-. \\\n&#34; &#34; / ,&#39; / ,&#39; \\ \\ \\ \\\n&#34; &#34; / / / ,&#39; (,_)(,_)\n&#34; &#34; (,; (,,) jrei\n&#34;); } 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30 31 32 33 34 35 36 37 38 39 40 41 42 43 44 45 46 47 48 49 50 51 52 53 54 55 56 57 58 59 60 61 unsigned __int64 StartGame() { unsigned int v0; // eax char v2; // [rsp&#43;4h] [rbp-7Ch] BYREF char v3; // [rsp&#43;5h] [rbp-7Bh] unsigned __int8 v4; // [rsp&#43;6h] [rbp-7Ah] char v5; // [rsp&#43;7h] [rbp-79h] double v6; // [rsp&#43;8h] [rbp-78h] char v7[32]; // [rsp&#43;10h] [rbp-70h] BYREF char s[72]; // [rsp&#43;30h] [rbp-50h] BYREF unsigned __int64 v9; // [rsp&#43;78h] [rbp-8h] v9 = __readfsqword(0x28u); v0 = time(0); srand(v0); v3 = 0; v4 = 0; puts(aLetTheCatReach); sleep(1u); do { v5 = rand() % 2; do { printf(&#34;left jump=&#39;h&#39;, right jump=&#39;j&#39;: &#34;); __isoc99_scanf(&#34;%c%*c&#34;, &amp;v2); } while ( v2 != &#39;h&#39; &amp;&amp; v2 != &#39;l&#39; ); if ( v3 ) { --v3; &#43;&#43;v4; puts(aTheCatPoweredU); } else { if ( (v2 != &#39;h&#39; || !v5) &amp;&amp; (v2 != &#39;l&#39; || v5 == 1) ) { puts(aTheCatGotStuck); return v9 - __readfsqword(0x28u); } &#43;&#43;v4; puts(aTheCatJumpedSu); } v6 = (double)rand() / 2147483647.0; if ( v6 &lt; 0.1 ) { puts(aTheCatFoundAnd); v3 = 3; } } while ( v4 &lt;= 0x24u ); puts(&#34;your cat has reached the roof!\n&#34;); printf(aLetPeopleKnowY); __isoc99_scanf(&#34;%31s&#34;, v7); snprintf(s, 0x40u, &#34;echo \&#34;%s\&#34; &gt; /tmp/cat_db&#34;, v7); system(s); printf(&#34;goodjob! &#34;); system(&#34;cat /tmp/cat_db&#34;); return v9 - __readfsqword(0x28u); } Identifying the vulnerabilities So, we want to win this little game about a cat jumping places. The branch that decides whether we move forward or lose is this:
 ...</p>
   </div>
-  <footer class="entry-footer"><span title='2026-05-06 00:00:00 +0000 UTC'>May 6, 2026</span>&nbsp;·&nbsp;<span>4 min</span></footer>
-  <a class="entry-link" aria-label="post link to Dreamhack Cat Jump Writeup" href="https://irinasusca.github.io/writeup-blog/posts/catjump-writeup/"></a>
+  <footer class="entry-footer"><span title='2026-05-06 00:00:00 +0000 UTC'>May 6, 2026</span>&nbsp;·&nbsp;<span>5 min</span></footer>
+  <a class="entry-link" aria-label="post link to Dreamhack Cat Jump Writeup" href="https://irinasusca.github.io/writeup-blog/writeups/catjump-writeup/"></a>
 </article>
 
 <article class="post-entry tag-entry"
@@ -170,7 +173,7 @@ Since we know the seed ourselves, we can get the same value for rand() that the 
 ...</p>
   </div>
   <footer class="entry-footer"><span title='2025-12-28 00:00:00 +0000 UTC'>December 28, 2025</span>&nbsp;·&nbsp;<span>4 min</span></footer>
-  <a class="entry-link" aria-label="post link to CyberEdu offensive-honeypot Writeup" href="https://irinasusca.github.io/writeup-blog/posts/offensivehoneypot-writeup/"></a>
+  <a class="entry-link" aria-label="post link to CyberEdu offensive-honeypot Writeup" href="https://irinasusca.github.io/writeup-blog/writeups/offensivehoneypot-writeup/"></a>
 </article>
 
 <article class="post-entry tag-entry"
@@ -188,12 +191,12 @@ We have a function called by main, let’s call it vuln.
 ...</p>
   </div>
   <footer class="entry-footer"><span title='2025-12-26 00:00:00 +0000 UTC'>December 26, 2025</span>&nbsp;·&nbsp;<span>4 min</span></footer>
-  <a class="entry-link" aria-label="post link to CyberEdu baby-fmt Writeup" href="https://irinasusca.github.io/writeup-blog/posts/babyfmt-writeup/"></a>
+  <a class="entry-link" aria-label="post link to CyberEdu baby-fmt Writeup" href="https://irinasusca.github.io/writeup-blog/writeups/babyfmt-writeup/"></a>
 </article>
     </main>
     
 <footer class="footer">
-        <span>&copy; 2026 <a href="https://irinasusca.github.io/writeup-blog/">Irina&#39;s CTF Writeups</a></span> · 
+        <span>&copy; 2026 <a href="https://irinasusca.github.io/writeup-blog/">irina&#39;s cybersec blog</a></span> · 
 
     <span>
         Powered by
@@ -206,6 +209,7 @@ We have a function called by main, let’s call it vuln.
         <path d="M12 6H0l6-6z" />
     </svg>
 </a>
+  <div id="asciify-bg" aria-hidden="true" data-clear=".page-header" data-fade="false" data-preset="constellation"></div><script type="module" src="/writeup-blog/js/asciify-bg.da2ba3b75520b2cbe5d622ed247ec71e77378a4b97d736decdf8c51dc614ff22.js" integrity="sha256-2iujt1Ugssvl1iLtJH7HHnc3ikuX1zbezfjFHcYU/yI="></script>
 
 <script>
     let menu = document.getElementById('menu');

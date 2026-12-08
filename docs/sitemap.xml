@@ -5,199 +5,214 @@
     <loc>https://irinasusca.github.io/writeup-blog/</loc>
     <lastmod>2026-12-10T00:00:00+00:00</lastmod>
   </url><url>
-    <loc>https://irinasusca.github.io/writeup-blog/posts/</loc>
+    <loc>https://irinasusca.github.io/writeup-blog/writeups/</loc>
     <lastmod>2026-12-10T00:00:00+00:00</lastmod>
   </url><url>
-    <loc>https://irinasusca.github.io/writeup-blog/tags/dreamhack/</loc>
-    <lastmod>2026-05-24T00:00:00+00:00</lastmod>
-  </url><url>
-    <loc>https://irinasusca.github.io/writeup-blog/posts/holymoly-writeup/</loc>
-    <lastmod>2026-05-24T00:00:00+00:00</lastmod>
-  </url><url>
-    <loc>https://irinasusca.github.io/writeup-blog/tags/pwn/</loc>
-    <lastmod>2026-05-24T00:00:00+00:00</lastmod>
-  </url><url>
-    <loc>https://irinasusca.github.io/writeup-blog/tags/</loc>
-    <lastmod>2026-05-24T00:00:00+00:00</lastmod>
-  </url><url>
-    <loc>https://irinasusca.github.io/writeup-blog/posts/fmtstr_bug-writeup/</loc>
-    <lastmod>2026-05-22T00:00:00+00:00</lastmod>
-  </url><url>
-    <loc>https://irinasusca.github.io/writeup-blog/posts/iofile_vtable-writeup/</loc>
-    <lastmod>2026-05-22T00:00:00+00:00</lastmod>
-  </url><url>
-    <loc>https://irinasusca.github.io/writeup-blog/posts/string-writeup/</loc>
-    <lastmod>2026-05-22T00:00:00+00:00</lastmod>
-  </url><url>
-    <loc>https://irinasusca.github.io/writeup-blog/posts/tcachedup-writeup/</loc>
-    <lastmod>2026-05-22T00:00:00+00:00</lastmod>
-  </url><url>
-    <loc>https://irinasusca.github.io/writeup-blog/posts/tcachedup2-writeup/</loc>
-    <lastmod>2026-05-22T00:00:00+00:00</lastmod>
-  </url><url>
-    <loc>https://irinasusca.github.io/writeup-blog/posts/leg2-writeup/</loc>
-    <lastmod>2026-05-21T00:00:00+00:00</lastmod>
-  </url><url>
-    <loc>https://irinasusca.github.io/writeup-blog/posts/findcandy-writeup/</loc>
-    <lastmod>2026-05-20T00:00:00+00:00</lastmod>
-  </url><url>
-    <loc>https://irinasusca.github.io/writeup-blog/posts/secureservice-writeup/</loc>
-    <lastmod>2026-05-20T00:00:00+00:00</lastmod>
-  </url><url>
-    <loc>https://irinasusca.github.io/writeup-blog/posts/xrop-writeup/</loc>
-    <lastmod>2026-05-19T00:00:00+00:00</lastmod>
+    <loc>https://irinasusca.github.io/writeup-blog/research/fsop/</loc>
+    <lastmod>2026-12-08T00:00:00+00:00</lastmod>
   </url><url>
     <loc>https://irinasusca.github.io/writeup-blog/tags/materials/</loc>
-    <lastmod>2026-05-14T00:00:00+00:00</lastmod>
+    <lastmod>2026-12-08T00:00:00+00:00</lastmod>
   </url><url>
-    <loc>https://irinasusca.github.io/writeup-blog/posts/stego/</loc>
-    <lastmod>2026-05-14T00:00:00+00:00</lastmod>
+    <loc>https://irinasusca.github.io/writeup-blog/research/</loc>
+    <lastmod>2026-12-08T00:00:00+00:00</lastmod>
   </url><url>
-    <loc>https://irinasusca.github.io/writeup-blog/posts/cpp_container_1-writeup/</loc>
+    <loc>https://irinasusca.github.io/writeup-blog/tags/</loc>
+    <lastmod>2026-12-08T00:00:00+00:00</lastmod>
+  </url><url>
+    <loc>https://irinasusca.github.io/writeup-blog/research/threadpoolexecutor/</loc>
+    <lastmod>2026-07-31T00:00:00+00:00</lastmod>
+  </url><url>
+    <loc>https://irinasusca.github.io/writeup-blog/research/ssh/</loc>
+    <lastmod>2026-07-08T00:00:00+00:00</lastmod>
+  </url><url>
+    <loc>https://irinasusca.github.io/writeup-blog/tags/dreamhack/</loc>
+    <lastmod>2026-05-25T00:00:00+00:00</lastmod>
+  </url><url>
+    <loc>https://irinasusca.github.io/writeup-blog/writeups/note-writeup/</loc>
+    <lastmod>2026-05-25T00:00:00+00:00</lastmod>
+  </url><url>
+    <loc>https://irinasusca.github.io/writeup-blog/writeups/pwn_patch_1-writeup/</loc>
+    <lastmod>2026-05-25T00:00:00+00:00</lastmod>
+  </url><url>
+    <loc>https://irinasusca.github.io/writeup-blog/tags/pwn/</loc>
+    <lastmod>2026-05-25T00:00:00+00:00</lastmod>
+  </url><url>
+    <loc>https://irinasusca.github.io/writeup-blog/writeups/holymoly-writeup/</loc>
+    <lastmod>2026-05-24T00:00:00+00:00</lastmod>
+  </url><url>
+    <loc>https://irinasusca.github.io/writeup-blog/writeups/fsb-writeup/</loc>
+    <lastmod>2026-05-24T00:00:00+00:00</lastmod>
+  </url><url>
+    <loc>https://irinasusca.github.io/writeup-blog/writeups/fmtstr_bug-writeup/</loc>
+    <lastmod>2026-05-22T00:00:00+00:00</lastmod>
+  </url><url>
+    <loc>https://irinasusca.github.io/writeup-blog/writeups/iofile_vtable-writeup/</loc>
+    <lastmod>2026-05-22T00:00:00+00:00</lastmod>
+  </url><url>
+    <loc>https://irinasusca.github.io/writeup-blog/writeups/string-writeup/</loc>
+    <lastmod>2026-05-22T00:00:00+00:00</lastmod>
+  </url><url>
+    <loc>https://irinasusca.github.io/writeup-blog/writeups/tcachedup-writeup/</loc>
+    <lastmod>2026-05-22T00:00:00+00:00</lastmod>
+  </url><url>
+    <loc>https://irinasusca.github.io/writeup-blog/writeups/tcachedup2-writeup/</loc>
+    <lastmod>2026-05-22T00:00:00+00:00</lastmod>
+  </url><url>
+    <loc>https://irinasusca.github.io/writeup-blog/writeups/leg2-writeup/</loc>
+    <lastmod>2026-05-21T00:00:00+00:00</lastmod>
+  </url><url>
+    <loc>https://irinasusca.github.io/writeup-blog/writeups/findcandy-writeup/</loc>
+    <lastmod>2026-05-20T00:00:00+00:00</lastmod>
+  </url><url>
+    <loc>https://irinasusca.github.io/writeup-blog/writeups/secureservice-writeup/</loc>
+    <lastmod>2026-05-20T00:00:00+00:00</lastmod>
+  </url><url>
+    <loc>https://irinasusca.github.io/writeup-blog/writeups/xrop-writeup/</loc>
+    <lastmod>2026-05-19T00:00:00+00:00</lastmod>
+  </url><url>
+    <loc>https://irinasusca.github.io/writeup-blog/writeups/cpp_container_1-writeup/</loc>
     <lastmod>2026-05-13T00:00:00+00:00</lastmod>
   </url><url>
-    <loc>https://irinasusca.github.io/writeup-blog/posts/cube-writeup/</loc>
+    <loc>https://irinasusca.github.io/writeup-blog/writeups/cube-writeup/</loc>
     <lastmod>2026-05-13T00:00:00+00:00</lastmod>
   </url><url>
-    <loc>https://irinasusca.github.io/writeup-blog/posts/master_canary-writeup/</loc>
+    <loc>https://irinasusca.github.io/writeup-blog/writeups/master_canary-writeup/</loc>
     <lastmod>2026-05-13T00:00:00+00:00</lastmod>
   </url><url>
-    <loc>https://irinasusca.github.io/writeup-blog/posts/pwnlibrary-writeup/</loc>
+    <loc>https://irinasusca.github.io/writeup-blog/writeups/pwnlibrary-writeup/</loc>
     <lastmod>2026-05-13T00:00:00+00:00</lastmod>
   </url><url>
-    <loc>https://irinasusca.github.io/writeup-blog/posts/seaofstack-writeup/</loc>
+    <loc>https://irinasusca.github.io/writeup-blog/writeups/seaofstack-writeup/</loc>
     <lastmod>2026-05-13T00:00:00+00:00</lastmod>
   </url><url>
-    <loc>https://irinasusca.github.io/writeup-blog/posts/basic_heap_overflow-writeup/</loc>
+    <loc>https://irinasusca.github.io/writeup-blog/writeups/basic_heap_overflow-writeup/</loc>
     <lastmod>2026-05-12T00:00:00+00:00</lastmod>
   </url><url>
-    <loc>https://irinasusca.github.io/writeup-blog/posts/bypass_seccomp-writeup/</loc>
+    <loc>https://irinasusca.github.io/writeup-blog/writeups/bypass_seccomp-writeup/</loc>
     <lastmod>2026-05-12T00:00:00+00:00</lastmod>
   </url><url>
-    <loc>https://irinasusca.github.io/writeup-blog/posts/fho-writeup/</loc>
+    <loc>https://irinasusca.github.io/writeup-blog/writeups/fho-writeup/</loc>
     <lastmod>2026-05-12T00:00:00+00:00</lastmod>
   </url><url>
     <loc>https://irinasusca.github.io/writeup-blog/tags/cyberedu/</loc>
     <lastmod>2026-05-11T00:00:00+00:00</lastmod>
   </url><url>
-    <loc>https://irinasusca.github.io/writeup-blog/posts/babyheap-writeup/</loc>
+    <loc>https://irinasusca.github.io/writeup-blog/writeups/babyheap-writeup/</loc>
     <lastmod>2026-05-11T00:00:00+00:00</lastmod>
   </url><url>
     <loc>https://irinasusca.github.io/writeup-blog/tags/heap/</loc>
     <lastmod>2026-05-11T00:00:00+00:00</lastmod>
   </url><url>
-    <loc>https://irinasusca.github.io/writeup-blog/posts/arm/</loc>
+    <loc>https://irinasusca.github.io/writeup-blog/research/arm/</loc>
     <lastmod>2026-05-10T00:00:00+00:00</lastmod>
   </url><url>
-    <loc>https://irinasusca.github.io/writeup-blog/posts/armtraininglast-writeup/</loc>
+    <loc>https://irinasusca.github.io/writeup-blog/writeups/armtraininglast-writeup/</loc>
     <lastmod>2026-05-10T00:00:00+00:00</lastmod>
   </url><url>
-    <loc>https://irinasusca.github.io/writeup-blog/posts/armop-writeup/</loc>
+    <loc>https://irinasusca.github.io/writeup-blog/writeups/armop-writeup/</loc>
     <lastmod>2026-05-10T00:00:00+00:00</lastmod>
   </url><url>
-    <loc>https://irinasusca.github.io/writeup-blog/posts/xorboard-writeup/</loc>
+    <loc>https://irinasusca.github.io/writeup-blog/writeups/xorboard-writeup/</loc>
     <lastmod>2026-05-10T00:00:00+00:00</lastmod>
   </url><url>
-    <loc>https://irinasusca.github.io/writeup-blog/posts/blindsc-writeup/</loc>
+    <loc>https://irinasusca.github.io/writeup-blog/writeups/blindsc-writeup/</loc>
     <lastmod>2026-05-09T00:00:00+00:00</lastmod>
   </url><url>
-    <loc>https://irinasusca.github.io/writeup-blog/posts/monsterslayer-writeup/</loc>
+    <loc>https://irinasusca.github.io/writeup-blog/writeups/monsterslayer-writeup/</loc>
     <lastmod>2026-05-09T00:00:00+00:00</lastmod>
   </url><url>
-    <loc>https://irinasusca.github.io/writeup-blog/posts/p_rho-writeup/</loc>
+    <loc>https://irinasusca.github.io/writeup-blog/writeups/p_rho-writeup/</loc>
     <lastmod>2026-05-09T00:00:00+00:00</lastmod>
   </url><url>
-    <loc>https://irinasusca.github.io/writeup-blog/posts/revshell/</loc>
+    <loc>https://irinasusca.github.io/writeup-blog/research/revshell/</loc>
     <lastmod>2026-05-09T00:00:00+00:00</lastmod>
   </url><url>
-    <loc>https://irinasusca.github.io/writeup-blog/posts/tunneling/</loc>
+    <loc>https://irinasusca.github.io/writeup-blog/research/tunneling/</loc>
     <lastmod>2026-05-09T00:00:00+00:00</lastmod>
   </url><url>
-    <loc>https://irinasusca.github.io/writeup-blog/posts/environ-writeup/</loc>
+    <loc>https://irinasusca.github.io/writeup-blog/writeups/environ-writeup/</loc>
     <lastmod>2026-05-08T00:00:00+00:00</lastmod>
   </url><url>
-    <loc>https://irinasusca.github.io/writeup-blog/posts/cpp_type_confustion-writeup/</loc>
+    <loc>https://irinasusca.github.io/writeup-blog/writeups/cpp_type_confustion-writeup/</loc>
     <lastmod>2026-05-08T00:00:00+00:00</lastmod>
   </url><url>
-    <loc>https://irinasusca.github.io/writeup-blog/posts/rtl-writeup/</loc>
+    <loc>https://irinasusca.github.io/writeup-blog/writeups/rtl-writeup/</loc>
     <lastmod>2026-05-08T00:00:00+00:00</lastmod>
   </url><url>
-    <loc>https://irinasusca.github.io/writeup-blog/posts/send_sig-writeup/</loc>
+    <loc>https://irinasusca.github.io/writeup-blog/writeups/send_sig-writeup/</loc>
     <lastmod>2026-05-08T00:00:00+00:00</lastmod>
   </url><url>
-    <loc>https://irinasusca.github.io/writeup-blog/posts/structperson_t-writeup/</loc>
+    <loc>https://irinasusca.github.io/writeup-blog/writeups/structperson_t-writeup/</loc>
     <lastmod>2026-05-08T00:00:00+00:00</lastmod>
   </url><url>
-    <loc>https://irinasusca.github.io/writeup-blog/posts/nomov-writeup/</loc>
+    <loc>https://irinasusca.github.io/writeup-blog/writeups/nomov-writeup/</loc>
     <lastmod>2026-05-07T00:00:00+00:00</lastmod>
   </url><url>
-    <loc>https://irinasusca.github.io/writeup-blog/posts/awesomebasics-writeup/</loc>
+    <loc>https://irinasusca.github.io/writeup-blog/writeups/awesomebasics-writeup/</loc>
     <lastmod>2026-05-06T00:00:00+00:00</lastmod>
   </url><url>
-    <loc>https://irinasusca.github.io/writeup-blog/posts/catjump-writeup/</loc>
+    <loc>https://irinasusca.github.io/writeup-blog/writeups/catjump-writeup/</loc>
     <lastmod>2026-05-06T00:00:00+00:00</lastmod>
   </url><url>
-    <loc>https://irinasusca.github.io/writeup-blog/posts/cherry-writeup/</loc>
+    <loc>https://irinasusca.github.io/writeup-blog/writeups/cherry-writeup/</loc>
     <lastmod>2026-05-06T00:00:00+00:00</lastmod>
   </url><url>
-    <loc>https://irinasusca.github.io/writeup-blog/posts/cpp_string-writeup/</loc>
+    <loc>https://irinasusca.github.io/writeup-blog/writeups/cpp_string-writeup/</loc>
     <lastmod>2026-05-06T00:00:00+00:00</lastmod>
   </url><url>
-    <loc>https://irinasusca.github.io/writeup-blog/posts/mmapped-writeup/</loc>
+    <loc>https://irinasusca.github.io/writeup-blog/writeups/mmapped-writeup/</loc>
     <lastmod>2026-05-06T00:00:00+00:00</lastmod>
   </url><url>
-    <loc>https://irinasusca.github.io/writeup-blog/posts/rao-writeup/</loc>
+    <loc>https://irinasusca.github.io/writeup-blog/writeups/rao-writeup/</loc>
     <lastmod>2026-05-06T00:00:00+00:00</lastmod>
   </url><url>
-    <loc>https://irinasusca.github.io/writeup-blog/posts/r2s-writeup/</loc>
+    <loc>https://irinasusca.github.io/writeup-blog/writeups/r2s-writeup/</loc>
     <lastmod>2026-05-06T00:00:00+00:00</lastmod>
   </url><url>
     <loc>https://irinasusca.github.io/writeup-blog/tags/random/</loc>
     <lastmod>2026-05-06T00:00:00+00:00</lastmod>
   </url><url>
-    <loc>https://irinasusca.github.io/writeup-blog/posts/basic_exploitation_000-writeup/</loc>
+    <loc>https://irinasusca.github.io/writeup-blog/writeups/basic_exploitation_000-writeup/</loc>
     <lastmod>2026-05-05T00:00:00+00:00</lastmod>
   </url><url>
-    <loc>https://irinasusca.github.io/writeup-blog/posts/basic_rop_x64-writeup/</loc>
+    <loc>https://irinasusca.github.io/writeup-blog/writeups/basic_rop_x64-writeup/</loc>
     <lastmod>2026-05-05T00:00:00+00:00</lastmod>
   </url><url>
-    <loc>https://irinasusca.github.io/writeup-blog/posts/basic_rop_x86-writeup/</loc>
+    <loc>https://irinasusca.github.io/writeup-blog/writeups/basic_rop_x86-writeup/</loc>
     <lastmod>2026-05-05T00:00:00+00:00</lastmod>
   </url><url>
-    <loc>https://irinasusca.github.io/writeup-blog/posts/rop-writeup/</loc>
+    <loc>https://irinasusca.github.io/writeup-blog/writeups/rop-writeup/</loc>
     <lastmod>2026-05-05T00:00:00+00:00</lastmod>
   </url><url>
-    <loc>https://irinasusca.github.io/writeup-blog/posts/shell_basic-writeup/</loc>
+    <loc>https://irinasusca.github.io/writeup-blog/writeups/shell_basic-writeup/</loc>
     <lastmod>2026-05-05T00:00:00+00:00</lastmod>
   </url><url>
-    <loc>https://irinasusca.github.io/writeup-blog/posts/sint-writeup/</loc>
+    <loc>https://irinasusca.github.io/writeup-blog/writeups/sint-writeup/</loc>
     <lastmod>2026-05-05T00:00:00+00:00</lastmod>
   </url><url>
-    <loc>https://irinasusca.github.io/writeup-blog/posts/volatility/</loc>
-    <lastmod>2026-05-05T00:00:00+00:00</lastmod>
-  </url><url>
-    <loc>https://irinasusca.github.io/writeup-blog/posts/base64encoder-writeup/</loc>
+    <loc>https://irinasusca.github.io/writeup-blog/writeups/base64encoder-writeup/</loc>
     <lastmod>2026-05-04T00:00:00+00:00</lastmod>
   </url><url>
-    <loc>https://irinasusca.github.io/writeup-blog/posts/out_of_bound-writeup/</loc>
+    <loc>https://irinasusca.github.io/writeup-blog/writeups/out_of_bound-writeup/</loc>
     <lastmod>2026-05-04T00:00:00+00:00</lastmod>
   </url><url>
-    <loc>https://irinasusca.github.io/writeup-blog/posts/minipwn-writeup/</loc>
+    <loc>https://irinasusca.github.io/writeup-blog/writeups/minipwn-writeup/</loc>
     <lastmod>2026-05-02T00:00:00+00:00</lastmod>
   </url><url>
-    <loc>https://irinasusca.github.io/writeup-blog/posts/babyrop-writeup/</loc>
+    <loc>https://irinasusca.github.io/writeup-blog/writeups/babyrop-writeup/</loc>
     <lastmod>2026-05-01T00:00:00+00:00</lastmod>
   </url><url>
-    <loc>https://irinasusca.github.io/writeup-blog/posts/pwn1-writeup/</loc>
+    <loc>https://irinasusca.github.io/writeup-blog/writeups/pwn1-writeup/</loc>
     <lastmod>2026-05-01T00:00:00+00:00</lastmod>
   </url><url>
-    <loc>https://irinasusca.github.io/writeup-blog/posts/pwn2-writeup/</loc>
+    <loc>https://irinasusca.github.io/writeup-blog/writeups/pwn2-writeup/</loc>
     <lastmod>2026-05-01T00:00:00+00:00</lastmod>
   </url><url>
-    <loc>https://irinasusca.github.io/writeup-blog/posts/pwn/</loc>
+    <loc>https://irinasusca.github.io/writeup-blog/research/pwn/</loc>
     <lastmod>2026-05-01T00:00:00+00:00</lastmod>
   </url><url>
-    <loc>https://irinasusca.github.io/writeup-blog/posts/javascriptkiddie-writeup/</loc>
+    <loc>https://irinasusca.github.io/writeup-blog/writeups/javascriptkiddie-writeup/</loc>
     <lastmod>2026-04-29T00:00:00+00:00</lastmod>
   </url><url>
     <loc>https://irinasusca.github.io/writeup-blog/tags/picoctf/</loc>
@@ -206,154 +221,154 @@
     <loc>https://irinasusca.github.io/writeup-blog/tags/web/</loc>
     <lastmod>2026-04-29T00:00:00+00:00</lastmod>
   </url><url>
-    <loc>https://irinasusca.github.io/writeup-blog/posts/fixpwnversion/</loc>
+    <loc>https://irinasusca.github.io/writeup-blog/research/fixpwnversion/</loc>
     <lastmod>2026-04-23T00:00:00+00:00</lastmod>
   </url><url>
-    <loc>https://irinasusca.github.io/writeup-blog/posts/gef/</loc>
+    <loc>https://irinasusca.github.io/writeup-blog/research/gef/</loc>
     <lastmod>2026-04-23T00:00:00+00:00</lastmod>
   </url><url>
-    <loc>https://irinasusca.github.io/writeup-blog/posts/binarygauntlet-writeup/</loc>
+    <loc>https://irinasusca.github.io/writeup-blog/writeups/binarygauntlet-writeup/</loc>
     <lastmod>2026-04-23T00:00:00+00:00</lastmod>
   </url><url>
-    <loc>https://irinasusca.github.io/writeup-blog/posts/startupcompany-writeup/</loc>
+    <loc>https://irinasusca.github.io/writeup-blog/writeups/startupcompany-writeup/</loc>
     <lastmod>2026-04-22T00:00:00+00:00</lastmod>
   </url><url>
-    <loc>https://irinasusca.github.io/writeup-blog/posts/3v@l-writeup/</loc>
+    <loc>https://irinasusca.github.io/writeup-blog/writeups/3v@l-writeup/</loc>
     <lastmod>2026-04-20T00:00:00+00:00</lastmod>
   </url><url>
-    <loc>https://irinasusca.github.io/writeup-blog/posts/byp4ss3d-writeup/</loc>
+    <loc>https://irinasusca.github.io/writeup-blog/writeups/byp4ss3d-writeup/</loc>
     <lastmod>2026-04-20T00:00:00+00:00</lastmod>
   </url><url>
-    <loc>https://irinasusca.github.io/writeup-blog/posts/credentialstuffing-writeup/</loc>
+    <loc>https://irinasusca.github.io/writeup-blog/writeups/credentialstuffing-writeup/</loc>
     <lastmod>2026-04-20T00:00:00+00:00</lastmod>
   </url><url>
-    <loc>https://irinasusca.github.io/writeup-blog/posts/foolthelockout-writeup/</loc>
+    <loc>https://irinasusca.github.io/writeup-blog/writeups/foolthelockout-writeup/</loc>
     <lastmod>2026-04-20T00:00:00+00:00</lastmod>
   </url><url>
-    <loc>https://irinasusca.github.io/writeup-blog/posts/hashgate-writeup/</loc>
+    <loc>https://irinasusca.github.io/writeup-blog/writeups/hashgate-writeup/</loc>
     <lastmod>2026-04-20T00:00:00+00:00</lastmod>
   </url><url>
-    <loc>https://irinasusca.github.io/writeup-blog/posts/javacodeanalysis-writeup/</loc>
+    <loc>https://irinasusca.github.io/writeup-blog/writeups/javacodeanalysis-writeup/</loc>
     <lastmod>2026-04-20T00:00:00+00:00</lastmod>
   </url><url>
-    <loc>https://irinasusca.github.io/writeup-blog/posts/nosqlinjection-writeup/</loc>
+    <loc>https://irinasusca.github.io/writeup-blog/writeups/nosqlinjection-writeup/</loc>
     <lastmod>2026-04-20T00:00:00+00:00</lastmod>
   </url><url>
-    <loc>https://irinasusca.github.io/writeup-blog/posts/northsouth-writeup/</loc>
+    <loc>https://irinasusca.github.io/writeup-blog/writeups/northsouth-writeup/</loc>
     <lastmod>2026-04-20T00:00:00+00:00</lastmod>
   </url><url>
-    <loc>https://irinasusca.github.io/writeup-blog/posts/secretbox-writeup/</loc>
+    <loc>https://irinasusca.github.io/writeup-blog/writeups/secretbox-writeup/</loc>
     <lastmod>2026-04-20T00:00:00+00:00</lastmod>
   </url><url>
-    <loc>https://irinasusca.github.io/writeup-blog/posts/http/</loc>
+    <loc>https://irinasusca.github.io/writeup-blog/research/http/</loc>
     <lastmod>2026-04-16T00:00:00+00:00</lastmod>
   </url><url>
-    <loc>https://irinasusca.github.io/writeup-blog/posts/crackthegate-writeup/</loc>
+    <loc>https://irinasusca.github.io/writeup-blog/writeups/crackthegate-writeup/</loc>
     <lastmod>2026-04-16T00:00:00+00:00</lastmod>
   </url><url>
-    <loc>https://irinasusca.github.io/writeup-blog/posts/sqlmap-writeup/</loc>
+    <loc>https://irinasusca.github.io/writeup-blog/writeups/sqlmap-writeup/</loc>
     <lastmod>2026-04-16T00:00:00+00:00</lastmod>
   </url><url>
-    <loc>https://irinasusca.github.io/writeup-blog/posts/findme-writeup/</loc>
+    <loc>https://irinasusca.github.io/writeup-blog/writeups/findme-writeup/</loc>
     <lastmod>2026-04-15T00:00:00+00:00</lastmod>
   </url><url>
-    <loc>https://irinasusca.github.io/writeup-blog/posts/trickster-writeup/</loc>
+    <loc>https://irinasusca.github.io/writeup-blog/writeups/trickster-writeup/</loc>
     <lastmod>2026-04-15T00:00:00+00:00</lastmod>
   </url><url>
-    <loc>https://irinasusca.github.io/writeup-blog/posts/jauth-writeup/</loc>
+    <loc>https://irinasusca.github.io/writeup-blog/writeups/jauth-writeup/</loc>
     <lastmod>2026-04-14T00:00:00+00:00</lastmod>
   </url><url>
-    <loc>https://irinasusca.github.io/writeup-blog/posts/superserial-writeup/</loc>
+    <loc>https://irinasusca.github.io/writeup-blog/writeups/superserial-writeup/</loc>
     <lastmod>2026-04-14T00:00:00+00:00</lastmod>
   </url><url>
-    <loc>https://irinasusca.github.io/writeup-blog/posts/nofa-writeup/</loc>
+    <loc>https://irinasusca.github.io/writeup-blog/writeups/nofa-writeup/</loc>
     <lastmod>2026-04-09T00:00:00+00:00</lastmod>
   </url><url>
-    <loc>https://irinasusca.github.io/writeup-blog/posts/picocookies-writeup/</loc>
+    <loc>https://irinasusca.github.io/writeup-blog/writeups/picocookies-writeup/</loc>
     <lastmod>2026-04-03T00:00:00+00:00</lastmod>
   </url><url>
-    <loc>https://irinasusca.github.io/writeup-blog/posts/someassemblyrequired-writeup/</loc>
+    <loc>https://irinasusca.github.io/writeup-blog/writeups/someassemblyrequired-writeup/</loc>
     <lastmod>2026-04-02T00:00:00+00:00</lastmod>
   </url><url>
-    <loc>https://irinasusca.github.io/writeup-blog/posts/clientsideagain-writeup/</loc>
+    <loc>https://irinasusca.github.io/writeup-blog/writeups/clientsideagain-writeup/</loc>
     <lastmod>2026-04-01T00:00:00+00:00</lastmod>
   </url><url>
-    <loc>https://irinasusca.github.io/writeup-blog/posts/forbiddenpaths-writeup/</loc>
+    <loc>https://irinasusca.github.io/writeup-blog/writeups/forbiddenpaths-writeup/</loc>
     <lastmod>2026-04-01T00:00:00+00:00</lastmod>
   </url><url>
-    <loc>https://irinasusca.github.io/writeup-blog/posts/irishnamerepo-writeup/</loc>
+    <loc>https://irinasusca.github.io/writeup-blog/writeups/irishnamerepo-writeup/</loc>
     <lastmod>2026-04-01T00:00:00+00:00</lastmod>
   </url><url>
-    <loc>https://irinasusca.github.io/writeup-blog/posts/webgauntlet2-writeup/</loc>
+    <loc>https://irinasusca.github.io/writeup-blog/writeups/webgauntlet2-writeup/</loc>
     <lastmod>2026-04-01T00:00:00+00:00</lastmod>
   </url><url>
-    <loc>https://irinasusca.github.io/writeup-blog/posts/nosql/</loc>
+    <loc>https://irinasusca.github.io/writeup-blog/research/nosql/</loc>
     <lastmod>2026-03-31T00:00:00+00:00</lastmod>
   </url><url>
-    <loc>https://irinasusca.github.io/writeup-blog/posts/jawt-writeup/</loc>
+    <loc>https://irinasusca.github.io/writeup-blog/writeups/jawt-writeup/</loc>
     <lastmod>2026-03-31T00:00:00+00:00</lastmod>
   </url><url>
-    <loc>https://irinasusca.github.io/writeup-blog/posts/webgauntlet-writeup/</loc>
+    <loc>https://irinasusca.github.io/writeup-blog/writeups/webgauntlet-writeup/</loc>
     <lastmod>2026-03-31T00:00:00+00:00</lastmod>
   </url><url>
-    <loc>https://irinasusca.github.io/writeup-blog/posts/sql/</loc>
+    <loc>https://irinasusca.github.io/writeup-blog/research/sql/</loc>
     <lastmod>2026-03-31T00:00:00+00:00</lastmod>
   </url><url>
-    <loc>https://irinasusca.github.io/writeup-blog/posts/itsmybirthday-writeup/</loc>
+    <loc>https://irinasusca.github.io/writeup-blog/writeups/itsmybirthday-writeup/</loc>
     <lastmod>2026-03-30T00:00:00+00:00</lastmod>
   </url><url>
-    <loc>https://irinasusca.github.io/writeup-blog/posts/casualdefence-writeup/</loc>
+    <loc>https://irinasusca.github.io/writeup-blog/writeups/casualdefence-writeup/</loc>
     <lastmod>2026-03-29T00:00:00+00:00</lastmod>
   </url><url>
-    <loc>https://irinasusca.github.io/writeup-blog/posts/ffuf/</loc>
+    <loc>https://irinasusca.github.io/writeup-blog/research/ffuf/</loc>
     <lastmod>2026-03-12T00:00:00+00:00</lastmod>
   </url><url>
-    <loc>https://irinasusca.github.io/writeup-blog/posts/php/</loc>
+    <loc>https://irinasusca.github.io/writeup-blog/research/php/</loc>
     <lastmod>2026-03-12T00:00:00+00:00</lastmod>
   </url><url>
     <loc>https://irinasusca.github.io/writeup-blog/tags/buffer-overflow/</loc>
     <lastmod>2026-03-10T00:00:00+00:00</lastmod>
   </url><url>
-    <loc>https://irinasusca.github.io/writeup-blog/posts/merrycemetery-writeup/</loc>
+    <loc>https://irinasusca.github.io/writeup-blog/writeups/merrycemetery-writeup/</loc>
     <lastmod>2026-03-10T00:00:00+00:00</lastmod>
   </url><url>
     <loc>https://irinasusca.github.io/writeup-blog/tags/ctf/</loc>
     <lastmod>2026-03-09T00:00:00+00:00</lastmod>
   </url><url>
-    <loc>https://irinasusca.github.io/writeup-blog/posts/unr-2026/</loc>
+    <loc>https://irinasusca.github.io/writeup-blog/writeups/unr-2026/</loc>
     <lastmod>2026-03-09T00:00:00+00:00</lastmod>
   </url><url>
-    <loc>https://irinasusca.github.io/writeup-blog/posts/pyenv/</loc>
+    <loc>https://irinasusca.github.io/writeup-blog/research/pyenv/</loc>
     <lastmod>2026-03-05T00:00:00+00:00</lastmod>
   </url><url>
-    <loc>https://irinasusca.github.io/writeup-blog/posts/unr-2025/</loc>
+    <loc>https://irinasusca.github.io/writeup-blog/writeups/unr-2025/</loc>
     <lastmod>2026-03-04T00:00:00+00:00</lastmod>
   </url><url>
-    <loc>https://irinasusca.github.io/writeup-blog/posts/uvt/</loc>
+    <loc>https://irinasusca.github.io/writeup-blog/writeups/uvt/</loc>
     <lastmod>2026-02-28T00:00:00+00:00</lastmod>
   </url><url>
-    <loc>https://irinasusca.github.io/writeup-blog/posts/rocsc2026/</loc>
+    <loc>https://irinasusca.github.io/writeup-blog/writeups/rocsc2026/</loc>
     <lastmod>2026-02-23T00:00:00+00:00</lastmod>
   </url><url>
-    <loc>https://irinasusca.github.io/writeup-blog/posts/badimg-writeup/</loc>
+    <loc>https://irinasusca.github.io/writeup-blog/writeups/badimg-writeup/</loc>
     <lastmod>2026-02-18T00:00:00+00:00</lastmod>
   </url><url>
-    <loc>https://irinasusca.github.io/writeup-blog/posts/exfill-writeup/</loc>
+    <loc>https://irinasusca.github.io/writeup-blog/writeups/exfill-writeup/</loc>
     <lastmod>2026-02-13T00:00:00+00:00</lastmod>
   </url><url>
     <loc>https://irinasusca.github.io/writeup-blog/tags/network/</loc>
     <lastmod>2026-02-13T00:00:00+00:00</lastmod>
   </url><url>
-    <loc>https://irinasusca.github.io/writeup-blog/posts/onlineencryption-writeup/</loc>
+    <loc>https://irinasusca.github.io/writeup-blog/writeups/onlineencryption-writeup/</loc>
     <lastmod>2026-02-11T00:00:00+00:00</lastmod>
   </url><url>
-    <loc>https://irinasusca.github.io/writeup-blog/posts/injective-writeup/</loc>
+    <loc>https://irinasusca.github.io/writeup-blog/writeups/injective-writeup/</loc>
     <lastmod>2026-02-10T00:00:00+00:00</lastmod>
   </url><url>
-    <loc>https://irinasusca.github.io/writeup-blog/posts/universalstudioboss-writeup/</loc>
+    <loc>https://irinasusca.github.io/writeup-blog/writeups/universalstudioboss-writeup/</loc>
     <lastmod>2026-02-10T00:00:00+00:00</lastmod>
   </url><url>
-    <loc>https://irinasusca.github.io/writeup-blog/posts/universe-writeup/</loc>
+    <loc>https://irinasusca.github.io/writeup-blog/writeups/universe-writeup/</loc>
     <lastmod>2026-02-10T00:00:00+00:00</lastmod>
   </url><url>
     <loc>https://irinasusca.github.io/writeup-blog/tags/misc/</loc>
@@ -362,25 +377,25 @@
     <loc>https://irinasusca.github.io/writeup-blog/tags/ml/ai/</loc>
     <lastmod>2026-02-10T00:00:00+00:00</lastmod>
   </url><url>
-    <loc>https://irinasusca.github.io/writeup-blog/posts/usualtraffic-writeup/</loc>
+    <loc>https://irinasusca.github.io/writeup-blog/writeups/usualtraffic-writeup/</loc>
     <lastmod>2026-02-06T00:00:00+00:00</lastmod>
   </url><url>
-    <loc>https://irinasusca.github.io/writeup-blog/posts/crossorzero-writeup/</loc>
+    <loc>https://irinasusca.github.io/writeup-blog/writeups/crossorzero-writeup/</loc>
     <lastmod>2026-02-05T00:00:00+00:00</lastmod>
   </url><url>
-    <loc>https://irinasusca.github.io/writeup-blog/posts/eastgrandma-writeup/</loc>
+    <loc>https://irinasusca.github.io/writeup-blog/writeups/eastgrandma-writeup/</loc>
     <lastmod>2026-02-05T00:00:00+00:00</lastmod>
   </url><url>
-    <loc>https://irinasusca.github.io/writeup-blog/posts/packetsnatchers-writeup/</loc>
+    <loc>https://irinasusca.github.io/writeup-blog/writeups/packetsnatchers-writeup/</loc>
     <lastmod>2026-02-05T00:00:00+00:00</lastmod>
   </url><url>
     <loc>https://irinasusca.github.io/writeup-blog/tags/forensics/</loc>
     <lastmod>2026-02-05T00:00:00+00:00</lastmod>
   </url><url>
-    <loc>https://irinasusca.github.io/writeup-blog/posts/asmadventure-writeup/</loc>
+    <loc>https://irinasusca.github.io/writeup-blog/writeups/asmadventure-writeup/</loc>
     <lastmod>2026-02-04T00:00:00+00:00</lastmod>
   </url><url>
-    <loc>https://irinasusca.github.io/writeup-blog/posts/montgomery-writeup/</loc>
+    <loc>https://irinasusca.github.io/writeup-blog/writeups/montgomery-writeup/</loc>
     <lastmod>2026-02-04T00:00:00+00:00</lastmod>
   </url><url>
     <loc>https://irinasusca.github.io/writeup-blog/tags/format-string/</loc>
@@ -389,184 +404,181 @@
     <loc>https://irinasusca.github.io/writeup-blog/tags/rev/</loc>
     <lastmod>2026-02-04T00:00:00+00:00</lastmod>
   </url><url>
-    <loc>https://irinasusca.github.io/writeup-blog/posts/biscuiti-writeup/</loc>
+    <loc>https://irinasusca.github.io/writeup-blog/writeups/biscuiti-writeup/</loc>
     <lastmod>2026-02-03T00:00:00+00:00</lastmod>
   </url><url>
-    <loc>https://irinasusca.github.io/writeup-blog/posts/privatecoms-writeup/</loc>
+    <loc>https://irinasusca.github.io/writeup-blog/writeups/privatecoms-writeup/</loc>
     <lastmod>2026-02-03T00:00:00+00:00</lastmod>
   </url><url>
-    <loc>https://irinasusca.github.io/writeup-blog/posts/dumbdiscord-writeup/</loc>
+    <loc>https://irinasusca.github.io/writeup-blog/writeups/dumbdiscord-writeup/</loc>
     <lastmod>2026-02-02T00:00:00+00:00</lastmod>
   </url><url>
-    <loc>https://irinasusca.github.io/writeup-blog/posts/formula1-writeup/</loc>
+    <loc>https://irinasusca.github.io/writeup-blog/writeups/formula1-writeup/</loc>
     <lastmod>2026-02-02T00:00:00+00:00</lastmod>
   </url><url>
-    <loc>https://irinasusca.github.io/writeup-blog/posts/wireshark/</loc>
+    <loc>https://irinasusca.github.io/writeup-blog/research/wireshark/</loc>
     <lastmod>2026-02-01T00:00:00+00:00</lastmod>
   </url><url>
-    <loc>https://irinasusca.github.io/writeup-blog/posts/imaginethat-writeup/</loc>
+    <loc>https://irinasusca.github.io/writeup-blog/writeups/imaginethat-writeup/</loc>
     <lastmod>2026-01-31T00:00:00+00:00</lastmod>
   </url><url>
-    <loc>https://irinasusca.github.io/writeup-blog/posts/digikey-writeup/</loc>
+    <loc>https://irinasusca.github.io/writeup-blog/writeups/digikey-writeup/</loc>
     <lastmod>2026-01-30T00:00:00+00:00</lastmod>
   </url><url>
-    <loc>https://irinasusca.github.io/writeup-blog/posts/mountain-writeup/</loc>
+    <loc>https://irinasusca.github.io/writeup-blog/writeups/mountain-writeup/</loc>
     <lastmod>2026-01-30T00:00:00+00:00</lastmod>
   </url><url>
-    <loc>https://irinasusca.github.io/writeup-blog/posts/pawnshop-writeup/</loc>
+    <loc>https://irinasusca.github.io/writeup-blog/writeups/pawnshop-writeup/</loc>
     <lastmod>2026-01-30T00:00:00+00:00</lastmod>
   </url><url>
-    <loc>https://irinasusca.github.io/writeup-blog/posts/requests/</loc>
+    <loc>https://irinasusca.github.io/writeup-blog/research/requests/</loc>
     <lastmod>2026-01-30T00:00:00+00:00</lastmod>
   </url><url>
-    <loc>https://irinasusca.github.io/writeup-blog/posts/asttree-writeup/</loc>
+    <loc>https://irinasusca.github.io/writeup-blog/writeups/asttree-writeup/</loc>
     <lastmod>2026-01-29T00:00:00+00:00</lastmod>
   </url><url>
-    <loc>https://irinasusca.github.io/writeup-blog/posts/password-writeup/</loc>
+    <loc>https://irinasusca.github.io/writeup-blog/writeups/password-writeup/</loc>
     <lastmod>2026-01-28T00:00:00+00:00</lastmod>
   </url><url>
-    <loc>https://irinasusca.github.io/writeup-blog/posts/ultracrawl-writeup/</loc>
+    <loc>https://irinasusca.github.io/writeup-blog/writeups/ultracrawl-writeup/</loc>
     <lastmod>2026-01-26T00:00:00+00:00</lastmod>
   </url><url>
-    <loc>https://irinasusca.github.io/writeup-blog/posts/thecode-writeup/</loc>
+    <loc>https://irinasusca.github.io/writeup-blog/writeups/thecode-writeup/</loc>
     <lastmod>2026-01-25T00:00:00+00:00</lastmod>
   </url><url>
-    <loc>https://irinasusca.github.io/writeup-blog/posts/puzzled-writeup/</loc>
+    <loc>https://irinasusca.github.io/writeup-blog/writeups/puzzled-writeup/</loc>
     <lastmod>2026-01-18T00:00:00+00:00</lastmod>
   </url><url>
-    <loc>https://irinasusca.github.io/writeup-blog/posts/jsmagic-writeup/</loc>
+    <loc>https://irinasusca.github.io/writeup-blog/writeups/jsmagic-writeup/</loc>
     <lastmod>2026-01-15T00:00:00+00:00</lastmod>
   </url><url>
-    <loc>https://irinasusca.github.io/writeup-blog/posts/rundown-writeup/</loc>
+    <loc>https://irinasusca.github.io/writeup-blog/writeups/rundown-writeup/</loc>
     <lastmod>2026-01-15T00:00:00+00:00</lastmod>
   </url><url>
-    <loc>https://irinasusca.github.io/writeup-blog/posts/slightlybroken-writeup/</loc>
+    <loc>https://irinasusca.github.io/writeup-blog/writeups/slightlybroken-writeup/</loc>
     <lastmod>2026-01-13T00:00:00+00:00</lastmod>
   </url><url>
-    <loc>https://irinasusca.github.io/writeup-blog/posts/downloaderv1-writeup/</loc>
+    <loc>https://irinasusca.github.io/writeup-blog/writeups/downloaderv1-writeup/</loc>
     <lastmod>2026-01-12T00:00:00+00:00</lastmod>
   </url><url>
-    <loc>https://irinasusca.github.io/writeup-blog/posts/manualreview-writeup/</loc>
+    <loc>https://irinasusca.github.io/writeup-blog/writeups/manualreview-writeup/</loc>
     <lastmod>2026-01-12T00:00:00+00:00</lastmod>
   </url><url>
-    <loc>https://irinasusca.github.io/writeup-blog/posts/brokenlogin-writeup/</loc>
+    <loc>https://irinasusca.github.io/writeup-blog/writeups/brokenlogin-writeup/</loc>
     <lastmod>2026-01-10T00:00:00+00:00</lastmod>
   </url><url>
-    <loc>https://irinasusca.github.io/writeup-blog/posts/filecrawler-writeup/</loc>
+    <loc>https://irinasusca.github.io/writeup-blog/writeups/filecrawler-writeup/</loc>
     <lastmod>2026-01-10T00:00:00+00:00</lastmod>
   </url><url>
-    <loc>https://irinasusca.github.io/writeup-blog/posts/pingstation-writeup/</loc>
+    <loc>https://irinasusca.github.io/writeup-blog/writeups/pingstation-writeup/</loc>
     <lastmod>2026-01-10T00:00:00+00:00</lastmod>
   </url><url>
-    <loc>https://irinasusca.github.io/writeup-blog/posts/jargon-writeup/</loc>
+    <loc>https://irinasusca.github.io/writeup-blog/writeups/jargon-writeup/</loc>
     <lastmod>2026-01-09T00:00:00+00:00</lastmod>
   </url><url>
-    <loc>https://irinasusca.github.io/writeup-blog/posts/mobile/</loc>
+    <loc>https://irinasusca.github.io/writeup-blog/research/serialization/</loc>
     <lastmod>2026-01-08T00:00:00+00:00</lastmod>
   </url><url>
-    <loc>https://irinasusca.github.io/writeup-blog/posts/serialization/</loc>
-    <lastmod>2026-01-08T00:00:00+00:00</lastmod>
-  </url><url>
-    <loc>https://irinasusca.github.io/writeup-blog/posts/reccon-writeup/</loc>
+    <loc>https://irinasusca.github.io/writeup-blog/writeups/reccon-writeup/</loc>
     <lastmod>2026-01-07T00:00:00+00:00</lastmod>
   </url><url>
-    <loc>https://irinasusca.github.io/writeup-blog/posts/cookies-writeup/</loc>
+    <loc>https://irinasusca.github.io/writeup-blog/writeups/cookies-writeup/</loc>
     <lastmod>2026-01-04T00:00:00+00:00</lastmod>
   </url><url>
-    <loc>https://irinasusca.github.io/writeup-blog/posts/off-writeup/</loc>
+    <loc>https://irinasusca.github.io/writeup-blog/writeups/off-writeup/</loc>
     <lastmod>2026-01-04T00:00:00+00:00</lastmod>
   </url><url>
-    <loc>https://irinasusca.github.io/writeup-blog/posts/threadz-writeup/</loc>
+    <loc>https://irinasusca.github.io/writeup-blog/writeups/threadz-writeup/</loc>
     <lastmod>2026-01-04T00:00:00+00:00</lastmod>
   </url><url>
-    <loc>https://irinasusca.github.io/writeup-blog/posts/vm-specs/</loc>
+    <loc>https://irinasusca.github.io/writeup-blog/research/vm-specs/</loc>
     <lastmod>2026-01-04T00:00:00+00:00</lastmod>
   </url><url>
-    <loc>https://irinasusca.github.io/writeup-blog/posts/travel-writeup/</loc>
+    <loc>https://irinasusca.github.io/writeup-blog/writeups/travel-writeup/</loc>
     <lastmod>2026-01-03T00:00:00+00:00</lastmod>
   </url><url>
-    <loc>https://irinasusca.github.io/writeup-blog/posts/secret-writeup/</loc>
+    <loc>https://irinasusca.github.io/writeup-blog/writeups/secret-writeup/</loc>
     <lastmod>2025-12-30T00:00:00+00:00</lastmod>
   </url><url>
-    <loc>https://irinasusca.github.io/writeup-blog/posts/offensivehoneypot-writeup/</loc>
+    <loc>https://irinasusca.github.io/writeup-blog/writeups/offensivehoneypot-writeup/</loc>
     <lastmod>2025-12-28T00:00:00+00:00</lastmod>
   </url><url>
-    <loc>https://irinasusca.github.io/writeup-blog/posts/darkmagic-writeup/</loc>
+    <loc>https://irinasusca.github.io/writeup-blog/writeups/darkmagic-writeup/</loc>
     <lastmod>2025-12-27T00:00:00+00:00</lastmod>
   </url><url>
-    <loc>https://irinasusca.github.io/writeup-blog/posts/getaccess-writeup/</loc>
+    <loc>https://irinasusca.github.io/writeup-blog/writeups/getaccess-writeup/</loc>
     <lastmod>2025-12-27T00:00:00+00:00</lastmod>
   </url><url>
-    <loc>https://irinasusca.github.io/writeup-blog/posts/nulle-writeup/</loc>
+    <loc>https://irinasusca.github.io/writeup-blog/writeups/nulle-writeup/</loc>
     <lastmod>2025-12-27T00:00:00+00:00</lastmod>
   </url><url>
-    <loc>https://irinasusca.github.io/writeup-blog/posts/babyfmt-writeup/</loc>
+    <loc>https://irinasusca.github.io/writeup-blog/writeups/babyfmt-writeup/</loc>
     <lastmod>2025-12-26T00:00:00+00:00</lastmod>
   </url><url>
-    <loc>https://irinasusca.github.io/writeup-blog/posts/aptssh-writeup/</loc>
+    <loc>https://irinasusca.github.io/writeup-blog/writeups/aptssh-writeup/</loc>
     <lastmod>2025-12-23T00:00:00+00:00</lastmod>
   </url><url>
-    <loc>https://irinasusca.github.io/writeup-blog/posts/ropper-writeup/</loc>
+    <loc>https://irinasusca.github.io/writeup-blog/writeups/ropper-writeup/</loc>
     <lastmod>2025-12-22T00:00:00+00:00</lastmod>
   </url><url>
     <loc>https://irinasusca.github.io/writeup-blog/tags/ret2libc/</loc>
     <lastmod>2025-12-22T00:00:00+00:00</lastmod>
   </url><url>
-    <loc>https://irinasusca.github.io/writeup-blog/posts/functioncheck-writeup/</loc>
+    <loc>https://irinasusca.github.io/writeup-blog/writeups/functioncheck-writeup/</loc>
     <lastmod>2025-12-21T00:00:00+00:00</lastmod>
   </url><url>
-    <loc>https://irinasusca.github.io/writeup-blog/posts/canyoujump-writeup/</loc>
+    <loc>https://irinasusca.github.io/writeup-blog/writeups/canyoujump-writeup/</loc>
     <lastmod>2025-12-16T00:00:00+00:00</lastmod>
   </url><url>
-    <loc>https://irinasusca.github.io/writeup-blog/posts/vianuctf-writeup/</loc>
+    <loc>https://irinasusca.github.io/writeup-blog/writeups/vianuctf-writeup/</loc>
     <lastmod>2025-12-16T00:00:00+00:00</lastmod>
   </url><url>
-    <loc>https://irinasusca.github.io/writeup-blog/posts/sketchy-writeup/</loc>
+    <loc>https://irinasusca.github.io/writeup-blog/writeups/sketchy-writeup/</loc>
     <lastmod>2025-12-11T00:00:00+00:00</lastmod>
   </url><url>
     <loc>https://irinasusca.github.io/writeup-blog/tags/canary/</loc>
     <lastmod>2025-12-03T00:00:00+00:00</lastmod>
   </url><url>
-    <loc>https://irinasusca.github.io/writeup-blog/posts/buycooffe-writeup/</loc>
+    <loc>https://irinasusca.github.io/writeup-blog/writeups/buycooffe-writeup/</loc>
     <lastmod>2025-12-03T00:00:00+00:00</lastmod>
   </url><url>
-    <loc>https://irinasusca.github.io/writeup-blog/posts/ftpconsole-writeup/</loc>
+    <loc>https://irinasusca.github.io/writeup-blog/writeups/ftpconsole-writeup/</loc>
     <lastmod>2025-12-03T00:00:00+00:00</lastmod>
   </url><url>
-    <loc>https://irinasusca.github.io/writeup-blog/posts/lost-writeup/</loc>
+    <loc>https://irinasusca.github.io/writeup-blog/writeups/lost-writeup/</loc>
     <lastmod>2025-12-03T00:00:00+00:00</lastmod>
   </url><url>
-    <loc>https://irinasusca.github.io/writeup-blog/posts/stack-writeup/</loc>
+    <loc>https://irinasusca.github.io/writeup-blog/writeups/stack-writeup/</loc>
     <lastmod>2025-12-03T00:00:00+00:00</lastmod>
   </url><url>
-    <loc>https://irinasusca.github.io/writeup-blog/posts/bazooka-writeup/</loc>
+    <loc>https://irinasusca.github.io/writeup-blog/writeups/bazooka-writeup/</loc>
     <lastmod>2025-12-02T00:00:00+00:00</lastmod>
   </url><url>
-    <loc>https://irinasusca.github.io/writeup-blog/posts/heresalibc-writeup/</loc>
+    <loc>https://irinasusca.github.io/writeup-blog/writeups/heresalibc-writeup/</loc>
     <lastmod>2025-11-30T00:00:00+00:00</lastmod>
   </url><url>
-    <loc>https://irinasusca.github.io/writeup-blog/posts/homework-writeup/</loc>
+    <loc>https://irinasusca.github.io/writeup-blog/writeups/homework-writeup/</loc>
     <lastmod>2025-11-27T21:09:36+02:00</lastmod>
   </url><url>
-    <loc>https://irinasusca.github.io/writeup-blog/posts/bufferoverflow3-writeup/</loc>
+    <loc>https://irinasusca.github.io/writeup-blog/writeups/bufferoverflow3-writeup/</loc>
     <lastmod>2025-11-25T21:09:36+02:00</lastmod>
   </url><url>
-    <loc>https://irinasusca.github.io/writeup-blog/posts/ropfu-writeup/</loc>
+    <loc>https://irinasusca.github.io/writeup-blog/writeups/ropfu-writeup/</loc>
     <lastmod>2025-11-24T21:09:36+02:00</lastmod>
   </url><url>
-    <loc>https://irinasusca.github.io/writeup-blog/posts/functionoverwrite-writeup/</loc>
+    <loc>https://irinasusca.github.io/writeup-blog/writeups/functionoverwrite-writeup/</loc>
     <lastmod>2025-11-23T21:08:35+02:00</lastmod>
   </url><url>
-    <loc>https://irinasusca.github.io/writeup-blog/posts/stackcache-writeup/</loc>
+    <loc>https://irinasusca.github.io/writeup-blog/writeups/stackcache-writeup/</loc>
     <lastmod>2025-11-19T21:09:36+02:00</lastmod>
   </url><url>
-    <loc>https://irinasusca.github.io/writeup-blog/posts/babygame02-writeup/</loc>
+    <loc>https://irinasusca.github.io/writeup-blog/writeups/babygame02-writeup/</loc>
     <lastmod>2025-11-19T21:08:35+02:00</lastmod>
   </url><url>
-    <loc>https://irinasusca.github.io/writeup-blog/posts/babygame03-writeup/</loc>
+    <loc>https://irinasusca.github.io/writeup-blog/writeups/babygame03-writeup/</loc>
     <lastmod>2025-11-10T21:08:35+02:00</lastmod>
   </url><url>
-    <loc>https://irinasusca.github.io/writeup-blog/posts/handoff-writeup/</loc>
+    <loc>https://irinasusca.github.io/writeup-blog/writeups/handoff-writeup/</loc>
     <lastmod>2025-11-10T21:08:35+02:00</lastmod>
   </url><url>
     <loc>https://irinasusca.github.io/writeup-blog/categories/</loc>

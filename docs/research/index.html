@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="en" dir="auto" data-theme="auto">
+
+<head><meta charset="utf-8">
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+<meta name="robots" content="index, follow">
+<title>Research &amp; Materials | irina&#39;s cybersec blog</title>
+<meta name="keywords" content="">
+<meta name="description" content="Here are my blog posts, personal notes and cheatsheets.">
+<meta name="author" content="">
+<link rel="canonical" href="https://irinasusca.github.io/writeup-blog/research/">
+<link crossorigin="anonymous" href="/writeup-blog/assets/css/stylesheet.427b4a6be38b5b70a92e829707db877013f0f139cbf9aa539784836cf82725ef.css" integrity="sha256-QntKa&#43;OLW3CpLoKXB9uHcBPw8TnL&#43;apTl4SDbPgnJe8=" rel="preload stylesheet" as="style">
+<link rel="icon" href="https://irinasusca.github.io/writeup-blog/favicon.ico">
+<link rel="icon" type="image/png" sizes="16x16" href="https://irinasusca.github.io/writeup-blog/favicon-16x16.png">
+<link rel="icon" type="image/png" sizes="32x32" href="https://irinasusca.github.io/writeup-blog/favicon-32x32.png">
+<link rel="apple-touch-icon" href="https://irinasusca.github.io/writeup-blog/apple-touch-icon.png">
+<link rel="mask-icon" href="https://irinasusca.github.io/writeup-blog/safari-pinned-tab.svg">
+<meta name="theme-color" content="#2e2e33">
+<meta name="msapplication-TileColor" content="#2e2e33">
+<link rel="alternate" type="application/rss+xml" href="https://irinasusca.github.io/writeup-blog/research/index.xml" title="rss">
+<link rel="alternate" hreflang="en" href="https://irinasusca.github.io/writeup-blog/research/">
+<noscript>
+    <style>
+        #theme-toggle,
+        .top-link {
+            display: none;
+        }
+
+    </style>
+    <style>
+        @media (prefers-color-scheme: dark) {
+            :root {
+                --theme: rgb(29, 30, 32);
+                --entry: rgb(46, 46, 51);
+                --primary: rgb(218, 218, 219);
+                --secondary: rgb(155, 156, 157);
+                --tertiary: rgb(65, 66, 68);
+                --content: rgb(196, 196, 197);
+                --code-block-bg: rgb(46, 46, 51);
+                --code-bg: rgb(55, 56, 62);
+                --border: rgb(51, 51, 51);
+                color-scheme: dark;
+            }
+
+            .list {
+                background: var(--theme);
+            }
+
+            .toc {
+                background: var(--entry);
+            }
+        }
+
+        @media (prefers-color-scheme: light) {
+            .list::-webkit-scrollbar-thumb {
+                border-color: var(--code-bg);
+            }
+        }
+
+    </style>
+</noscript>
+<script>
+    if (localStorage.getItem("pref-theme") === "dark") {
+        document.querySelector("html").dataset.theme = 'dark';
+    } else if (localStorage.getItem("pref-theme") === "light") {
+       document.querySelector("html").dataset.theme = 'light';
+    } else if (window.matchMedia('(prefers-color-scheme: dark)').matches) {
+        document.querySelector("html").dataset.theme = 'dark';
+    } else {
+        document.querySelector("html").dataset.theme = 'light';
+    }
+
+</script><meta property="og:url" content="https://irinasusca.github.io/writeup-blog/research/">
+  <meta property="og:site_name" content="irina&#39;s cybersec blog">
+  <meta property="og:title" content="Research & Materials">
+  <meta property="og:description" content="Here are my blog posts, personal notes and cheatsheets.">
+  <meta property="og:locale" content="en-us">
+  <meta property="og:type" content="website">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Research &amp; Materials">
+<meta name="twitter:description" content="Here are my blog posts, personal notes and cheatsheets.">
+
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position":  1 ,
+      "name": "Research \u0026 Materials",
+      "item": "https://irinasusca.github.io/writeup-blog/research/"
+    }
+  ]
+}
+</script>
+</head>
+<body class="list" id="top">
+    <header class="header">
+    <nav class="nav">
+        <div class="logo">
+            <a href="https://irinasusca.github.io/writeup-blog/" accesskey="h" title="irina&#39;s cybersec blog (Alt + H)">
+                <img src="/writeup-blog/images/art.png" alt="" aria-label="logo"
+                     style="vertical-align:middle; margin-right:8px; display:inline-block;">irina&#39;s cybersec blog</a>
+            <div class="logo-switches">
+                <button id="theme-toggle" accesskey="t" title="(Alt + T)" aria-label="Toggle theme">
+                    <svg id="moon" xmlns="http://www.w3.org/2000/svg" width="24" height="18" viewBox="0 0 24 24"
+                        fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                        stroke-linejoin="round">
+                        <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+                    </svg>
+                    <svg id="sun" xmlns="http://www.w3.org/2000/svg" width="24" height="18" viewBox="0 0 24 24"
+                        fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                        stroke-linejoin="round">
+                        <circle cx="12" cy="12" r="5"></circle>
+                        <line x1="12" y1="1" x2="12" y2="3"></line>
+                        <line x1="12" y1="21" x2="12" y2="23"></line>
+                        <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+                        <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+                        <line x1="1" y1="12" x2="3" y2="12"></line>
+                        <line x1="21" y1="12" x2="23" y2="12"></line>
+                        <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+                        <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+                    </svg>
+                </button>
+            </div>
+        </div>
+        <ul id="menu">
+            <li>
+                <a href="https://irinasusca.github.io/writeup-blog/" title="Home">
+                    <span>Home</span>
+                </a>
+            </li>
+            <li>
+                <a href="https://irinasusca.github.io/writeup-blog/writeups/" title="CTF Writeups">
+                    <span>CTF Writeups</span>
+                </a>
+            </li>
+            <li>
+                <a href="https://irinasusca.github.io/writeup-blog/research/" title="Research">
+                    <span class="active">Research</span>
+                </a>
+            </li>
+            <li>
+                <a href="https://irinasusca.github.io/writeup-blog/search/" title="Search (Alt &#43; /)" accesskey=/>
+                    <span>Search</span>
+                </a>
+            </li>
+        </ul>
+    </nav>
+</header>
+<main class="main"> 
+<header class="page-header">
+  <h1>
+    Research &amp; Materials
+  </h1>
+  <div class="post-description">
+    Here are my blog posts, personal notes and cheatsheets.
+  </div>
+</header>
+<h2 class="hf-heading" id="hf-heading" data-default=""></h2><aside class="hf" id="home-filter" aria-label="Filter posts" hidden>
+
+  <details class="hf-sec" id="hf-tags-block" open>
+    <summary class="hf-title">tags</summary>
+    <div class="hf-cols">
+      <div class="hf-col" id="hf-platforms"  role="group" aria-label="Platform"></div>
+      <div class="hf-col" id="hf-categories" role="group" aria-label="Challenge type"></div>
+      <div class="hf-col" id="hf-subtags"    role="group" aria-label="Topics"></div>
+    </div>
+  </details>
+
+</aside>
+
+<script type="application/json" id="hf-data">{"categories":["pwn","web","rev","misc","forensics","network","crypto","ml/ai"],"defaultCategory":"pwn","items":[{"d":"December 8, 2026","g":["materials"],"r":121,"s":"research","t":"A deep dive into FSOP","u":"/writeup-blog/research/fsop/","x":"Overview I’ve noticed that most of resources on FSOP are scattered across Chinese forums. Not only that, they’re all over the place, and many explanations seem …"},{"d":"July 31, 2026","g":["materials"],"r":4,"s":"research","t":"ThreadPoolExecutor","u":"/writeup-blog/research/threadpoolexecutor/","x":"Why I haven’t seen many people talk about this somehow.\nPreface GIL Python’s Global Interpretor Lock (GIL, it is like a mutex that only allows one thread to …"},{"d":"July 8, 2026","g":["materials"],"r":3,"s":"research","t":"ssh","u":"/writeup-blog/research/ssh/","x":"Why transfering files through ssh, vms.\nset up to start ssh service on linux:\nsudo systemctl start ssh\nto have it enable automatically at boot:\nsudo systemctl …"},{"d":"May 10, 2026","g":["materials"],"r":2,"s":"research","t":"arm","u":"/writeup-blog/research/arm/","x":"Why Why not!\nReferences Read this in-depth tutorial\nThis explains it pretty quickly as well\nAnd here\nAnd this book\nInstallation aarch64 On my kali, all I …"},{"d":"May 9, 2026","g":["materials"],"r":1,"s":"research","t":"tunneling","u":"/writeup-blog/research/tunneling/","x":"Why Sometimes you might find yourself needing a tunnel…\nThese are ALL FREE options, because I refuse to pay actual money for this crap.\nhttp If you need a HTTP …"},{"d":"May 9, 2026","g":["materials"],"r":1,"s":"research","t":"reverse shells","u":"/writeup-blog/research/revshell/","x":"Why I finally ought to learn about these I think\nFor hosting stuff, check out this post.\nFor a bunch of different shells, this website.\nThere are a couple …"},{"d":"May 1, 2026","g":["materials"],"r":14,"s":"research","t":"pwn","u":"/writeup-blog/research/pwn/","x":"Why Finally I’m making a little post about this, because my notes are all over the place.\nIf you’re just starting to learn about this stuff, this guy is a …"},{"d":"April 23, 2026","g":["materials"],"r":2,"s":"research","t":"gef","u":"/writeup-blog/research/gef/","x":"Why I’ve had this on my iPad for months but I think it’s time I write some of this down on this blog as well.\ngef gef (GDB enhanced features) is a set of …"},{"d":"April 23, 2026","g":["materials"],"r":2,"s":"research","t":"Fix binary version","u":"/writeup-blog/research/fixpwnversion/","x":"Why I keep bumping into this stupid problem with binaries, where they provide the libc, but not the ldd. That means you can’t run it locally using it. So you …"},{"d":"April 16, 2026","g":["materials"],"r":1,"s":"research","t":"http","u":"/writeup-blog/research/http/","x":"Why idfk\nheaders Here are some of the headers that I didn’t really have much of a clue about what they actually meant.\nX-Forwarded-For: the originating IP …"},{"d":"March 31, 2026","g":["materials"],"r":5,"s":"research","t":"sql","u":"/writeup-blog/research/sql/","x":"Why SQL injection is a pretty boring subject to me but I ran into it through some pico challenges so I thought I’d make some notes anyways. sqlmap usage is …"},{"d":"March 31, 2026","g":["materials"],"r":1,"s":"research","t":"nosql","u":"/writeup-blog/research/nosql/","x":"Why Why not\nnosql Video.\nUnlike SQL, NoSQL (not only SQL) works without relational tables; It’s often used when you can’t be sure enough about the definite …"},{"d":"March 12, 2026","g":["materials"],"r":2,"s":"research","t":"php","u":"/writeup-blog/research/php/","x":"Why I am so sick and tired of all these php challenges, and I’m just always aimlessly trying crap from the internet without understanding half of it. This ends …"},{"d":"March 12, 2026","g":["materials"],"r":1,"s":"research","t":"ffuf","u":"/writeup-blog/research/ffuf/","x":"Why I realized I don’t know how to use this outside of just specifying a website and a wordlist. Well, here is everything (relevant) it can do.\nffuf Source. …"},{"d":"March 5, 2026","g":["materials"],"r":1,"s":"research","t":"pyenv","u":"/writeup-blog/research/pyenv/","x":"Why I decided to write this after forgetting how to activate my pyenv venv for the third time.\npyenv Source.\nTo view venvs: pyenv virtualenvs\nTo activate venv: …"},{"d":"February 1, 2026","g":["materials"],"r":7,"s":"research","t":"Wireshark, tshark \u0026 sorting","u":"/writeup-blog/research/wireshark/","x":"Why Since this is, sadly, something that needs to be done in order to score points in ctfs, I’m going to cover some things that I feel are important in this …"},{"d":"January 30, 2026","g":["materials"],"r":5,"s":"research","t":"requests library","u":"/writeup-blog/research/requests/","x":"Why Since I actually (sadly) have to learn python myself for the OSC since AIs got banned, I decided it’s time to lay down the foundation of the requests …"},{"d":"January 8, 2026","g":["materials"],"r":6,"s":"research","t":"Serialization and Deserialization","u":"/writeup-blog/research/serialization/","x":"Why I decided to get more into this subject because of the challenge jargon. I was struggling with AIs and it was really getting on my nerves, because I felt I …"},{"d":"January 4, 2026","g":["materials"],"r":3,"s":"research","t":"VMs","u":"/writeup-blog/research/vm-specs/","x":"Why I decided to make a post about VMs and things that I didn’t see people talk much about, especially because of my past experiences with them. I will be …"}],"labels":{"buffer-overflow":"bof","ctf":"ctfs","deep-research":"research","format-string":"fmtstr","picoctf":"pico"},"platforms":["picoctf","cyberedu","dreamhack","ctf"],"readingTime":true,"sections":["research"]}</script>
+<script defer src="/writeup-blog/js/home-filter.c7edfd6285646dbcf0e831205cc4c9ae3852b2d930519d40d78cb587ec71c0de.js"></script>
+<div id="hf-results" hidden></div>
+<div id="hf-default">
+
+<article class="post-entry"
+  data-tags="materials "> 
+  <header class="entry-header">
+    <h2 class="entry-hint-parent">A deep dive into FSOP
+    </h2>
+  </header>
+  <div class="entry-content">
+    <p>Overview I’ve noticed that most of resources on FSOP are scattered across Chinese forums. Not only that, they’re all over the place, and many explanations seem to lack a proper understanding of what’s actually going on inside of a FILE structure. They jump straight to the payload, mostly skipping or guessing what fields and functions of the structure are supposed to do. Justifiably so, considering the best documentation for the internal _IO_FILE structure is comments in the glibc source code :)
+...</p>
+  </div>
+  <footer class="entry-footer"><span title='2026-12-08 00:00:00 +0000 UTC'>December 8, 2026</span>&nbsp;·&nbsp;<span>121 min</span></footer>
+  <a class="entry-link" aria-label="post link to A deep dive into FSOP" href="https://irinasusca.github.io/writeup-blog/research/fsop/"></a>
+</article>
+
+<article class="post-entry"
+  data-tags="materials "> 
+  <header class="entry-header">
+    <h2 class="entry-hint-parent">ThreadPoolExecutor
+    </h2>
+  </header>
+  <div class="entry-content">
+    <p>Why I haven’t seen many people talk about this somehow.
+Preface GIL Python’s Global Interpretor Lock (GIL, it is like a mutex that only allows one thread to hold the control of the Python Interpretor, even in multi-threaded architecture with multiple CPU cores). It solves the problem of variable reference counts (when it reaches zero, the memory is released; this is an alternative to garbage collection), for memory management, which are susceptible to race conditions. Two threads can modify the value of references to a variable simultaneously, which is a big problem.
+...</p>
+  </div>
+  <footer class="entry-footer"><span title='2026-07-31 00:00:00 +0000 UTC'>July 31, 2026</span>&nbsp;·&nbsp;<span>4 min</span></footer>
+  <a class="entry-link" aria-label="post link to ThreadPoolExecutor" href="https://irinasusca.github.io/writeup-blog/research/threadpoolexecutor/"></a>
+</article>
+
+<article class="post-entry"
+  data-tags="materials "> 
+  <header class="entry-header">
+    <h2 class="entry-hint-parent">ssh
+    </h2>
+  </header>
+  <div class="entry-content">
+    <p>Why transfering files through ssh, vms.
+set up to start ssh service on linux:
+sudo systemctl start ssh
+to have it enable automatically at boot:
+sudo systemctl enable ssh
+to check the status of it:
+sudo systemctl status ssh
+connect to connect from another device:
+ssh irina@ip
+this will connect to port 22, exchange cryptograhpic stuff and start an encrypted session.
+transfer (copy) files upload a file:
+scp file.txt irina@ip:location
+...</p>
+  </div>
+  <footer class="entry-footer"><span title='2026-07-08 00:00:00 +0000 UTC'>July 8, 2026</span>&nbsp;·&nbsp;<span>3 min</span></footer>
+  <a class="entry-link" aria-label="post link to ssh" href="https://irinasusca.github.io/writeup-blog/research/ssh/"></a>
+</article>
+
+<article class="post-entry"
+  data-tags="materials "> 
+  <header class="entry-header">
+    <h2 class="entry-hint-parent">arm
+    </h2>
+  </header>
+  <div class="entry-content">
+    <p>Why Why not!
+References Read this in-depth tutorial
+This explains it pretty quickly as well
+And here
+And this book
+Installation aarch64 On my kali, all I managed to install was sudo apt install qemu-user qemu-system-arm gdb-multiarch.
+To run the binary:
+1 qemu-aarch64 ./prob To debug, you must first qemu-aarch64 -g 1234 ./prob. Then, on another terminal:
+1 gdb-multiarch -ex &#34;target remote :1234&#34; It kept crashing for me, so I also had to add these options inside the debugger:
+...</p>
+  </div>
+  <footer class="entry-footer"><span title='2026-05-10 00:00:00 +0000 UTC'>May 10, 2026</span>&nbsp;·&nbsp;<span>2 min</span></footer>
+  <a class="entry-link" aria-label="post link to arm" href="https://irinasusca.github.io/writeup-blog/research/arm/"></a>
+</article>
+
+<article class="post-entry"
+  data-tags="materials "> 
+  <header class="entry-header">
+    <h2 class="entry-hint-parent">reverse shells
+    </h2>
+  </header>
+  <div class="entry-content">
+    <p>Why I finally ought to learn about these I think
+For hosting stuff, check out this post.
+For a bunch of different shells, this website.
+There are a couple different types of shells:
+Bind shell, where we connect to the target
+Reverse shell, where the target connects to us
+Normally, we, as attackers, listen with netcat:
+1 nc -lvnp 1337 Flags are -l (listen), v (verbose), n (no DNS), p (port).
+...</p>
+  </div>
+  <footer class="entry-footer"><span title='2026-05-09 00:00:00 +0000 UTC'>May 9, 2026</span>&nbsp;·&nbsp;<span>1 min</span></footer>
+  <a class="entry-link" aria-label="post link to reverse shells" href="https://irinasusca.github.io/writeup-blog/research/revshell/"></a>
+</article>
+
+<article class="post-entry"
+  data-tags="materials "> 
+  <header class="entry-header">
+    <h2 class="entry-hint-parent">tunneling
+    </h2>
+  </header>
+  <div class="entry-content">
+    <p>Why Sometimes you might find yourself needing a tunnel…
+These are ALL FREE options, because I refuse to pay actual money for this crap.
+http If you need a HTTP tunnel, there are a couple of pretty easy ways to do it.
+Before you do anything, you can open a local port with python:
+1 python3 -m http.server 8000 First, there’s ngrok; Super easy to use, but it’s quite annoying because of the warning page that messes up about all your XSS attempts.
+...</p>
+  </div>
+  <footer class="entry-footer"><span title='2026-05-09 00:00:00 +0000 UTC'>May 9, 2026</span>&nbsp;·&nbsp;<span>1 min</span></footer>
+  <a class="entry-link" aria-label="post link to tunneling" href="https://irinasusca.github.io/writeup-blog/research/tunneling/"></a>
+</article>
+
+<article class="post-entry"
+  data-tags="materials "> 
+  <header class="entry-header">
+    <h2 class="entry-hint-parent">pwn
+    </h2>
+  </header>
+  <div class="entry-content">
+    <p>Why Finally I’m making a little post about this, because my notes are all over the place.
+If you’re just starting to learn about this stuff, this guy is a lifesaver; it was the single best resource I had gotten my hands on, as a complete beginner.
+32-bit I forget this every time I need it. Source.
+This is how it expects data, on the stack (turn on light mode, sorry):
+...</p>
+  </div>
+  <footer class="entry-footer"><span title='2026-05-01 00:00:00 +0000 UTC'>May 1, 2026</span>&nbsp;·&nbsp;<span>14 min</span></footer>
+  <a class="entry-link" aria-label="post link to pwn" href="https://irinasusca.github.io/writeup-blog/research/pwn/"></a>
+</article>
+
+<article class="post-entry"
+  data-tags="materials "> 
+  <header class="entry-header">
+    <h2 class="entry-hint-parent">Fix binary version
+    </h2>
+  </header>
+  <div class="entry-content">
+    <p>Why I keep bumping into this stupid problem with binaries, where they provide the libc, but not the ldd. That means you can’t run it locally using it. So you need to manually look for the stupid thing. And every time this happens I forget how to do it.
+Find the version strings libc-2.27.so | grep &#34;GNU C Library&#34;
+GNU C Library (Ubuntu GLIBC 2.27-3ubuntu1.6) stable release version 2.27.
+Through Docker I recently just found this out, apparently you can use the Dockerfile to identify the exact libc!
+...</p>
+  </div>
+  <footer class="entry-footer"><span title='2026-04-23 00:00:00 +0000 UTC'>April 23, 2026</span>&nbsp;·&nbsp;<span>2 min</span></footer>
+  <a class="entry-link" aria-label="post link to Fix binary version" href="https://irinasusca.github.io/writeup-blog/research/fixpwnversion/"></a>
+</article>
+
+<article class="post-entry"
+  data-tags="materials "> 
+  <header class="entry-header">
+    <h2 class="entry-hint-parent">gef
+    </h2>
+  </header>
+  <div class="entry-content">
+    <p>Why I’ve had this on my iPad for months but I think it’s time I write some of this down on this blog as well.
+gef gef (GDB enhanced features) is a set of commands for x86/64, ARM, MIPS, PowerPC and SPARC to assist exploit developers and reverse-engineers when using old school GDB.
+The only reason I have gef instead of pwndbg is that when I tried to install pwndbg on my first ever kali machine, it wouldn’t work, and gef took a minute or two to set up; And I’ve stuck with it ever since. Cheatsheet.
+...</p>
+  </div>
+  <footer class="entry-footer"><span title='2026-04-23 00:00:00 +0000 UTC'>April 23, 2026</span>&nbsp;·&nbsp;<span>2 min</span></footer>
+  <a class="entry-link" aria-label="post link to gef" href="https://irinasusca.github.io/writeup-blog/research/gef/"></a>
+</article>
+
+<article class="post-entry"
+  data-tags="materials "> 
+  <header class="entry-header">
+    <h2 class="entry-hint-parent">http
+    </h2>
+  </header>
+  <div class="entry-content">
+    <p>Why idfk
+headers Here are some of the headers that I didn’t really have much of a clue about what they actually meant.
+X-Forwarded-For: the originating IP address of a client connecting to a web server through a HTTP proxy. Basically saying, hey, I’m a proxy forwarding this for this guy!
+X-Forwarded-Host: the domain originally requested by the user.
+Forwarded: the official version to replace the previous ones, looks like this: by=; for=; host=; proto=http
+...</p>
+  </div>
+  <footer class="entry-footer"><span title='2026-04-16 00:00:00 +0000 UTC'>April 16, 2026</span>&nbsp;·&nbsp;<span>1 min</span></footer>
+  <a class="entry-link" aria-label="post link to http" href="https://irinasusca.github.io/writeup-blog/research/http/"></a>
+</article>
+<footer class="page-footer">
+  <nav class="pagination">
+    <a class="next" href="https://irinasusca.github.io/writeup-blog/research/page/2/">Next&nbsp;&nbsp;»
+    </a>
+  </nav>
+</footer>
+</div>
+    </main>
+    
+<footer class="footer">
+        <span>&copy; 2026 <a href="https://irinasusca.github.io/writeup-blog/">irina&#39;s cybersec blog</a></span> · 
+
+    <span>
+        Powered by
+        <a href="https://gohugo.io/" rel="noopener noreferrer" target="_blank">Hugo</a> &
+        <a href="https://github.com/adityatelange/hugo-PaperMod/" rel="noopener" target="_blank">PaperMod</a>
+    </span>
+</footer>
+<a href="#top" aria-label="go to top" title="Go to Top (Alt + G)" class="top-link" id="top-link" accesskey="g">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 12 6" fill="currentColor">
+        <path d="M12 6H0l6-6z" />
+    </svg>
+</a>
+  <div id="asciify-bg" aria-hidden="true" data-clear=".page-header" data-fade="false" data-preset="constellation"></div><script type="module" src="/writeup-blog/js/asciify-bg.da2ba3b75520b2cbe5d622ed247ec71e77378a4b97d736decdf8c51dc614ff22.js" integrity="sha256-2iujt1Ugssvl1iLtJH7HHnc3ikuX1zbezfjFHcYU/yI="></script>
+
+<script>
+    let menu = document.getElementById('menu');
+    if (menu) {
+        
+        const scrollPosition = localStorage.getItem("menu-scroll-position");
+        if (scrollPosition) {
+            menu.scrollLeft = parseInt(scrollPosition, 10);
+        }
+        
+        menu.onscroll = function () {
+            localStorage.setItem("menu-scroll-position", menu.scrollLeft);
+        }
+    }
+
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+        anchor.addEventListener("click", function (e) {
+            e.preventDefault();
+            var id = this.getAttribute("href").substr(1);
+            if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+                document.querySelector(`[id='${decodeURIComponent(id)}']`).scrollIntoView({
+                    behavior: "smooth"
+                });
+            } else {
+                document.querySelector(`[id='${decodeURIComponent(id)}']`).scrollIntoView();
+            }
+            if (id === "top") {
+                history.replaceState(null, null, " ");
+            } else {
+                history.pushState(null, null, `#${id}`);
+            }
+        });
+    });
+
+</script>
+<script>
+    var mybutton = document.getElementById("top-link");
+    window.onscroll = function () {
+        if (document.body.scrollTop > 800 || document.documentElement.scrollTop > 800) {
+            mybutton.style.visibility = "visible";
+            mybutton.style.opacity = "1";
+        } else {
+            mybutton.style.visibility = "hidden";
+            mybutton.style.opacity = "0";
+        }
+    };
+
+</script>
+<script>
+    document.getElementById("theme-toggle").addEventListener("click", () => {
+        const html = document.querySelector("html");
+        if (html.dataset.theme === "dark") {
+            html.dataset.theme = 'light';
+            localStorage.setItem("pref-theme", 'light');
+        } else {
+            html.dataset.theme = 'dark';
+            localStorage.setItem("pref-theme", 'dark');
+        }
+    })
+
+</script>
+</body>
+
+</html>

@@ -1,0 +1,315 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/">
+  <channel>
+    <title>Research &amp; Materials on irina&#39;s cybersec blog</title>
+    <link>https://irinasusca.github.io/writeup-blog/research/</link>
+    <description>Recent content in Research &amp; Materials on irina&#39;s cybersec blog</description>
+    <generator>Hugo -- 0.146.0</generator>
+    <language>en-us</language>
+    <lastBuildDate>Tue, 08 Dec 2026 00:00:00 +0000</lastBuildDate>
+    <atom:link href="https://irinasusca.github.io/writeup-blog/research/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>A deep dive into FSOP</title>
+      <link>https://irinasusca.github.io/writeup-blog/research/fsop/</link>
+      <pubDate>Tue, 08 Dec 2026 00:00:00 +0000</pubDate>
+      <guid>https://irinasusca.github.io/writeup-blog/research/fsop/</guid>
+      <description>&lt;h2 id=&#34;overview&#34;&gt;Overview&lt;/h2&gt;
+&lt;p&gt;I&amp;rsquo;ve noticed that most of resources on FSOP are scattered across Chinese forums. Not only that, they&amp;rsquo;re all over the place, and many explanations seem to lack a proper understanding of what&amp;rsquo;s actually going on inside of a FILE structure. They jump straight to the payload, mostly skipping or guessing what fields and functions of the structure are supposed to do. Justifiably so, considering the best documentation for the internal _IO_FILE structure is comments in the glibc source code :)&lt;/p&gt;</description>
+    </item>
+    <item>
+      <title>ThreadPoolExecutor</title>
+      <link>https://irinasusca.github.io/writeup-blog/research/threadpoolexecutor/</link>
+      <pubDate>Fri, 31 Jul 2026 00:00:00 +0000</pubDate>
+      <guid>https://irinasusca.github.io/writeup-blog/research/threadpoolexecutor/</guid>
+      <description>&lt;h2 id=&#34;why&#34;&gt;Why&lt;/h2&gt;
+&lt;p&gt;I haven&amp;rsquo;t seen many people talk about this somehow.&lt;/p&gt;
+&lt;h2 id=&#34;preface&#34;&gt;Preface&lt;/h2&gt;
+&lt;h3 id=&#34;gil&#34;&gt;GIL&lt;/h3&gt;
+&lt;p&gt;Python&amp;rsquo;s Global Interpretor Lock (GIL, it is like a mutex that only allows one thread to hold the control of the Python Interpretor, even in multi-threaded architecture with multiple CPU cores). It solves the problem of variable reference counts (when it reaches zero, the memory is released; this is an alternative to garbage collection), for memory management, which are susceptible to race conditions. Two threads can modify the value of references to a variable simultaneously, which is a big problem.&lt;/p&gt;</description>
+    </item>
+    <item>
+      <title>ssh</title>
+      <link>https://irinasusca.github.io/writeup-blog/research/ssh/</link>
+      <pubDate>Wed, 08 Jul 2026 00:00:00 +0000</pubDate>
+      <guid>https://irinasusca.github.io/writeup-blog/research/ssh/</guid>
+      <description>&lt;h2 id=&#34;why&#34;&gt;Why&lt;/h2&gt;
+&lt;p&gt;transfering files through ssh, vms.&lt;/p&gt;
+&lt;h2 id=&#34;set-up&#34;&gt;set up&lt;/h2&gt;
+&lt;p&gt;to start ssh service on linux:&lt;/p&gt;
+&lt;p&gt;&lt;code&gt;sudo systemctl start ssh&lt;/code&gt;&lt;/p&gt;
+&lt;p&gt;to have it enable automatically at boot:&lt;/p&gt;
+&lt;p&gt;&lt;code&gt;sudo systemctl enable ssh&lt;/code&gt;&lt;/p&gt;
+&lt;p&gt;to check the status of it:&lt;/p&gt;
+&lt;p&gt;&lt;code&gt;sudo systemctl status ssh&lt;/code&gt;&lt;/p&gt;
+&lt;h2 id=&#34;connect&#34;&gt;connect&lt;/h2&gt;
+&lt;p&gt;to connect from another device:&lt;/p&gt;
+&lt;p&gt;&lt;code&gt;ssh irina@ip&lt;/code&gt;&lt;/p&gt;
+&lt;p&gt;this will connect to port 22, exchange cryptograhpic stuff and start an encrypted session.&lt;/p&gt;
+&lt;h2 id=&#34;transfer-copy-files&#34;&gt;transfer (copy) files&lt;/h2&gt;
+&lt;p&gt;upload a file:&lt;/p&gt;
+&lt;p&gt;&lt;code&gt;scp file.txt irina@ip:location&lt;/code&gt;&lt;/p&gt;</description>
+    </item>
+    <item>
+      <title>arm</title>
+      <link>https://irinasusca.github.io/writeup-blog/research/arm/</link>
+      <pubDate>Sun, 10 May 2026 00:00:00 +0000</pubDate>
+      <guid>https://irinasusca.github.io/writeup-blog/research/arm/</guid>
+      <description>&lt;h2 id=&#34;why&#34;&gt;Why&lt;/h2&gt;
+&lt;p&gt;Why not!&lt;/p&gt;
+&lt;h2 id=&#34;references&#34;&gt;References&lt;/h2&gt;
+&lt;p&gt;&lt;a href=&#34;https://azeria-labs.com/writing-arm-assembly-part-1/&#34;&gt;Read this in-depth tutorial&lt;/a&gt;&lt;/p&gt;
+&lt;p&gt;&lt;a href=&#34;https://blog.perfect.blue/ROPing-on-Aarch64&#34;&gt;This&lt;/a&gt; explains it pretty quickly as well&lt;/p&gt;
+&lt;p&gt;And &lt;a href=&#34;https://www.ctfrecipes.com/pwn/architectures/aarch32/registers&#34;&gt;here&lt;/a&gt;&lt;/p&gt;
+&lt;p&gt;And this &lt;a href=&#34;https://repository.root-me.org/Exploitation%20-%20Syst%C3%A8me/Unix/EN%20-%20A%20short%20guide%20on%20ARM%20exploitation.pdf&#34;&gt;book&lt;/a&gt;&lt;/p&gt;
+&lt;h2 id=&#34;installation&#34;&gt;Installation&lt;/h2&gt;
+&lt;h3 id=&#34;aarch64&#34;&gt;aarch64&lt;/h3&gt;
+&lt;p&gt;On my kali, all I managed to install was &lt;code&gt;sudo apt install qemu-user qemu-system-arm gdb-multiarch&lt;/code&gt;.&lt;/p&gt;
+&lt;p&gt;To run the binary:&lt;/p&gt;
+&lt;div class=&#34;highlight&#34;&gt;&lt;div style=&#34;color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;&#34;&gt;
+&lt;table style=&#34;border-spacing:0;padding:0;margin:0;border:0;&#34;&gt;&lt;tr&gt;&lt;td style=&#34;vertical-align:top;padding:0;margin:0;border:0;&#34;&gt;
+&lt;pre tabindex=&#34;0&#34; style=&#34;color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;&#34;&gt;&lt;code&gt;&lt;span style=&#34;white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f&#34;&gt;1
+&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;
+&lt;td style=&#34;vertical-align:top;padding:0;margin:0;border:0;;width:100%&#34;&gt;
+&lt;pre tabindex=&#34;0&#34; style=&#34;color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;&#34;&gt;&lt;code class=&#34;language-bash&#34; data-lang=&#34;bash&#34;&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;qemu-aarch64 ./prob
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
+&lt;/div&gt;
+&lt;/div&gt;&lt;p&gt;To debug, you must first &lt;code&gt;qemu-aarch64 -g 1234 ./prob&lt;/code&gt;. Then, on another terminal:&lt;/p&gt;
+&lt;div class=&#34;highlight&#34;&gt;&lt;div style=&#34;color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;&#34;&gt;
+&lt;table style=&#34;border-spacing:0;padding:0;margin:0;border:0;&#34;&gt;&lt;tr&gt;&lt;td style=&#34;vertical-align:top;padding:0;margin:0;border:0;&#34;&gt;
+&lt;pre tabindex=&#34;0&#34; style=&#34;color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;&#34;&gt;&lt;code&gt;&lt;span style=&#34;white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f&#34;&gt;1
+&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;
+&lt;td style=&#34;vertical-align:top;padding:0;margin:0;border:0;;width:100%&#34;&gt;
+&lt;pre tabindex=&#34;0&#34; style=&#34;color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;&#34;&gt;&lt;code class=&#34;language-bash&#34; data-lang=&#34;bash&#34;&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;gdb-multiarch -ex &lt;span style=&#34;color:#e6db74&#34;&gt;&amp;#34;target remote :1234&amp;#34;&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
+&lt;/div&gt;
+&lt;/div&gt;&lt;p&gt;It kept crashing for me, so I also had to add these options inside the debugger:&lt;/p&gt;</description>
+    </item>
+    <item>
+      <title>reverse shells</title>
+      <link>https://irinasusca.github.io/writeup-blog/research/revshell/</link>
+      <pubDate>Sat, 09 May 2026 00:00:00 +0000</pubDate>
+      <guid>https://irinasusca.github.io/writeup-blog/research/revshell/</guid>
+      <description>&lt;h2 id=&#34;why&#34;&gt;Why&lt;/h2&gt;
+&lt;p&gt;I finally ought to learn about these I think&lt;/p&gt;
+&lt;hr&gt;
+&lt;p&gt;For hosting stuff, check out &lt;a href=&#34;https://irinasusca.github.io/writeup-blog/tunneling&#34;&gt;this post&lt;/a&gt;.&lt;/p&gt;
+&lt;p&gt;For a bunch of different shells, &lt;a href=&#34;https://www.revshells.com/&#34;&gt;this website&lt;/a&gt;.&lt;/p&gt;
+&lt;hr&gt;
+&lt;p&gt;There are a couple different types of shells:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;
+&lt;p&gt;&lt;strong&gt;Bind shell&lt;/strong&gt;, where we connect to the target&lt;/p&gt;
+&lt;/li&gt;
+&lt;li&gt;
+&lt;p&gt;&lt;strong&gt;Reverse shell&lt;/strong&gt;, where the target connects to us&lt;/p&gt;
+&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;Normally, we, as attackers, listen with &lt;code&gt;netcat&lt;/code&gt;:&lt;/p&gt;
+&lt;div class=&#34;highlight&#34;&gt;&lt;div style=&#34;color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;&#34;&gt;
+&lt;table style=&#34;border-spacing:0;padding:0;margin:0;border:0;&#34;&gt;&lt;tr&gt;&lt;td style=&#34;vertical-align:top;padding:0;margin:0;border:0;&#34;&gt;
+&lt;pre tabindex=&#34;0&#34; style=&#34;color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;&#34;&gt;&lt;code&gt;&lt;span style=&#34;white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f&#34;&gt;1
+&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;
+&lt;td style=&#34;vertical-align:top;padding:0;margin:0;border:0;;width:100%&#34;&gt;
+&lt;pre tabindex=&#34;0&#34; style=&#34;color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;&#34;&gt;&lt;code class=&#34;language-bash&#34; data-lang=&#34;bash&#34;&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;nc -lvnp &lt;span style=&#34;color:#ae81ff&#34;&gt;1337&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
+&lt;/div&gt;
+&lt;/div&gt;&lt;p&gt;Flags are &lt;code&gt;-l&lt;/code&gt; (listen), &lt;code&gt;v&lt;/code&gt; (verbose), &lt;code&gt;n&lt;/code&gt; (no DNS), &lt;code&gt;p&lt;/code&gt; (port).&lt;/p&gt;</description>
+    </item>
+    <item>
+      <title>tunneling</title>
+      <link>https://irinasusca.github.io/writeup-blog/research/tunneling/</link>
+      <pubDate>Sat, 09 May 2026 00:00:00 +0000</pubDate>
+      <guid>https://irinasusca.github.io/writeup-blog/research/tunneling/</guid>
+      <description>&lt;h2 id=&#34;why&#34;&gt;Why&lt;/h2&gt;
+&lt;p&gt;Sometimes you might find yourself needing a tunnel&amp;hellip;&lt;/p&gt;
+&lt;p&gt;&lt;img alt=&#34;challenge-screenshot&#34; loading=&#34;lazy&#34; src=&#34;https://irinasusca.github.io/writeup-blog/research/tunneling/tunnel.gif#center&#34;&gt;&lt;/p&gt;
+&lt;hr&gt;
+&lt;p&gt;These are &lt;em&gt;&lt;strong&gt;ALL FREE&lt;/strong&gt;&lt;/em&gt; options, because I refuse to pay actual money for this crap.&lt;/p&gt;
+&lt;h2 id=&#34;http&#34;&gt;http&lt;/h2&gt;
+&lt;p&gt;If you need a HTTP tunnel, there are a couple of pretty easy ways to do it.&lt;/p&gt;
+&lt;p&gt;Before you do anything, you can open a local port with &lt;code&gt;python&lt;/code&gt;:&lt;/p&gt;
+&lt;div class=&#34;highlight&#34;&gt;&lt;div style=&#34;color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;&#34;&gt;
+&lt;table style=&#34;border-spacing:0;padding:0;margin:0;border:0;&#34;&gt;&lt;tr&gt;&lt;td style=&#34;vertical-align:top;padding:0;margin:0;border:0;&#34;&gt;
+&lt;pre tabindex=&#34;0&#34; style=&#34;color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;&#34;&gt;&lt;code&gt;&lt;span style=&#34;white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f&#34;&gt;1
+&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;
+&lt;td style=&#34;vertical-align:top;padding:0;margin:0;border:0;;width:100%&#34;&gt;
+&lt;pre tabindex=&#34;0&#34; style=&#34;color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;&#34;&gt;&lt;code class=&#34;language-bash&#34; data-lang=&#34;bash&#34;&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;python3 -m http.server &lt;span style=&#34;color:#ae81ff&#34;&gt;8000&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
+&lt;/div&gt;
+&lt;/div&gt;&lt;p&gt;First, there&amp;rsquo;s &lt;code&gt;ngrok&lt;/code&gt;; Super easy to use, but it&amp;rsquo;s quite annoying because of the warning page that messes up about all your XSS attempts.&lt;/p&gt;</description>
+    </item>
+    <item>
+      <title>pwn</title>
+      <link>https://irinasusca.github.io/writeup-blog/research/pwn/</link>
+      <pubDate>Fri, 01 May 2026 00:00:00 +0000</pubDate>
+      <guid>https://irinasusca.github.io/writeup-blog/research/pwn/</guid>
+      <description>&lt;h2 id=&#34;why&#34;&gt;Why&lt;/h2&gt;
+&lt;p&gt;Finally I&amp;rsquo;m making a little post about this, because my notes are all over the place.&lt;/p&gt;
+&lt;p&gt;If you&amp;rsquo;re just starting to learn about this stuff, &lt;a href=&#34;https://ir0nstone.gitbook.io/notes/binexp/&#34;&gt;this guy is a lifesaver&lt;/a&gt;; it was the single best resource I had gotten my hands on, as a complete beginner.&lt;/p&gt;
+&lt;h2 id=&#34;32-bit&#34;&gt;32-bit&lt;/h2&gt;
+&lt;p&gt;I forget this every time I need it. &lt;a href=&#34;https://ir0nstone.gitbook.io/notes/binexp/stack/return-oriented-programming/exploiting-calling-conventions&#34;&gt;Source&lt;/a&gt;.&lt;/p&gt;
+&lt;p&gt;This is how it expects data, on the stack (turn on light mode, sorry):&lt;/p&gt;
+&lt;p&gt;&lt;img alt=&#34;challenge-screenshot&#34; loading=&#34;lazy&#34; src=&#34;https://irinasusca.github.io/writeup-blog/research/pwn/image.png#center&#34;&gt;&lt;/p&gt;</description>
+    </item>
+    <item>
+      <title>Fix binary version</title>
+      <link>https://irinasusca.github.io/writeup-blog/research/fixpwnversion/</link>
+      <pubDate>Thu, 23 Apr 2026 00:00:00 +0000</pubDate>
+      <guid>https://irinasusca.github.io/writeup-blog/research/fixpwnversion/</guid>
+      <description>&lt;h2 id=&#34;why&#34;&gt;Why&lt;/h2&gt;
+&lt;p&gt;I keep bumping into this stupid problem with binaries, where they provide the libc, but not the ldd. That means you can&amp;rsquo;t run it locally using it. So you need to manually look for the stupid thing. And every time this happens I forget how to do it.&lt;/p&gt;
+&lt;h2 id=&#34;find-the-version&#34;&gt;Find the version&lt;/h2&gt;
+&lt;p&gt;&lt;code&gt;strings libc-2.27.so | grep &amp;quot;GNU C Library&amp;quot;&lt;/code&gt;&lt;/p&gt;
+&lt;blockquote&gt;
+&lt;p&gt;GNU C Library (Ubuntu GLIBC 2.27-3ubuntu1.6) stable release version 2.27.&lt;/p&gt;&lt;/blockquote&gt;
+&lt;h2 id=&#34;through-docker&#34;&gt;Through Docker&lt;/h2&gt;
+&lt;p&gt;I recently just found this out, apparently you can use the Dockerfile to identify the exact libc!&lt;/p&gt;</description>
+    </item>
+    <item>
+      <title>gef</title>
+      <link>https://irinasusca.github.io/writeup-blog/research/gef/</link>
+      <pubDate>Thu, 23 Apr 2026 00:00:00 +0000</pubDate>
+      <guid>https://irinasusca.github.io/writeup-blog/research/gef/</guid>
+      <description>&lt;h2 id=&#34;why&#34;&gt;Why&lt;/h2&gt;
+&lt;p&gt;I&amp;rsquo;ve had this on my iPad for months but I think it&amp;rsquo;s time I write some of this down on this blog as well.&lt;/p&gt;
+&lt;h2 id=&#34;gef&#34;&gt;gef&lt;/h2&gt;
+&lt;p&gt;&lt;a href=&#34;https://github.com/hugsy/gef&#34;&gt;gef&lt;/a&gt; (GDB enhanced features) &lt;em&gt;is a set of commands for x86/64, ARM, MIPS, PowerPC and SPARC to assist exploit developers and reverse-engineers when using old school GDB.&lt;/em&gt;&lt;/p&gt;
+&lt;p&gt;The only reason I have gef instead of pwndbg is that when I tried to install pwndbg on my first ever kali machine, it wouldn&amp;rsquo;t work, and gef took a minute or two to set up; And I&amp;rsquo;ve stuck with it ever since. &lt;a href=&#34;https://raw.githubusercontent.com/zxgio/gdb_gef-cheatsheet/master/gdb_gef-cheatsheet.pdf&#34;&gt;Cheatsheet&lt;/a&gt;.&lt;/p&gt;</description>
+    </item>
+    <item>
+      <title>http</title>
+      <link>https://irinasusca.github.io/writeup-blog/research/http/</link>
+      <pubDate>Thu, 16 Apr 2026 00:00:00 +0000</pubDate>
+      <guid>https://irinasusca.github.io/writeup-blog/research/http/</guid>
+      <description>&lt;h2 id=&#34;why&#34;&gt;Why&lt;/h2&gt;
+&lt;p&gt;idfk&lt;/p&gt;
+&lt;h2 id=&#34;headers&#34;&gt;headers&lt;/h2&gt;
+&lt;p&gt;Here are some of the headers that I didn&amp;rsquo;t really have much of a clue about what they actually meant.&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;
+&lt;p&gt;&lt;strong&gt;X-Forwarded-For&lt;/strong&gt;: the originating IP address of a client connecting to a web server through a HTTP proxy. Basically saying, hey, I&amp;rsquo;m a proxy forwarding this for this guy!&lt;/p&gt;
+&lt;/li&gt;
+&lt;li&gt;
+&lt;p&gt;&lt;strong&gt;X-Forwarded-Host&lt;/strong&gt;: the domain originally requested by the user.&lt;/p&gt;
+&lt;/li&gt;
+&lt;li&gt;
+&lt;p&gt;&lt;strong&gt;Forwarded&lt;/strong&gt;: the official version to replace the previous ones, looks like this: &lt;em&gt;by=&lt;!-- raw HTML omitted --&gt;; for=&lt;!-- raw HTML omitted --&gt;; host=&lt;!-- raw HTML omitted --&gt;; proto=http&lt;/em&gt;&lt;/p&gt;</description>
+    </item>
+    <item>
+      <title>nosql</title>
+      <link>https://irinasusca.github.io/writeup-blog/research/nosql/</link>
+      <pubDate>Tue, 31 Mar 2026 00:00:00 +0000</pubDate>
+      <guid>https://irinasusca.github.io/writeup-blog/research/nosql/</guid>
+      <description>&lt;h2 id=&#34;why&#34;&gt;Why&lt;/h2&gt;
+&lt;p&gt;Why not&lt;/p&gt;
+&lt;h2 id=&#34;nosql&#34;&gt;nosql&lt;/h2&gt;
+&lt;p&gt;&lt;a href=&#34;https://www.youtube.com/watch?v=zHxgZJCy9fA&#34;&gt;Video&lt;/a&gt;.&lt;/p&gt;
+&lt;p&gt;Unlike SQL, NoSQL (not only SQL) works without relational tables; It&amp;rsquo;s often used when you can&amp;rsquo;t be sure enough about the definite structure of an object to make it into a table.&lt;/p&gt;
+&lt;p&gt;So, think of JSON, with some columns being optional; This is often used with documents for blog apps. Or, maybe a graph structure, with nodes being users and arcs being relationships between them. There&amp;rsquo;s a bunch of different stuff you can do, and its usage is pretty different to SQL. We&amp;rsquo;re using &lt;em&gt;collections&lt;/em&gt; instead of tables.&lt;/p&gt;</description>
+    </item>
+    <item>
+      <title>sql</title>
+      <link>https://irinasusca.github.io/writeup-blog/research/sql/</link>
+      <pubDate>Tue, 31 Mar 2026 00:00:00 +0000</pubDate>
+      <guid>https://irinasusca.github.io/writeup-blog/research/sql/</guid>
+      <description>&lt;h2 id=&#34;why&#34;&gt;Why&lt;/h2&gt;
+&lt;p&gt;SQL injection is a pretty boring subject to me but I ran into it through some pico challenges so I thought I&amp;rsquo;d make some notes anyways. sqlmap usage is probably necessary just for really beginner ctf challs, but I&amp;rsquo;ll include it anyways.&lt;/p&gt;
+&lt;p&gt;Obviously this stuff is not that hard to google yourself, so don&amp;rsquo;t think of this as a &lt;em&gt;complete guide&lt;/em&gt;, just as my own personal notes because I will most likely forget about this in a week.&lt;/p&gt;</description>
+    </item>
+    <item>
+      <title>ffuf</title>
+      <link>https://irinasusca.github.io/writeup-blog/research/ffuf/</link>
+      <pubDate>Thu, 12 Mar 2026 00:00:00 +0000</pubDate>
+      <guid>https://irinasusca.github.io/writeup-blog/research/ffuf/</guid>
+      <description>&lt;h2 id=&#34;why&#34;&gt;Why&lt;/h2&gt;
+&lt;p&gt;I realized I don&amp;rsquo;t know how to use this outside of just specifying a website and a wordlist. Well, here is everything (relevant) it can do.&lt;/p&gt;
+&lt;h2 id=&#34;ffuf&#34;&gt;ffuf&lt;/h2&gt;
+&lt;p&gt;&lt;a href=&#34;https://hackviser.com/tactics/tools/ffuf&#34;&gt;Source&lt;/a&gt;.&lt;/p&gt;
+&lt;p&gt;Here&amp;rsquo;s what to keep in mind:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;
+&lt;p&gt;&lt;code&gt;-X POST&lt;/code&gt; - if you want to try different HTTP methods.&lt;/p&gt;
+&lt;/li&gt;
+&lt;li&gt;
+&lt;p&gt;&lt;code&gt;-H &amp;quot;Authorization: Bearer token&amp;quot;&lt;/code&gt; - add your own headers.&lt;/p&gt;
+&lt;/li&gt;
+&lt;li&gt;
+&lt;p&gt;&lt;code&gt;-w /path/wordlist1.txt:/path/wordlist2.txt&lt;/code&gt; - multiple wordlists at the same time.&lt;/p&gt;
+&lt;/li&gt;
+&lt;li&gt;
+&lt;p&gt;&lt;code&gt;-p 10&lt;/code&gt; - limit the amount of concurrent requests; if you don&amp;rsquo;t want to dos by mistake.&lt;/p&gt;</description>
+    </item>
+    <item>
+      <title>php</title>
+      <link>https://irinasusca.github.io/writeup-blog/research/php/</link>
+      <pubDate>Thu, 12 Mar 2026 00:00:00 +0000</pubDate>
+      <guid>https://irinasusca.github.io/writeup-blog/research/php/</guid>
+      <description>&lt;h2 id=&#34;why&#34;&gt;Why&lt;/h2&gt;
+&lt;p&gt;I am so sick and tired of all these php challenges, and I&amp;rsquo;m just always aimlessly trying crap from the internet without understanding half of it. This ends NOW!!&lt;/p&gt;
+&lt;p&gt;And keep in mind this is a work in progress file that I will add to when I feel the need to.&lt;/p&gt;
+&lt;h2 id=&#34;trivia&#34;&gt;trivia&lt;/h2&gt;
+&lt;p&gt;&lt;code&gt;.php&lt;/code&gt; are normal php, but &lt;code&gt;.phps&lt;/code&gt; is often used to display the source code of a script with syntax highlighting.&lt;/p&gt;</description>
+    </item>
+    <item>
+      <title>pyenv</title>
+      <link>https://irinasusca.github.io/writeup-blog/research/pyenv/</link>
+      <pubDate>Thu, 05 Mar 2026 00:00:00 +0000</pubDate>
+      <guid>https://irinasusca.github.io/writeup-blog/research/pyenv/</guid>
+      <description>&lt;h2 id=&#34;why&#34;&gt;Why&lt;/h2&gt;
+&lt;p&gt;I decided to write this after forgetting how to activate my pyenv venv for the third time.&lt;/p&gt;
+&lt;h2 id=&#34;pyenv&#34;&gt;pyenv&lt;/h2&gt;
+&lt;p&gt;&lt;a href=&#34;https://github.com/pyenv/pyenv-virtualenv&#34;&gt;Source&lt;/a&gt;.&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;
+&lt;p&gt;To view venvs: &lt;code&gt;pyenv virtualenvs&lt;/code&gt;&lt;/p&gt;
+&lt;/li&gt;
+&lt;li&gt;
+&lt;p&gt;To activate venv: &lt;code&gt;pyenv activate venv-name&lt;/code&gt;&lt;/p&gt;
+&lt;/li&gt;
+&lt;li&gt;
+&lt;p&gt;To create venv with a certain downloaded version: &lt;code&gt;pyenv virtualenv v.x venv-name&lt;/code&gt;&lt;/p&gt;
+&lt;/li&gt;
+&lt;li&gt;
+&lt;p&gt;To install a py version: &lt;code&gt;pyenv install v.x&lt;/code&gt;.&lt;/p&gt;
+&lt;/li&gt;
+&lt;/ul&gt;</description>
+    </item>
+    <item>
+      <title>Wireshark, tshark &amp; sorting</title>
+      <link>https://irinasusca.github.io/writeup-blog/research/wireshark/</link>
+      <pubDate>Sun, 01 Feb 2026 00:00:00 +0000</pubDate>
+      <guid>https://irinasusca.github.io/writeup-blog/research/wireshark/</guid>
+      <description>&lt;h2 id=&#34;why&#34;&gt;Why&lt;/h2&gt;
+&lt;p&gt;Since this is, sadly, something that needs to be done in order to score points in ctfs, I&amp;rsquo;m going to cover some things that &lt;em&gt;I&lt;/em&gt; feel  are important in this category.&lt;/p&gt;
+&lt;p&gt;I have done quite a few forensics challenges, but I never really mastered &lt;code&gt;grep&lt;/code&gt; and &lt;code&gt;tshark&lt;/code&gt; to their full potential. And I forgot most of my Wireshark expertise from last year, so I&amp;rsquo;ll include what I feel is important or non-intuitive about that as well.&lt;/p&gt;</description>
+    </item>
+    <item>
+      <title>requests library</title>
+      <link>https://irinasusca.github.io/writeup-blog/research/requests/</link>
+      <pubDate>Fri, 30 Jan 2026 00:00:00 +0000</pubDate>
+      <guid>https://irinasusca.github.io/writeup-blog/research/requests/</guid>
+      <description>&lt;h2 id=&#34;why&#34;&gt;Why&lt;/h2&gt;
+&lt;p&gt;Since I actually (sadly) have to learn python myself for the OSC since AIs got banned, I decided it&amp;rsquo;s time to lay down the foundation of the requests library instead of letting an AI slave do the dirty python work for me. That means it&amp;rsquo;s time to learn the requests library.&lt;/p&gt;
+&lt;p&gt;It really wasn&amp;rsquo;t as difficult as I thought, and I really wish I&amp;rsquo;d done this sooner. Who would&amp;rsquo;ve ever guessed learning is really useful?&lt;/p&gt;</description>
+    </item>
+    <item>
+      <title>Serialization and Deserialization</title>
+      <link>https://irinasusca.github.io/writeup-blog/research/serialization/</link>
+      <pubDate>Thu, 08 Jan 2026 00:00:00 +0000</pubDate>
+      <guid>https://irinasusca.github.io/writeup-blog/research/serialization/</guid>
+      <description>&lt;h2 id=&#34;why&#34;&gt;Why&lt;/h2&gt;
+&lt;p&gt;I decided to get more into this subject because of the challenge &lt;strong&gt;&lt;a href=&#34;irinasusca.github.io/writeup-blog/posts/jargon-writeup/&#34;&gt;jargon&lt;/a&gt;&lt;/strong&gt;. I was struggling with AIs and it was really getting on my nerves, because I felt I didn&amp;rsquo;t &lt;em&gt;really&lt;/em&gt; understand what was going on. So I decided to write a little article about this, to make myself fully grasp serialization, deserialization and the subset of vulnerabilities that may come with them. So, let&amp;rsquo;s get into it.&lt;/p&gt;</description>
+    </item>
+    <item>
+      <title>VMs</title>
+      <link>https://irinasusca.github.io/writeup-blog/research/vm-specs/</link>
+      <pubDate>Sun, 04 Jan 2026 00:00:00 +0000</pubDate>
+      <guid>https://irinasusca.github.io/writeup-blog/research/vm-specs/</guid>
+      <description>&lt;h2 id=&#34;why&#34;&gt;Why&lt;/h2&gt;
+&lt;p&gt;I decided to make a post about VMs and things that I didn&amp;rsquo;t see people talk much about, especially because of my past &lt;em&gt;experiences&lt;/em&gt; with them. I will be talking about Windows &lt;em&gt;and&lt;/em&gt; Linux machines, what worked for me and what didn&amp;rsquo;t, how to set up and all that crap.&lt;/p&gt;
+&lt;hr&gt;
+&lt;h2 id=&#34;windows&#34;&gt;Windows&lt;/h2&gt;
+&lt;p&gt;My first attempt at a &amp;ldquo;cybersecurity&amp;rdquo; Kali VM was on &lt;a href=&#34;https://www.virtualbox.org/wiki/Downloads&#34;&gt;Oracle VirtualBox&lt;/a&gt;, on my old Windows Laptop (with 16GB of ram and 400GB of space), which didn&amp;rsquo;t leave much for the VM, maybe four cores and 8GB RAM at best.&lt;/p&gt;</description>
+    </item>
+  </channel>
+</rss>

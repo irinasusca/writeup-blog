@@ -1,0 +1,19 @@
+{{- /*
+  Side table of contents (Blowfish-style): fixed on the left on wide screens,
+  highlights the section you're reading. On smaller screens it's a
+  collapsible "contents" box above the post.
+  Shown when ShowToc is true (front matter or hugo.yaml) and the post has headings.
+*/ -}}
+{{- $toc := .TableOfContents -}}
+{{- if and (.Param "ShowToc") (findRE `<a ` $toc 1) }}
+<aside class="ptoc" id="post-toc" aria-label="Table of contents">
+  <details class="ptoc-box" open>
+    <summary class="ptoc-title">contents</summary>
+    {{ $toc }}
+  </details>
+</aside>
+
+{{- $js := resources.Get "js/post-toc.js" | js.Build (dict "minify" hugo.IsProduction "target" "es2018") -}}
+{{- if hugo.IsProduction }}{{ $js = $js | fingerprint }}{{ end }}
+<script defer src="{{ $js.RelPermalink }}"></script>
+{{- end }}

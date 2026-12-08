@@ -5,12 +5,12 @@
 <meta http-equiv="X-UA-Compatible" content="IE=edge">
 <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
 <meta name="robots" content="index, follow">
-<title>Materials | Irina&#39;s CTF Writeups</title>
+<title>Materials | irina&#39;s cybersec blog</title>
 <meta name="keywords" content="">
 <meta name="description" content="">
 <meta name="author" content="">
 <link rel="canonical" href="https://irinasusca.github.io/writeup-blog/tags/materials/">
-<link crossorigin="anonymous" href="/writeup-blog/assets/css/stylesheet.0104eb9d8f72dfc23e72924f1f282ad928b9467519160af39d6ea2ca5ea692a4.css" integrity="sha256-AQTrnY9y38I&#43;cpJPHygq2Si5RnUZFgrznW6iyl6mkqQ=" rel="preload stylesheet" as="style">
+<link crossorigin="anonymous" href="/writeup-blog/assets/css/stylesheet.427b4a6be38b5b70a92e829707db877013f0f139cbf9aa539784836cf82725ef.css" integrity="sha256-QntKa&#43;OLW3CpLoKXB9uHcBPw8TnL&#43;apTl4SDbPgnJe8=" rel="preload stylesheet" as="style">
 <link rel="icon" href="https://irinasusca.github.io/writeup-blog/favicon.ico">
 <link rel="icon" type="image/png" sizes="16x16" href="https://irinasusca.github.io/writeup-blog/favicon-16x16.png">
 <link rel="icon" type="image/png" sizes="32x32" href="https://irinasusca.github.io/writeup-blog/favicon-32x32.png">
@@ -72,7 +72,7 @@
     }
 
 </script><meta property="og:url" content="https://irinasusca.github.io/writeup-blog/tags/materials/">
-  <meta property="og:site_name" content="Irina&#39;s CTF Writeups">
+  <meta property="og:site_name" content="irina&#39;s cybersec blog">
   <meta property="og:title" content="Materials">
   <meta property="og:locale" content="en-us">
   <meta property="og:type" content="website">
@@ -85,9 +85,9 @@
     <header class="header">
     <nav class="nav">
         <div class="logo">
-            <a href="https://irinasusca.github.io/writeup-blog/" accesskey="h" title="Irina&#39;s CTF Writeups (Alt + H)">
-                <img src="/writeup-blog/images/sakura.png" alt="" aria-label="logo"
-                     style="vertical-align:middle; margin-right:8px; display:inline-block;">Irina&#39;s CTF Writeups</a>
+            <a href="https://irinasusca.github.io/writeup-blog/" accesskey="h" title="irina&#39;s cybersec blog (Alt + H)">
+                <img src="/writeup-blog/images/art.png" alt="" aria-label="logo"
+                     style="vertical-align:middle; margin-right:8px; display:inline-block;">irina&#39;s cybersec blog</a>
             <div class="logo-switches">
                 <button id="theme-toggle" accesskey="t" title="(Alt + T)" aria-label="Toggle theme">
                     <svg id="moon" xmlns="http://www.w3.org/2000/svg" width="24" height="18" viewBox="0 0 24 24"
@@ -118,8 +118,13 @@
                 </a>
             </li>
             <li>
-                <a href="https://irinasusca.github.io/writeup-blog/posts/" title="Posts">
-                    <span>Posts</span>
+                <a href="https://irinasusca.github.io/writeup-blog/writeups/" title="CTF Writeups">
+                    <span>CTF Writeups</span>
+                </a>
+            </li>
+            <li>
+                <a href="https://irinasusca.github.io/writeup-blog/research/" title="Research">
+                    <span>Research</span>
                 </a>
             </li>
             <li>
@@ -137,20 +142,58 @@
   </h1>
 </header>
 
-
+<article class="post-entry tag-entry"
+  data-tags="materials "> 
+  <header class="entry-header">
+    <h2 class="entry-hint-parent">A deep dive into FSOP
+    </h2>
+  </header>
+  <div class="entry-content">
+    <p>Overview I’ve noticed that most of resources on FSOP are scattered across Chinese forums. Not only that, they’re all over the place, and many explanations seem to lack a proper understanding of what’s actually going on inside of a FILE structure. They jump straight to the payload, mostly skipping or guessing what fields and functions of the structure are supposed to do. Justifiably so, considering the best documentation for the internal _IO_FILE structure is comments in the glibc source code :)
+...</p>
+  </div>
+  <footer class="entry-footer"><span title='2026-12-08 00:00:00 +0000 UTC'>December 8, 2026</span>&nbsp;·&nbsp;<span>121 min</span></footer>
+  <a class="entry-link" aria-label="post link to A deep dive into FSOP" href="https://irinasusca.github.io/writeup-blog/research/fsop/"></a>
+</article>
 
 <article class="post-entry tag-entry"
   data-tags="materials "> 
   <header class="entry-header">
-    <h2 class="entry-hint-parent">steganography
+    <h2 class="entry-hint-parent">ThreadPoolExecutor
     </h2>
   </header>
   <div class="entry-content">
-    <p>Why I have some notes in a text file on my kali VM, so I’m just going to be dumping that here.
-binwalk #Combining two flags recursively extract firmware file binwalk -Me --dd=&#34;.*&#34; firmware.bin Use binwalk -Mve to recursively extract files. It&#39;s super cool! ! gunoiul asta daca ii dai -e nu iti zice tot timpul ca exista binwalk zsteg stegsolve exiftool steghide / stegseek CyberChef Audacity HxD java -jar stegsolve.jar zsteg -a img.png foremost # Analyze key length xortool mystery.bin # Guess key length = 5, most common byte = 0x00 (for binary/nulls) xortool -l 5 -b 0x00 mystery.bin (on ctfweb) # If you expect printable text output xortool -l 5 -c &#39; &#39; mystery.bin # space is most common English byte # Single-byte XOR brute force (all 256 keys) xortool-xor -f mystery.bin # then inspect outputs Output: generates 256&#43; candidate files — use xortool-guess or grep for known strings: bashxortool mystery.bin cd xortool-out/ grep -rl &#34;flag{&#34; . grep -rl &#34;CTF&#34; . grep -rl &#34;PK&#34; . # #audio: #spectogram sox audio.wav -n spectrogram -o spec.png #convert format sox audio.mp3 audio.wav #reverse audio sox audio.wav reversed.wav reverse #view waveform sox audio.wav -n stat # statistics sox audio.wav -n stats # more detailed stats #separate channels sox stereo.wav left.wav remix 1 # left channel only sox stereo.wav right.wav remix 2 # right channel only </p>
+    <p>Why I haven’t seen many people talk about this somehow.
+Preface GIL Python’s Global Interpretor Lock (GIL, it is like a mutex that only allows one thread to hold the control of the Python Interpretor, even in multi-threaded architecture with multiple CPU cores). It solves the problem of variable reference counts (when it reaches zero, the memory is released; this is an alternative to garbage collection), for memory management, which are susceptible to race conditions. Two threads can modify the value of references to a variable simultaneously, which is a big problem.
+...</p>
   </div>
-  <footer class="entry-footer"><span title='2026-05-14 00:00:00 +0000 UTC'>May 14, 2026</span>&nbsp;·&nbsp;<span>2 min</span></footer>
-  <a class="entry-link" aria-label="post link to steganography" href="https://irinasusca.github.io/writeup-blog/posts/stego/"></a>
+  <footer class="entry-footer"><span title='2026-07-31 00:00:00 +0000 UTC'>July 31, 2026</span>&nbsp;·&nbsp;<span>4 min</span></footer>
+  <a class="entry-link" aria-label="post link to ThreadPoolExecutor" href="https://irinasusca.github.io/writeup-blog/research/threadpoolexecutor/"></a>
+</article>
+
+<article class="post-entry tag-entry"
+  data-tags="materials "> 
+  <header class="entry-header">
+    <h2 class="entry-hint-parent">ssh
+    </h2>
+  </header>
+  <div class="entry-content">
+    <p>Why transfering files through ssh, vms.
+set up to start ssh service on linux:
+sudo systemctl start ssh
+to have it enable automatically at boot:
+sudo systemctl enable ssh
+to check the status of it:
+sudo systemctl status ssh
+connect to connect from another device:
+ssh irina@ip
+this will connect to port 22, exchange cryptograhpic stuff and start an encrypted session.
+transfer (copy) files upload a file:
+scp file.txt irina@ip:location
+...</p>
+  </div>
+  <footer class="entry-footer"><span title='2026-07-08 00:00:00 +0000 UTC'>July 8, 2026</span>&nbsp;·&nbsp;<span>3 min</span></footer>
+  <a class="entry-link" aria-label="post link to ssh" href="https://irinasusca.github.io/writeup-blog/research/ssh/"></a>
 </article>
 
 <article class="post-entry tag-entry"
@@ -167,12 +210,12 @@ And here
 And this book
 Installation aarch64 On my kali, all I managed to install was sudo apt install qemu-user qemu-system-arm gdb-multiarch.
 To run the binary:
-qemu-aarch64 ./prob To debug, you must first qemu-aarch64 -g 1234 ./prob. Then, on another terminal:
-gdb-multiarch -ex &#34;target remote :1234&#34; It kept crashing for me, so I also had to add these options inside the debugger:
+1 qemu-aarch64 ./prob To debug, you must first qemu-aarch64 -g 1234 ./prob. Then, on another terminal:
+1 gdb-multiarch -ex &#34;target remote :1234&#34; It kept crashing for me, so I also had to add these options inside the debugger:
 ...</p>
   </div>
   <footer class="entry-footer"><span title='2026-05-10 00:00:00 +0000 UTC'>May 10, 2026</span>&nbsp;·&nbsp;<span>2 min</span></footer>
-  <a class="entry-link" aria-label="post link to arm" href="https://irinasusca.github.io/writeup-blog/posts/arm/"></a>
+  <a class="entry-link" aria-label="post link to arm" href="https://irinasusca.github.io/writeup-blog/research/arm/"></a>
 </article>
 
 <article class="post-entry tag-entry"
@@ -189,12 +232,11 @@ There are a couple different types of shells:
 Bind shell, where we connect to the target
 Reverse shell, where the target connects to us
 Normally, we, as attackers, listen with netcat:
-nc -lvnp 1337 Flags are -l (listen), v (verbose), n (no DNS), p (port).
-A reverse shell typically looks like this:
+1 nc -lvnp 1337 Flags are -l (listen), v (verbose), n (no DNS), p (port).
 ...</p>
   </div>
   <footer class="entry-footer"><span title='2026-05-09 00:00:00 +0000 UTC'>May 9, 2026</span>&nbsp;·&nbsp;<span>1 min</span></footer>
-  <a class="entry-link" aria-label="post link to reverse shells" href="https://irinasusca.github.io/writeup-blog/posts/revshell/"></a>
+  <a class="entry-link" aria-label="post link to reverse shells" href="https://irinasusca.github.io/writeup-blog/research/revshell/"></a>
 </article>
 
 <article class="post-entry tag-entry"
@@ -208,27 +250,11 @@ A reverse shell typically looks like this:
 These are ALL FREE options, because I refuse to pay actual money for this crap.
 http If you need a HTTP tunnel, there are a couple of pretty easy ways to do it.
 Before you do anything, you can open a local port with python:
-python3 -m http.server 8000 First, there’s ngrok; Super easy to use, but it’s quite annoying because of the warning page that messes up about all your XSS attempts.
+1 python3 -m http.server 8000 First, there’s ngrok; Super easy to use, but it’s quite annoying because of the warning page that messes up about all your XSS attempts.
 ...</p>
   </div>
   <footer class="entry-footer"><span title='2026-05-09 00:00:00 +0000 UTC'>May 9, 2026</span>&nbsp;·&nbsp;<span>1 min</span></footer>
-  <a class="entry-link" aria-label="post link to tunneling" href="https://irinasusca.github.io/writeup-blog/posts/tunneling/"></a>
-</article>
-
-<article class="post-entry tag-entry"
-  data-tags="materials "> 
-  <header class="entry-header">
-    <h2 class="entry-hint-parent">Volatility
-    </h2>
-  </header>
-  <div class="entry-content">
-    <p>Why Although I don’t necessarily like forensics challenges, it’s about time I learned to use Volatility, the most well known tool for memory forensics.
-About There are two versions of Volatility:
-Volatility, the “classic” 2.7 python version compatible, that I am still mentioning since it has some plugins that aren’t available on the newer version and it’s maintained its relevance. You will need a python2 venv for this though, using pyenv.
-...</p>
-  </div>
-  <footer class="entry-footer"><span title='2026-05-05 00:00:00 +0000 UTC'>May 5, 2026</span>&nbsp;·&nbsp;<span>1 min</span></footer>
-  <a class="entry-link" aria-label="post link to Volatility" href="https://irinasusca.github.io/writeup-blog/posts/volatility/"></a>
+  <a class="entry-link" aria-label="post link to tunneling" href="https://irinasusca.github.io/writeup-blog/research/tunneling/"></a>
 </article>
 
 <article class="post-entry tag-entry"
@@ -244,8 +270,8 @@ If you’re just starting to learn about this stuff, this guy is a lifesaver; it
 This is how it expects data, on the stack (turn on light mode, sorry):
 ...</p>
   </div>
-  <footer class="entry-footer"><span title='2026-05-01 00:00:00 +0000 UTC'>May 1, 2026</span>&nbsp;·&nbsp;<span>12 min</span></footer>
-  <a class="entry-link" aria-label="post link to pwn" href="https://irinasusca.github.io/writeup-blog/posts/pwn/"></a>
+  <footer class="entry-footer"><span title='2026-05-01 00:00:00 +0000 UTC'>May 1, 2026</span>&nbsp;·&nbsp;<span>14 min</span></footer>
+  <a class="entry-link" aria-label="post link to pwn" href="https://irinasusca.github.io/writeup-blog/research/pwn/"></a>
 </article>
 
 <article class="post-entry tag-entry"
@@ -261,8 +287,8 @@ GNU C Library (Ubuntu GLIBC 2.27-3ubuntu1.6) stable release version 2.27.
 Through Docker I recently just found this out, apparently you can use the Dockerfile to identify the exact libc!
 ...</p>
   </div>
-  <footer class="entry-footer"><span title='2026-04-23 00:00:00 +0000 UTC'>April 23, 2026</span>&nbsp;·&nbsp;<span>1 min</span></footer>
-  <a class="entry-link" aria-label="post link to Fix binary version" href="https://irinasusca.github.io/writeup-blog/posts/fixpwnversion/"></a>
+  <footer class="entry-footer"><span title='2026-04-23 00:00:00 +0000 UTC'>April 23, 2026</span>&nbsp;·&nbsp;<span>2 min</span></footer>
+  <a class="entry-link" aria-label="post link to Fix binary version" href="https://irinasusca.github.io/writeup-blog/research/fixpwnversion/"></a>
 </article>
 
 <article class="post-entry tag-entry"
@@ -278,7 +304,7 @@ The only reason I have gef instead of pwndbg is that when I tried to install pwn
 ...</p>
   </div>
   <footer class="entry-footer"><span title='2026-04-23 00:00:00 +0000 UTC'>April 23, 2026</span>&nbsp;·&nbsp;<span>2 min</span></footer>
-  <a class="entry-link" aria-label="post link to gef" href="https://irinasusca.github.io/writeup-blog/posts/gef/"></a>
+  <a class="entry-link" aria-label="post link to gef" href="https://irinasusca.github.io/writeup-blog/research/gef/"></a>
 </article>
 
 <article class="post-entry tag-entry"
@@ -296,24 +322,7 @@ Forwarded: the official version to replace the previous ones, looks like this: b
 ...</p>
   </div>
   <footer class="entry-footer"><span title='2026-04-16 00:00:00 +0000 UTC'>April 16, 2026</span>&nbsp;·&nbsp;<span>1 min</span></footer>
-  <a class="entry-link" aria-label="post link to http" href="https://irinasusca.github.io/writeup-blog/posts/http/"></a>
-</article>
-
-<article class="post-entry tag-entry"
-  data-tags="materials "> 
-  <header class="entry-header">
-    <h2 class="entry-hint-parent">nosql
-    </h2>
-  </header>
-  <div class="entry-content">
-    <p>Why Why not
-nosql Video.
-Unlike SQL, NoSQL (not only SQL) works without relational tables; It’s often used when you can’t be sure enough about the definite structure of an object to make it into a table.
-So, think of JSON, with some columns being optional; This is often used with documents for blog apps. Or, maybe a graph structure, with nodes being users and arcs being relationships between them. There’s a bunch of different stuff you can do, and its usage is pretty different to SQL. We’re using collections instead of tables.
-...</p>
-  </div>
-  <footer class="entry-footer"><span title='2026-03-31 00:00:00 +0000 UTC'>March 31, 2026</span>&nbsp;·&nbsp;<span>1 min</span></footer>
-  <a class="entry-link" aria-label="post link to nosql" href="https://irinasusca.github.io/writeup-blog/posts/nosql/"></a>
+  <a class="entry-link" aria-label="post link to http" href="https://irinasusca.github.io/writeup-blog/research/http/"></a>
 </article>
 <footer class="page-footer">
   <nav class="pagination">
@@ -324,7 +333,7 @@ So, think of JSON, with some columns being optional; This is often used with doc
     </main>
     
 <footer class="footer">
-        <span>&copy; 2026 <a href="https://irinasusca.github.io/writeup-blog/">Irina&#39;s CTF Writeups</a></span> · 
+        <span>&copy; 2026 <a href="https://irinasusca.github.io/writeup-blog/">irina&#39;s cybersec blog</a></span> · 
 
     <span>
         Powered by
@@ -337,6 +346,7 @@ So, think of JSON, with some columns being optional; This is often used with doc
         <path d="M12 6H0l6-6z" />
     </svg>
 </a>
+  <div id="asciify-bg" aria-hidden="true" data-clear=".page-header" data-fade="false" data-preset="constellation"></div><script type="module" src="/writeup-blog/js/asciify-bg.da2ba3b75520b2cbe5d622ed247ec71e77378a4b97d736decdf8c51dc614ff22.js" integrity="sha256-2iujt1Ugssvl1iLtJH7HHnc3ikuX1zbezfjFHcYU/yI="></script>
 
 <script>
     let menu = document.getElementById('menu');

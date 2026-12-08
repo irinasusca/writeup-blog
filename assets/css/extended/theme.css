@@ -1,0 +1,173 @@
+/* =====================================================================
+   🎨 THEME: the one place to change the site's colours and corners
+   ---------------------------------------------------------------------
+   Every other CSS file (and the ASCII background script) reads these
+   variables, so nothing else needs touching.
+   - CORNERS: shared by both modes.
+   - LIGHT / DARK: each starts with a few SWATCHES (the actual colours),
+     then ROLES that say where each swatch is used. Change a swatch to
+     recolour everything that uses it; point a role at another swatch
+     to change just that part.
+   - Contrast: aim for 4.5:1 between text and what's behind it (3:1 for
+     big titles) so it stays readable.
+   - Older palettes live in assets/css/palettes/ (not loaded).
+   ===================================================================== */
+
+/* --------------------------- ◻️ CORNERS --------------------------- */
+/* 0 = square; bigger = rounder */
+:root {
+  --r-lg:   10px;  /* post cards */
+  --r-md:   8px;   /* pagination, "load more" button */
+  --r-sm:   6px;   /* filter titles, "contents" toggle */
+  --r-xs:   4px;   /* tag pills, filter pills, inline code */
+  --radius: 6px;   /* code blocks, search box, images (PaperMod's own) */
+}
+
+/* ---------------------------- ☀️ LIGHT ---------------------------- */
+/* sakura pink on blush white (v1, slightly deepened and aligned) */
+:root {
+  /* swatches */
+  --sakura:       #CE7382;   /* titles, links, accents, active pills */
+  --sakura-deep:  #BA6170;   /* small pink text on pink tints */
+  --sakura-dusty: #CC989F;   /* hovered buttons */
+  --blush-200:    #F6D1D8;   /* hovered chips */
+  --blush-150:    #F9DEE4;   /* chips: filter titles, "contents" */
+  --blush-100:    #FFE3EA;   /* hovered "load more", scrollbars, <hr> */
+  --blush-75:     #FBEAEE;   /* inline code */
+  --blush-50:     #FFF7FA;   /* page */
+  --plum-900:     #3A2A33;   /* text */
+  --plum-600:     #7A6A73;   /* secondary text */
+  --plum-500:     #7F6B76;   /* line numbers */
+  --wine-900:     #2E1F28;   /* code blocks */
+  --ink-blush:    #fdd7ec;   /* ASCII background EBD5E1 */
+  --white:        #FFFFFF;
+
+  /* page */
+  --bg:               var(--blush-50);
+  --header-bg:        rgba(255, 255, 255, 0.7); /* frosted navbar */
+
+  /* text */
+  --text:             var(--plum-900);
+  --muted:            var(--plum-600);   /* dates, meta, TOC links, nav links */
+  --heading:          var(--sakura);     /* h1–h4 in posts and pages */
+  --link:             var(--sakura);
+
+  /* main highlight colour (buttons, active states, focus rings, icons) */
+  --accent:           var(--sakura);
+
+  /* cards, boxes, buttons */
+  --surface:          var(--white);      /* post cards, pagination buttons */
+  --surface-2:        var(--blush-100);  /* hovered "load more", scrollbars, <hr> */
+  --border:           rgba(58, 42, 51, 0.10); /* --plum-900, faint */
+  --ring:             var(--sakura);     /* 2px card outline on hover */
+  --card-shadow:      0 4px 20px rgba(58, 42, 51, 0.06);
+  --button-hover-bg:  var(--sakura-dusty); /* pagination / prev-next hovered */
+  --button-hover-text:var(--white);
+
+  /* tag pills + filters */
+  --pill-bg:          var(--white);
+  --pill-text:        var(--plum-900);
+  --pill-active-bg:   var(--sakura);     /* selected filter / hovered tag */
+  --pill-active-text: var(--white);
+  --chip-bg:          var(--blush-150);  /* "contents", filter titles */
+  --chip-bg-hover:    var(--blush-200);
+  --chip-text:        var(--sakura-deep);
+
+  /* code */
+  --code-block-bg:    var(--wine-900);   /* ``` blocks; keep it dark: the syntax colours (Monokai) are made for a dark background */
+  --code-line-number: var(--plum-500);
+  --code-divider:     rgba(0, 0, 0, 0.08); /* line between numbers and code */
+  --code-inline-bg:   var(--blush-75);   /* `inline code` */
+
+  /* text selection */
+  --selection-bg:     var(--sakura);
+  --selection-text:   var(--white);
+
+  /* animated ASCII background */
+  --ascii-ink:        var(--ink-blush);
+}
+
+/* ---------------------------- 🌙 DARK ----------------------------- */
+/* pink accents on navy, with violet cards */
+:root[data-theme="dark"] {
+  /* swatches */
+  --pink-300:    #EBB6CC;   /* titles, links, accents */
+  --pink-400:    #F593A8;   /* selection */
+  --lilac-200:   #EADBE3;   /* text */
+  --lilac-400:   #BAACBC;   /* secondary text */
+  --lilac-600:   #7F7791;   /* line numbers */
+  --violet-600:  #473A6C;   /* hovered buttons, scrollbars, <hr> */
+  --violet-700:  #362D58;   /* cards, pills */
+  --violet-750:  #403D61;   /* borders */
+  --violet-800:  #252044;   /* code blocks */
+  --dusk-600:    #3B3558;   /* inline code, hovered chips */
+  --dusk-700:    #2C294C;   /* chips: filter titles, "contents" */
+  --navy-900:    #0F1237;   /* page */
+  --ink-violet:  #39205f;   /* ASCII background  9D71E0 before*/
+
+  /* page */
+  --bg:               var(--navy-900);
+  --header-bg:        rgba(15, 18, 55, 0.72); /* --navy-900, frosted */
+
+  /* text */
+  --text:             var(--lilac-200);
+  --muted:            var(--lilac-400);
+  --heading:          var(--pink-300);
+  --link:             var(--pink-300);
+
+  /* main highlight colour */
+  --accent:           var(--pink-300);
+
+  /* cards, boxes, buttons */
+  --surface:          var(--violet-700);
+  --surface-2:        var(--violet-600);
+  --border:           var(--violet-750);
+  --ring:             var(--pink-300);
+  --card-shadow:      0 4px 20px rgba(5, 6, 25, 0.35);
+  --button-hover-bg:  var(--violet-600);
+  --button-hover-text:var(--pink-300);
+
+  /* tag pills + filters */
+  --pill-bg:          var(--violet-700);
+  --pill-text:        var(--pink-300);
+  --pill-active-bg:   var(--pink-300);
+  --pill-active-text: var(--navy-900);
+  --chip-bg:          var(--dusk-700);
+  --chip-bg-hover:    var(--dusk-600);
+  --chip-text:        var(--pink-300);
+
+  /* code */
+  --code-block-bg:    var(--violet-800);
+  --code-line-number: var(--lilac-600);
+  --code-divider:     var(--violet-750);
+  --code-inline-bg:   var(--dusk-600);
+
+  /* text selection */
+  --selection-bg:     var(--pink-400);
+  --selection-text:   var(--navy-900);
+
+  /* animated ASCII background */
+  --ascii-ink:        var(--ink-violet);
+}
+
+
+/* =====================================================================
+   🔌 PaperMod bridge (no need to edit)
+   PaperMod paints the page with its own variables; point them at the
+   palette above. The selector matches PaperMod's dark one in strength,
+   and this file loads after the theme, so these always win.
+   ===================================================================== */
+:root,
+:root[data-theme="dark"] {
+  --theme:     var(--bg);
+  --entry:     var(--surface);
+  --primary:   var(--text);
+  --content:   var(--text);
+  --secondary: var(--muted);
+  --tertiary:  var(--surface-2);   /* scrollbars, <hr>, search box border */
+  --code-bg:   var(--code-inline-bg);
+}
+
+/* PaperMod tints list pages with the inline-code colour; use the page colour */
+.list,
+[data-theme="dark"] .list { background: var(--bg); }
